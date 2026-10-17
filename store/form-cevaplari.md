@@ -1,7 +1,7 @@
 # Topçular — Mağaza formlarının hazır cevapları
 
-**Gizlilik politikası linki:** https://claude.ai/artifact/X1h7jrT5BkQEkrkxp9Hvub
-(Sayfanın Paylaş menüsünden "linke sahip herkes" erişimini açmayı unutma. Yoksa Apple ve Google inceleyicileri sayfayı açamaz.)
+**Gizlilik politikası linki:** https://emreanduv.github.io/topcular/
+(Herkese açık, GitHub Pages: `emreanduv/emreanduv.github.io` deposu. 1.0.0 başvurusunda eski link https://claude.ai/artifact/X1h7jrT5BkQEkrkxp9Hvub kullanıldı, o da herkese açık. Sonraki sürümde mağaza formlarındaki linki bununla değiştir.)
 
 ## Google Play Console → "Uygulamanızı ayarlayın"
 - **Uygulama adı:** Topçular · **Varsayılan dil:** Türkçe · **Uygulama mı oyun mu:** Oyun · **Ücretsiz**
