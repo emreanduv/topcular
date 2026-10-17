@@ -53,6 +53,7 @@ const path=require('path');const R=path.resolve(__dirname,'..');
   for(const [nm,cb] of scenes){
     await game(1280,720,1.5,cb,R+`/store/screenshots/android-${nm}.png`);                // 1920x1080
     await game(1398,645,2,cb,R+`/store/screenshots-ios/iphone-${nm}.png`);               // 2796x1290 (6.9")
+    await game(1311,603,2,cb,R+`/store/screenshots-ios/iphone63-${nm}.png`);             // 2622x1206 (6.3")
     await game(1366,1024,2,cb,R+`/store/screenshots-ios/ipad-${nm}.png`);                // 2732x2048 (12.9")
   }
   // Öne çıkan görsel 1024x500
