@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// ?tur=icon|fg|splash  — ikon (1024), Android ön plan (1024, şeffaf), açılış (2732)
+const q=new URLSearchParams(location.search),tur=q.get('tur')||'icon';
+const N=tur==='splash'?2732:1024;
+const c=document.getElementById('c');c.width=c.height=N;const x=c.getContext('2d');
+function cannon(cx,cy,s,ang){
+  x.save();x.translate(cx,cy);x.scale(s,s);
+  // namlu
+  x.save();x.translate(0,-14);x.rotate(-ang);
+  const g=x.createLinearGradient(0,-8,0,8);g.addColorStop(0,'#f2cf74');g.addColorStop(.45,'#c9952f');g.addColorStop(1,'#7a5517');
+  x.fillStyle=g;x.beginPath();x.moveTo(-9,-7.5);x.lineTo(31,-5);x.lineTo(31,5);x.lineTo(-9,7.5);x.arc(-9,0,7.5,Math.PI/2,Math.PI*1.5);x.fill();
+  x.fillStyle='#8a621e';x.fillRect(27,-6.5,5,13);x.fillRect(4,-7,3,14);x.beginPath();x.arc(-17,0,3,0,7);x.fill();
+  x.restore();
+  // kundak
+  x.fillStyle='#4a2c14';x.beginPath();x.moveTo(-28,0);x.lineTo(11,-2);x.lineTo(7,-17);x.lineTo(-7,-17);x.closePath();x.fill();
+  x.translate(2,-7);x.fillStyle='#5a3a1e';x.strokeStyle='#e0b04a';x.lineWidth=1.8;x.beginPath();x.arc(0,0,9.5,0,7);x.fill();x.stroke();
+  x.beginPath();for(let k=0;k<4;k++){const a=k*Math.PI/4;x.moveTo(Math.cos(a)*8.5,Math.sin(a)*8.5);x.lineTo(-Math.cos(a)*8.5,-Math.sin(a)*8.5);}x.stroke();
+  x.fillStyle='#e0b04a';x.beginPath();x.arc(0,0,2.2,0,7);x.fill();
+  x.restore();
+}
+function smoke(cx,cy,r,a){x.fillStyle=`rgba(245,232,205,${a})`;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
+function flash(cx,cy,r){const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,250,215,1)');g.addColorStop(.35,'rgba(255,180,70,.9)');g.addColorStop(1,'rgba(255,90,20,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
+function scene(S,ox,oy){ // 1024 birimlik sahne
+  x.save();x.translate(ox,oy);x.scale(S,S);
+  const ang=0.62,cx=360,cy=700,sc=12;
+  // namlu ucu
+  const mx=cx+Math.cos(ang)*31*sc,my=cy-14*sc-Math.sin(ang)*31*sc;
+  smoke(mx+30,my-10,90,.55);smoke(mx+110,my-60,70,.45);smoke(mx-20,my+30,60,.4);smoke(mx+60,my+40,50,.35);
+  flash(mx+20,my-8,150);
+  // gülle
+  x.fillStyle='#1b1410';x.beginPath();x.arc(mx+190,my-150,40,0,7);x.fill();x.fillStyle='#6b5a4a';x.beginPath();x.arc(mx+176,my-164,12,0,7);x.fill();
+  cannon(cx,cy,sc,ang);
+  x.restore();
+}
+if(tur==='icon'){
+  const g=x.createRadialGradient(512,420,80,512,512,720);g.addColorStop(0,'#c0372a');g.addColorStop(.55,'#8a1612');g.addColorStop(1,'#3e0806');
+  x.fillStyle=g;x.fillRect(0,0,N,N);
+  // hilal ve yıldız silik
+  x.globalAlpha=.16;x.fillStyle='#ffe6b0';x.beginPath();x.arc(780,240,120,0,7);x.fill();x.fillStyle='#a3201c';x.beginPath();x.arc(820,240,98,0,7);x.fill();x.globalAlpha=1;
+  // zemin
+  x.fillStyle='#2a170b';x.beginPath();x.moveTo(0,1024);x.lineTo(0,760);x.quadraticCurveTo(400,700,1024,780);x.lineTo(1024,1024);x.fill();
+  scene(1,30,40);
+}else if(tur==='fg'){
+  x.clearRect(0,0,N,N);scene(0.62,195,210);
+}else{
+  x.fillStyle='#1e140c';x.fillRect(0,0,N,N);
+  const s=N/1024;
+  x.save();x.translate(N/2-512*s*0.5,N/2-600*s*0.5);x.scale(s*0.5,s*0.5);scene(1,0,0);x.restore();
+  x.fillStyle='#e0b04a';x.font=`bold ${150*s}px Georgia`;x.textAlign='center';x.shadowColor='#7d1210';x.shadowOffsetY=8*s;
+  x.fillText('TOPÇULAR',N/2,N/2+340*s);
+}
+document.title='ok';
+</script></body></html>

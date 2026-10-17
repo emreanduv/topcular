@@ -1,0 +1,22 @@
+{
+  "name": "topcular",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Topçular - Osmanlı topçularıyla Rumeli'den Viyana'ya kuşatma oyunu (iOS + Android, Capacitor)",
+  "scripts": {
+    "serve": "npx http-server www -p 8080 -c-1",
+    "sync": "npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios",
+    "ikonlar": "capacitor-assets generate --ios --android --iconBackgroundColor '#7d1210' --iconBackgroundColorDark '#7d1210' --splashBackgroundColor '#1e140c' --splashBackgroundColorDark '#1e140c'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/cli": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/ios": "^8.5.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5"
+  }
+}

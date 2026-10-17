@@ -1,0 +1,8 @@
+{
+  "appId": "com.anduv.topcular",
+  "appName": "Topçular",
+  "webDir": "www",
+  "backgroundColor": "#1e140c",
+  "android": { "backgroundColor": "#1e140c" },
+  "ios": { "backgroundColor": "#1e140c", "contentInset": "never" }
+}

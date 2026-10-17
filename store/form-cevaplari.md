@@ -1,0 +1,41 @@
+# Topçular — Mağaza formlarının hazır cevapları
+
+**Gizlilik politikası linki:** https://claude.ai/artifact/X1h7jrT5BkQEkrkxp9Hvub
+(Sayfanın Paylaş menüsünden "linke sahip herkes" erişimini açmayı unutma. Yoksa Apple ve Google inceleyicileri sayfayı açamaz.)
+
+## Google Play Console → "Uygulamanızı ayarlayın"
+- **Uygulama adı:** Topçular · **Varsayılan dil:** Türkçe · **Uygulama mı oyun mu:** Oyun · **Ücretsiz**
+- **Uygulama erişimi:** Tüm işlevler kısıtlama olmadan kullanılabilir (giriş yok).
+- **Reklamlar:** Hayır, reklam içermiyor.
+- **İçerik derecelendirmesi (IARC anketi):**
+  - Kategori: Oyun
+  - Şiddet: Evet. Çizgi film tarzı, kansız, tarihî temalı top atışı. Gerçekçi insan şiddeti, kan veya vahşet yok.
+  - Korku, cinsellik, çıplaklık, küfür, uyuşturucu/alkol/tütün, kumar: Hayır
+  - Kullanıcı etkileşimi, sohbet, içerik paylaşımı, konum paylaşımı: Hayır
+  - Dijital satın alma: Hayır
+  - Beklenen sonuç: PEGI 7 / ESRB Everyone 10+ civarı
+- **Hedef kitle:** 13 yaş ve üzeri (13–15, 16–17, 18+). Çocuklara yönelik değil.
+- **Veri güvenliği:** Uygulama kullanıcı verisi toplamıyor ve paylaşmıyor → "Hayır" seçilir, form biter.
+- **Haber / sağlık / finans / devlet uygulaması:** Hayır
+- **Mağaza kaydı:** `magaza-metinleri.md` · ikon `play-icon-512.png` · öne çıkan görsel `../assets/feature-graphic.png` · ekran görüntüleri `screenshots/`
+- **Kategori:** Oyun → Strateji · Etiketler: Strateji, Sıra tabanlı, Tarih
+- **İletişim e-postası:** emreanduvart@gmail.com
+
+## Google Play → Kapalı test (yeni kişisel hesap şartı)
+- Hisar için kurduğun testçi listesini burada da kullanabilirsin (en az 12 Gmail adresi, 14 gün).
+- Test kanalı: "Kapalı test – Alpha" · Ülkeler: Türkiye (istersen tüm ülkeler)
+
+### Testçilere gönderilecek mesaj
+> Selam! Yeni oyunum "Topçular"ı Google Play'e çıkarıyorum: Osmanlı topçularıyla 20 kale kuşatması. Yayından önce Google 12 kişinin 14 gün test etmesini istiyor. Sana bir test linki gelecek. Oyunu yükleyip 14 gün boyunca arada bir birkaç bölüm oynaman yeterli, lütfen uygulamayı silme. Teşekkürler!
+
+## App Store Connect
+- **Yeni uygulama:** Platform iOS · Ad "Topçular" · Birincil dil Türkçe · Bundle ID `com.anduv.topcular` · SKU `topcular-001`
+- **Kategori:** Birincil Oyunlar → Strateji · İkincil Oyunlar → Aksiyon
+- **Yaş derecelendirmesi:** Çizgi film veya fantastik şiddet: Seyrek/Hafif. Diğer her şey: Yok. Beklenen: 9+
+- **App Privacy:** Data Not Collected
+- **Şifreleme (Export Compliance):** Hayır. Projede zaten `ITSAppUsesNonExemptEncryption = NO` var.
+- **İçerik hakları:** Üçüncü taraf içerik yok. Tüm görseller ve sesler oyun içinde kodla üretiliyor.
+- **Fiyat:** Ücretsiz · **Erişilebilirlik:** Tüm ülkeler
+- **Destek URL'si:** gizlilik politikası linki · **Pazarlama URL'si:** boş bırakılabilir
+- **İnceleme notu (Review Notes):** "Topçular is a fully offline, turn-based artillery game set in historical Ottoman sieges. No login, no ads, no in-app purchases, no data collection. The game is played in landscape."
+- **Telif:** © 2026 Emre Anduv
