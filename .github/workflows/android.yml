@@ -23,7 +23,10 @@ jobs:
         env:
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: ${{ inputs.version_name }}
-        run: chmod +x gradlew && ./gradlew bundleRelease --no-daemon
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew bundleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle.log
       - name: Paketi builds dalına koy
         run: |
           OUT=topcular-${{ inputs.version_name }}-${{ github.run_number }}-unsigned.aab
@@ -32,6 +35,12 @@ jobs:
           git init -q -b builds && git config user.name "github-actions" && git config user.email "actions@github.com"
           git add . && git commit -qm "Android paketi $OUT"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" builds
+      - name: Hata logunu loglar dalına koy
+        if: failure()
+        run: |
+          mkdir -p /tmp/l && cp /tmp/gradle.log /tmp/l/ 2>/dev/null || echo yok > /tmp/l/gradle.log
+          cd /tmp/l && git init -q -b loglar && git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add . && git commit -qm "gradle log" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" loglar
       - uses: actions/upload-artifact@v4
         with:
           name: topcular-${{ inputs.version_name }}-${{ github.run_number }}-unsigned.aab
