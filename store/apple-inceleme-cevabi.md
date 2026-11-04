@@ -8,7 +8,7 @@
 
 3. Instructions: No account, login or setup is needed. Tap "SEFERE BAŞLA", then "ATEŞLE!" on the briefing card. Drag from your cannon towards the target to set direction and power, use the ▲▼ / −+ buttons to fine-tune, then tap "ATEŞ!". Destroy all defenders to win and unlock the next level. The game is played in landscape.
 
-4. External services: None. The game runs fully offline and makes no network requests. There are no third-party SDKs, analytics, ads, payments, authentication or AI services. Progress is stored only on the device.
+4. External services: None. The game runs fully offline and makes no network requests. There are no third-party SDKs, analytics, ads, payments, authentication or AI services. Progress is stored only on the device. (Since version 1.1: the only native plugins are Capacitor's Share, which opens the system share sheet, and the in-app review plugin, which shows Apple's own rating prompt. Neither sends any data to us. "Bize yaz" opens the user's own mail app; "Verilerimi sil" erases all on-device data.)
 
 5. Regional differences: None. The app works the same in all regions. The interface language is Turkish.
 
@@ -24,7 +24,7 @@
 
 3. Instructions: No account, login or setup is needed. Tap "Oyna" on the main screen, pick the next match on the map, then use the on-screen buttons: ◀ ▶ to move, "ZIPLA" to jump, "VUR" to kick and "SÜPER" for the super shot when its bar is full. Score more goals than the opponent before time runs out to win and unlock the next match. The game is played in landscape.
 
-4. External services: None. The game runs fully offline and makes no network requests. There are no third-party SDKs, analytics, ads, payments, authentication or AI services. Progress is stored only on the device.
+4. External services: None. The game runs fully offline and makes no network requests. There are no third-party SDKs, analytics, ads, payments, authentication or AI services. Progress is stored only on the device. (Since version 1.1: the only native plugins are Capacitor's Share, which opens the system share sheet, and the in-app review plugin, which shows Apple's own rating prompt. Neither sends any data to us. "Bize yaz" opens the user's own mail app; "Verilerimi sil" erases all on-device data.)
 
 5. Regional differences: None. The app works the same in all regions. The interface language is Turkish.
 

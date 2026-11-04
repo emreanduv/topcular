@@ -11,10 +11,12 @@
     "ikonlar": "capacitor-assets generate --ios --android --iconBackgroundColor '#7d1210' --iconBackgroundColorDark '#7d1210' --splashBackgroundColor '#1e140c' --splashBackgroundColorDark '#1e140c'"
   },
   "dependencies": {
+    "@capacitor-community/in-app-review": "8.0.0",
     "@capacitor/android": "^8.5.3",
     "@capacitor/cli": "^8.5.3",
     "@capacitor/core": "^8.5.3",
-    "@capacitor/ios": "^8.5.3"
+    "@capacitor/ios": "^8.5.3",
+    "@capacitor/share": "8.0.3"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5"

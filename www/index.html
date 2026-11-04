@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="paket.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e140c">
@@ -105,6 +105,20 @@ button{font-family:inherit}
 .node.locked .nm,.node.locked .yr{opacity:.55}
 .node.next .seal{animation:glow 1.4s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 0 6px #e0b04a88,0 4px 10px #0007}}
+/* rehber (ilk karşılaşmada kısa ipucu) ve Nasıl Oynanır listesi */
+#rh{position:fixed;z-index:8;top:calc(max(8px,env(safe-area-inset-top)) + 52px);left:calc(8px + var(--sl));max-width:min(360px,calc(100vw - 16px));padding:10px 14px;text-align:left;animation:tst0 .25s ease}
+@keyframes tst0{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rhKart{text-align:left;background:#7d121012;border:2px solid #c48a12;border-radius:8px;padding:8px 12px;margin:8px 0}
+#rh b,.rhKart b{color:var(--a);letter-spacing:1px;font-size:14px}.rhKart b{color:#7d1210}
+#rh p,.rhKart p{margin:4px 0 8px;font-size:13px;line-height:1.45}
+#rh .row,.rhKart .row{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+#rh .btn2,.rhKart .btn2,.mini{font-size:13px;padding:5px 12px}
+.btn2.ghost{background:transparent;color:inherit;border-color:#e0b04a88;box-shadow:none}.rhKart .btn2.ghost{border-color:#7d121066}
+.rhListe{max-height:38vh;overflow:auto;touch-action:pan-y;text-align:left;margin:6px 0 4px;padding-right:4px}
+.rhListe div{font-size:13px;line-height:1.45;padding:6px 10px;margin:5px 0;border-radius:6px;border:1px solid #7d121033;background:#0000000a}
+.rhListe div.yeni{border:2px solid #c48a12;background:#c48a121f}
+.rhListe b{color:#7d1210}
+.card .credit{color:#2b1a0e}
 #rotate{display:none;position:fixed;inset:0;z-index:9;background:#1e140c;color:var(--p);align-items:center;justify-content:center;text-align:center;font-size:20px;padding:30px}
 body.portrait.touch #rotate{display:flex}
 @media (max-height:500px){
@@ -150,8 +164,8 @@ body.portrait.touch #rotate{display:flex}
     <h1>TOPÇULAR</h1>
     <div class="tag">Rumeli'den Viyana'ya · 20 kuşatma</div>
     <button class="bigbtn" id="playBtn">SEFERE BAŞLA</button>
-    <div class="row"><button class="btn2" id="howBtn">Nasıl Oynanır</button><button class="btn2" id="sndBtn">Ses: Açık</button></div>
-    <div class="credit">Bir Mr. Anduv! yapımıdır. · v1.0</div>
+    <div class="row"><button class="btn2" id="howBtn">Nasıl Oynanır</button><button class="btn2" id="sndBtn">Ses: Açık</button><button class="btn2" id="setBtn">Ayarlar</button><button class="btn2" id="shareBtn">Arkadaşına öner</button></div>
+    <div class="credit">Bir Mr. Anduv! yapımıdır. · v1.1</div>
   </div>
 </div>
 
@@ -169,6 +183,7 @@ body.portrait.touch #rotate{display:flex}
 </div>
 
 <div id="overlay"><div class="card" id="card"></div></div>
+<div id="rh" class="panel hidden"></div>
 <div id="rotate"><div>↻<br>Topçular yatay oynanır.<br>Telefonunu yan çevir.</div></div>
 
 <script>
@@ -254,6 +269,54 @@ const SKEY='topcular_v1';
 let S={open:1,stars:[],sound:true};
 try{const r=localStorage.getItem(SKEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
+
+// ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
+const SURUM='1.1.0';
+const IPUCU={
+  nisan:['Nişan','Topunun önüne dokun ve hedefe doğru sürükle; ok uzadıkça güç artar. ▲▼ açıyı, −/+ gücü ince ayarlar.'],
+  ruzgar:['Rüzgâr','Sağ üstteki çubuk rüzgârı gösterir ve her turda değişir. Rüzgâr hangi yöne eserse gülle o yana kayar: ters rüzgârda biraz daha güç ver.'],
+  kaydir:['Savaş alanını kaydır','Boş alanı parmağınla sürükleyerek kaleyi ve topçularını görebilirsin. Silik noktalar önceki atışının izidir.'],
+  dusman:['Düşman sırası','Kale de karşılık verir. Önce en çok can yakanı, kale topunu sustur. Altı oyulan asker surdan düşer.'],
+  mola:['Mola','Sağ üstteki ❚❚ oyunu durdurur. Molada Nasıl Oynanır ve Ayarlar da var.'],
+  yildiz:['Yıldızlar','Kaleyi ne kadar az atışla alırsan o kadar çok yıldız: düşman sayısının iki katı atışta 3 yıldız. Haritadan dönüp yıldızlarını tamamlayabilirsin.'],
+  harita:['Sefer haritası','Kaleler sırayla açılır. Aldığın kaleye dokunup yeniden oynayabilirsin. Yandaki oklarla seferler arasında geçersin.'],
+  m_sacma:['Yeni mühimmat: Saçma','Beş küçük gülle yelpaze gibi saçılır. Surların üstündeki dağınık askerler için birebir.'],
+  m_humbara:['Yeni mühimmat: Humbara','Büyük patlama, geniş yarıçap ama az sayıda. Düşmanlar yan yanaysa kullan.'],
+  m_balyemez:['Yeni mühimmat: Balyemez','Ağır gülle rüzgârdan az etkilenir, taşı derin oyar. Kalın surlar için sakla.'],
+  d_tufek:['Yeni düşman: Tüfekçi','Kurşunu dümdüz ve hızlı gelir, rüzgâr onu pek savurmaz. Yakındaysa önce onu düşür.'],
+  d_havan:['Yeni düşman: Havan','Mermisi yüksekten düşer, geniş alana zarar verir; siper işe yaramaz. Önce havanı sustur.']
+};
+const RH_SIRA=['nisan','ruzgar','kaydir','dusman','mola','yildiz','harita','m_sacma','m_humbara','m_balyemez','d_tufek','d_havan'];
+const RH_BOLUM={m_sacma:3,m_humbara:5,m_balyemez:11,d_tufek:4,d_havan:9}; // ilk göründüğü bölüm
+const PK=MrAnduvPaket({ad:'Topçular',surum:SURUM,onek:'topcular_',androidId:'com.anduv.topcular',iosId:'',ipuclari:IPUCU,
+  eskiMi:S.open>1||S.stars.some(x=>x),
+  temel:['nisan','ruzgar','kaydir','dusman','mola','yildiz','harita'].concat(Object.keys(RH_BOLUM).filter(k=>RH_BOLUM[k]<S.open)),
+  paylasMetni:'Topçular: Osmanlı topçularıyla Rumeli\'den Viyana\'ya 20 kale kuşatması. Rüzgârı oku, açıyı ayarla, ateşle! Reklamsız, internetsiz.',
+  ilerleme:()=>`${S.open}/${LEVELS.length} bölüm açık · ★ ${S.stars.reduce((a,b)=>a+(b||0),0)}/${LEVELS.length*3}`,
+  tost:m=>toast(m)});
+let rhAktif=null;
+function rhKartHTML(k){const [b,m]=IPUCU[k];return`<b>${b}</b><p>${m}</p><div class="row"><button class="btn2 mini" data-rh="ok">Anladım</button><button class="btn2 ghost mini" data-rh="kapat">Rehberi kapat</button></div>`;}
+// kap verilirse kart o kutunun içine (sonuç kartı gibi), yoksa ekranın sol üstüne konur
+function rhGoster(k,kap){
+  if(rhAktif||!PK.gosterilsin(k))return false;
+  const el=kap||$('rh');rhAktif=k;
+  if(kap){kap.className='rhKart';}else{el.classList.remove('hidden');}
+  el.innerHTML=rhKartHTML(k);
+  el.querySelector('[data-rh=ok]').onclick=()=>{sndClick();PK.goruldu(k);rhGizle(el);};
+  el.querySelector('[data-rh=kapat]').onclick=()=>{sndClick();PK.kapat();rhGizle(el);toast('Rehber kapandı. Ayarlar → Nasıl Oynanır\'dan yeniden açabilirsin.');};
+  return true;
+}
+function rhGizle(el){rhAktif=null;const r=$('rh');r.classList.add('hidden');r.innerHTML='';if(el&&el!==r){el.className='';el.innerHTML='';}}
+// oyuncunun sırası: o bölümde ilk kez görülen öğe ya da temel ipucu
+function rhTur(){
+  if(state!=='aim'||turnTeam!==0||paused)return;
+  const c=[];
+  if(LV.n>1||shots>0)c.push('ruzgar');
+  for(const k of ['sacma','humbara','balyemez'])if(LV.ammo[k]>0)c.push('m_'+k);
+  for(const t of ['tufek','havan'])if(enemySpots.some(e=>e[0]===t))c.push('d_'+t);
+  if(LV.n>1)c.push('kaydir','mola');
+  for(const k of c)if(rhGoster(k))return;
+}
 
 // ================= BÖLÜM =================
 let LI=0,LV=null,T=TER.nehir;
@@ -430,18 +493,20 @@ function nextTurn(){
     if(ammo[weapon]<=0)weapon='gulle';
     banner('SENİN SIRAN',active.name);
     if(LV.n===1&&shots===0)setHint('Topunun önüne dokun ve hedefe doğru <b>sürükle</b>.<br>Sonra <b>ATEŞ!</b> düğmesine bas.');
+    setTimeout(rhTur,1500);
   }else{
     const list=units.filter(u=>u.team===1);
     do{eIdx=(eIdx+1)%list.length;}while(list[eIdx].dead);
     active=list[eIdx];aiPlan=planShot(active);thinkT=1.1;state='think';
     banner('DÜŞMAN SIRASI',active.name);
+    setTimeout(()=>{if(state==='think'||state==='fly')rhGoster('dusman');},1500);
   }
   updateHUD();
 }
 
 let overTimer=null;
 function endGame(win){
-  state='over';active=null;setHint(null);
+  state='over';active=null;setHint(null);rhGizle();
   const par=LV.foes*2,stars=shots<=par?3:shots<=LV.foes*3+3?2:1;
   if(win){S.stars[LI]=Math.max(S.stars[LI]||0,stars);S.open=Math.max(S.open,Math.min(LEVELS.length,LI+2));save();}
   clearTimeout(overTimer);
@@ -449,12 +514,22 @@ function endGame(win){
     if(state!=='over')return;
     const last=LI===LEVELS.length-1;
     if(win){sndWin();
+      const won=S.stars.filter(x=>x>0).length,esik=last?'son':won,sor=PK.puanSorulsunMu(esik,[3,10,'son']);
       showCard(`<h1>${last?'KIZIL ELMA!':'ZAFER!'}</h1><div class="sub">${LV.name} düştü</div>
        <div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?'':'off'}">★</span>`).join('')}</div>
        <p><b>${shots}</b> atışta kaleyi aldın. ${stars<3?`Üç yıldız için en fazla <b>${par}</b> atış.`:'Topçubaşı seni kutluyor!'}</p>
        ${last?'<p>Rumeli\'den Viyana\'ya bütün seferleri tamamladın. Yeni seferler yolda!</p>':''}
-       <div class="row"><button class="btn2" id="bMap">Harita</button><button class="btn2" id="bAgain">Tekrar</button>${last?'':'<button class="bigbtn" id="bNext">SONRAKİ ›</button>'}</div>`);
+       <div id="rhIc"></div>
+       ${sor?`<div class="help" id="puanKutu"><b>Kuşatma güzel gidiyor!</b> Topçular'ı beğendiysen mağazada bir puan verir misin? Bir önerin varsa onu da duymak isteriz.
+        <div class="row" style="margin-top:6px"><button class="btn2 mini" id="qP">★ Puan ver</button><button class="btn2 mini" id="qO">Önerim var</button><button class="btn2 ghost mini" id="qS">Sonra</button></div></div>`:''}
+       <div class="row"><button class="btn2" id="bMap">Harita</button><button class="btn2" id="bAgain">Tekrar</button><button class="btn2" id="bShare">Zaferi paylaş</button>${last?'':'<button class="bigbtn" id="bNext">SONRAKİ ›</button>'}</div>`);
       if(!last)$('bNext').onclick=()=>{sndClick();hideCard();startLevel(LI+1);};
+      $('bShare').onclick=()=>{sndClick();PK.paylas(`Topçular'da ${LV.name} kalesini ${shots} atışta aldım: ${'★'.repeat(stars)}${last?' Kızıl Elma düştü!':''} Sen kaç atışta alırsın?`);};
+      if(sor){PK.puanSoruldu(esik);const kapa=()=>{const k=$('puanKutu');if(k)k.remove();};
+        $('qP').onclick=()=>{sndClick();kapa();PK.puanVer();};
+        $('qO').onclick=()=>{sndClick();kapa();PK.bizeYaz();};
+        $('qS').onclick=()=>{sndClick();kapa();};}
+      rhGoster('yildiz',$('rhIc'));
     }else{sndLose();
       showCard(`<h1>BOZGUN</h1><div class="sub">Topçularımız düştü</div>
        <p>${LV.name} ayakta kaldı. Rüzgârı hesaba kat, önce en tehlikeli düşmanı sustur.</p>
@@ -870,6 +945,7 @@ function draw(){
 // ================= ARAYÜZ =================
 const $=id=>document.getElementById(id);
 function show(which){
+  rhGizle();
   $('menu').classList.toggle('show',which==='menu');
   $('map').classList.toggle('show',which==='map');
   $('hud').classList.toggle('hidden',which!=='game');
@@ -897,19 +973,26 @@ function setPause(p){
   if(paused===p)return;
   if(p&&(state==='brief'||state==='over'||state==='menu'||state==='map'))return;
   paused=p;
-  if(p){showCard(`<h1>MOLA</h1><div class="sub">${LV.n}. ${LV.name} · ${LV.year}</div>
+  if(p){rhGizle();pauseCard();}
+  else hideCard();
+}
+function pauseCard(){
+  showCard(`<h1>MOLA</h1><div class="sub">${LV.n}. ${LV.name} · ${LV.year}</div>
     <div class="row" style="flex-direction:column;align-items:center"><button class="bigbtn" id="pRes">DEVAM ET</button>
-    <div class="row"><button class="btn2" id="pRe">Yeniden Başla</button><button class="btn2" id="pMap">Harita</button><button class="btn2" id="pSnd">Ses: ${S.sound?'Açık':'Kapalı'}</button></div></div>`);
-    $('pRes').onclick=()=>{sndClick();setPause(false);};
-    $('pRe').onclick=()=>{paused=false;startLevel(LI);};
-    $('pMap').onclick=()=>{paused=false;openMap(LV.sefer);};
-    $('pSnd').onclick=()=>{S.sound=!S.sound;save();$('pSnd').textContent='Ses: '+(S.sound?'Açık':'Kapalı');syncSnd();};
-  }else hideCard();
+    <div class="row"><button class="btn2" id="pRe">Yeniden Başla</button><button class="btn2" id="pMap">Harita</button><button class="btn2" id="pSnd">Ses: ${S.sound?'Açık':'Kapalı'}</button></div>
+    <div class="row" style="margin-top:0"><button class="btn2" id="pHow">Nasıl Oynanır</button><button class="btn2" id="pSet">Ayarlar</button></div></div>`);
+  $('pRes').onclick=()=>{sndClick();setPause(false);};
+  $('pRe').onclick=()=>{paused=false;startLevel(LI);};
+  $('pMap').onclick=()=>{paused=false;openMap(LV.sefer);};
+  $('pSnd').onclick=()=>{S.sound=!S.sound;save();$('pSnd').textContent='Ses: '+(S.sound?'Açık':'Kapalı');syncSnd();};
+  $('pHow').onclick=()=>{sndClick();howCard(pauseCard);};
+  $('pSet').onclick=()=>{sndClick();ayarCard(pauseCard);};
 }
 
 function playerFire(){
   if(paused||state!=='aim'||!active||aimPow<0.05||ammo[weapon]<=0)return;
   ammo[weapon]--;shots++;active.lastPow=aimPow;setHint(null);
+  if(shots===1&&PK.gosterilsin('nisan'))PK.goruldu('nisan');
   fire(active,active.aim,aimPow,weapon);
   if(ammo[weapon]<=0)weapon='gulle';
   updateHUD();
@@ -920,7 +1003,7 @@ let mapSef=0;
 function openMap(sf){
   state='map';paused=false;if(sf==null)sf=Math.min(3,Math.floor((S.open-1)/5));mapSef=sf;
   if(!LV)setup(0);
-  show('map');renderMap();
+  show('map');renderMap();rhGoster('harita');
 }
 function renderMap(){
   const SF=SEFER[mapSef];
@@ -957,7 +1040,10 @@ function syncSnd(){$('sndBtn').textContent='Ses: '+(S.sound?'Açık':'Kapalı');
 function goMenu(){state='menu';paused=false;show('menu');$('playBtn').textContent=S.open>1||S.stars[0]?'DEVAM ET':'SEFERE BAŞLA';syncSnd();}
 $('playBtn').onclick=()=>{initAudio();sndClick();if(!S.stars[0]&&S.open===1)startLevel(0);else openMap();};
 $('sndBtn').onclick=()=>{S.sound=!S.sound;save();syncSnd();initAudio();sndClick();};
-$('howBtn').onclick=()=>{sndClick();showCard(`<h1>NASIL?</h1><div class="sub">Topçubaşının öğüdü</div>
+// Nasıl Oynanır: temel öğüt + bütün rehber ipuçları (görülmeyenler altın çerçeveli) + "Rehberi baştan göster"
+function howCard(back){
+  const d=PK.durum();
+  showCard(`<h1>NASIL?</h1><div class="sub">Topçubaşının öğüdü</div>
   <div class="help"><b>Nişan:</b> Topunun önüne dokun, atmak istediğin yöne sürükle. Ok uzadıkça güç artar. Bırakınca top atmaz.<br>
   <b>İnce ayar:</b> ▲▼ açı · −/+ güç. Klavyede ↑↓ ←→, Shift ile hassas.<br>
   <b>Ateş:</b> ATEŞ! düğmesi ya da Boşluk. Silik noktalar önceki atışının izidir.<br>
@@ -965,7 +1051,41 @@ $('howBtn').onclick=()=>{sndClick();showCard(`<h1>NASIL?</h1><div class="sub">To
   <b>Mühimmat:</b> Gülle sınırsız · Saçma 5'li yaylım · Humbara büyük patlama · Balyemez taşı derin oyar, rüzgâra direnir.<br>
   <b>Yıldız:</b> Ne kadar az atışla alırsan o kadar çok yıldız.<br>
   <b>Harita:</b> Boş alanı sürükleyerek savaş alanını kaydırabilirsin.</div>
-  <div class="row"><button class="bigbtn" id="bOk">TAMAM</button></div>`);$('bOk').onclick=()=>{sndClick();hideCard();};};
+  <div class="sub" style="margin:4px 0 0">Rehber${d.kapali?' (kapalı)':''} · altın çerçeveliler henüz görmediğin ipuçları</div>
+  <div class="rhListe">${RH_SIRA.map(k=>`<div class="${d.gor[k]?'':'yeni'}"><b>${IPUCU[k][0]}:</b> ${IPUCU[k][1]}</div>`).join('')}</div>
+  <div class="row"><button class="btn2" id="hBas">↺ Rehberi baştan göster</button><button class="bigbtn" id="bOk">TAMAM</button></div>`);
+  $('hBas').onclick=()=>{sndClick();PK.bastan();toast('Rehber açıldı, ipuçları yeniden gösterilecek.');howCard(back);};
+  $('bOk').onclick=()=>{sndClick();(back||hideCard)();};
+}
+// Ayarlar: ses, Nasıl Oynanır, puan ver (telefonda), arkadaşına öner, görüş ve öneri, verilerimi sil
+function ayarCard(back){
+  back=back||hideCard;
+  showCard(`<h1>AYARLAR</h1><div class="sub">Topçular · v${SURUM}</div>
+  <div class="row"><button class="btn2" id="aSnd">Ses: ${S.sound?'Açık':'Kapalı'}</button><button class="btn2" id="aHow">Nasıl Oynanır</button>${PK.mobil()?'<button class="btn2" id="aPuan">★ Puan ver</button>':''}<button class="btn2" id="aPay">Arkadaşına öner</button></div>
+  <div class="help"><b>Görüş ve öneri</b><br>Bir hata mı buldun, bir fikrin mi var? Bize yaz: e-posta sürüm bilgisiyle hazır açılır, sen gönderirsin.
+   <div class="row" style="margin-top:6px"><button class="btn2 mini" id="aYaz">Bize yaz</button></div></div>
+  <div class="help"><b>Verilerim</b><br>İlerlemen yalnız bu cihazda saklanır, hiçbir yere gönderilmez. İstersen hepsini buradan silebilirsin.
+   <div class="row" style="margin-top:6px"><button class="btn2 mini" id="aSil">Verilerimi sil</button></div></div>
+  <div class="row"><button class="bigbtn" id="aOk">TAMAM</button></div>
+  <div class="credit">Bir Mr. Anduv! yapımıdır.</div>`);
+  $('aSnd').onclick=()=>{S.sound=!S.sound;save();syncSnd();initAudio();sndClick();$('aSnd').textContent='Ses: '+(S.sound?'Açık':'Kapalı');};
+  $('aHow').onclick=()=>{sndClick();howCard(()=>ayarCard(back));};
+  if($('aPuan'))$('aPuan').onclick=()=>{sndClick();PK.puanVer();};
+  $('aPay').onclick=()=>{sndClick();PK.paylas();};
+  $('aYaz').onclick=()=>{sndClick();PK.bizeYaz();};
+  $('aSil').onclick=()=>{sndClick();silCard(back);};
+  $('aOk').onclick=()=>{sndClick();back();};
+}
+function silCard(back){
+  showCard(`<h1>EMİN MİSİN?</h1><div class="sub">Verilerimi sil</div>
+  <p>Açılan bölümler, yıldızlar, ses ayarı ve rehber ilerlemen bu cihazdan silinecek. Bu işlem geri alınamaz.</p>
+  <div class="row"><button class="btn2" id="sNo">Vazgeç</button><button class="bigbtn" id="sYes">EVET, SİL</button></div>`);
+  $('sNo').onclick=()=>{sndClick();ayarCard(back);};
+  $('sYes').onclick=async()=>{sndClick();await PK.verileriSil();S={open:1,stars:[],sound:true};setup(0);paused=false;goMenu();toast('Verilerin bu cihazdan silindi.');};
+}
+$('howBtn').onclick=()=>{sndClick();howCard();};
+$('setBtn').onclick=()=>{sndClick();ayarCard();};
+$('shareBtn').onclick=()=>{sndClick();PK.paylas();};
 
 // ================= GİRDİ =================
 function toWorld(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*DPR/scale+camX,y:(e.clientY-r.top)*DPR/scale+camY};}

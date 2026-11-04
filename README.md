@@ -4,6 +4,7 @@ Osmanlı topçularıyla sıra tabanlı kuşatma oyunu (Worms / Angry Birds tür�
 
 ## Klasörler
 - `www/index.html` → Oyunun tamamı (tek dosya, HTML5 canvas, dış bağımlılık yok, internetsiz çalışır)
+- `www/paket.js` → Mr. Anduv! ortak test önerileri paketi (rehber, Nasıl Oynanır, puan ver, paylaş, bize yaz, verilerimi sil); eklentiler `@capacitor-community/in-app-review` ve `@capacitor/share`
 - `android/` → Android Studio projesi (Capacitor, paket `com.anduv.topcular`, yatay kilitli)
 - `ios/` → Xcode projesi (Capacitor, yatay kilitli)
 - `assets/` → İkon 1024, Android ön plan ikonu, açılış ekranı, Google Play öne çıkan görsel

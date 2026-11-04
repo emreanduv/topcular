@@ -6,7 +6,8 @@
 - Kategori: Oyun → Strateji (alt tür: topçu / kuşatma, sıra tabanlı)
 - Fiyat: Ücretsiz, reklamsız, uygulama içi satın alma yok
 - Yaş sınıflandırması: Çizgi film tarzı hafif şiddet (kan yok). Beklenen: Google Play IARC 7+ / PEGI 7, Apple 9+
-- Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
+- Veri toplama: Yok (ilerleme yalnızca cihazda saklanır; Ayarlar → Verilerimi sil ile silinir)
+- Gizlilik politikası: https://emreanduv.github.io/topcular/
 - Diller: Türkçe
 - Destek / iletişim e-postası: emreanduvart@gmail.com
 - Geliştirici adı: Mr. Anduv!
@@ -16,7 +17,7 @@
 ## Türkçe
 
 **Kısa açıklama (Google Play, en fazla 80 karakter)**
-Osmanlı topçularıyla Rumeli'den Viyana'ya 20 kale kuşatması. Nişan al, ateş!
+Osmanlı topçu oyunu: 20 kale kuşatması, rüzgâr hesabı ve sıra tabanlı atış!
 
 **Alt başlık (App Store, en fazla 30 karakter)**
 Rumeli'den Viyana'ya kuşatma
@@ -25,7 +26,7 @@ Rumeli'den Viyana'ya kuşatma
 Güvercinlik'ten Viyana'ya 20 tarihî kuşatma. Rüzgârı oku, açıyı ayarla, surları yık. Reklamsız ve internetsiz.
 
 **Uzun açıklama**
-Topçubaşı seni bekliyor! Osmanlı topçularının başına geç; Tuna kıyısındaki ilk kalelerden Kızıl Elma Viyana'ya kadar 20 tarihî kuşatmada surları döv.
+Topçubaşı seni bekliyor! Topçular, Osmanlı topçularıyla oynanan sıra tabanlı bir kuşatma ve top atma strateji oyunu. Tuna kıyısındaki ilk kalelerden Kızıl Elma Viyana'ya kadar 20 tarihî kale kuşatmasında rüzgârı hesapla, açını ve gücünü ayarla, gülleyle surları yık.
 
 Topunun önüne dokun, hedefe doğru sürükle, açını ve gücünü ince ayarla ve ateş! Rüzgâr her turda değişir: gülleler havada savrulur, oklar rüzgârla sürüklenir. Her atış toprağı ve taşı oyar. Altı oyulan kale savunucuları surlardan düşer.
 
@@ -44,12 +45,20 @@ Kısa oturumlar için ideal: bir kuşatma birkaç dakika sürer.
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
 topçu,kuşatma,osmanlı,top,kale,strateji,tarih,yeniçeri,viyana,artillery,siege
 
+**Sürüm 1.1 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
+Test ekibimizin önerileriyle gelen yenilikler:
+• Rehber: oyunda yeni bir şeyle ilk karşılaştığında kısa bir ipucu çıkar ("Anladım" ya da "Rehberi kapat")
+• Nasıl Oynanır: bütün ipuçları tek ekranda; ana menüden, moladan ve Ayarlar'dan açılır, rehber baştan gösterilebilir
+• Ayarlar: ses, Puan ver, Arkadaşına öner, Görüş ve öneri (Bize yaz) ve Verilerimi sil
+• Zaferini arkadaşlarınla paylaş
+Test ekibimize teşekkürler!
+
 ---
 
 ## English
 
 **Short description (Google Play, max 80)**
-Lead Ottoman cannoneers across 20 historic sieges from the Balkans to Vienna.
+Ottoman artillery game: 20 castle sieges, wind and angle, turn-based cannon fire
 
 **Subtitle (App Store, max 30)**
 Artillery siege game
@@ -58,7 +67,7 @@ Artillery siege game
 20 historic sieges from the Balkans to Vienna. Read the wind, set your angle and bring down the walls. No ads, works offline.
 
 **Full description**
-Take command of the Ottoman cannoneers and batter the walls of 20 historic fortresses, from the first castles on the Danube all the way to Vienna.
+Take command of the Ottoman cannoneers in Topçular, a turn-based artillery and siege strategy game. Read the wind, set your angle and power, and fire your cannon to destroy the walls of 20 historic castles, from the first fortresses on the Danube all the way to Vienna.
 
 Tap in front of your cannon, drag towards the target, fine-tune angle and power, then fire! The wind changes every turn and pushes cannonballs and arrows off course. Every shot carves through earth and stone, and defenders fall when the walls under them give way.
 
@@ -70,6 +79,14 @@ The fortress fights back. Archers, musketeers, fortress cannons and mortars retu
 • Wind, range and angle: aim like a real artilleryman
 • 3 stars per level: take the fortress in as few shots as you can
 • No ads, works offline, no data collected
+
+**Version 1.1 notes (What's New, no emoji)**
+New in this update, from our testers' suggestions:
+• Tips: a short tip appears the first time you meet something new ("Anladım" or "Rehberi kapat")
+• How to Play: every tip on one screen, from the main menu, the pause menu and Settings; tips can be shown again
+• Settings: sound, Rate the game, Tell a friend, Feedback (Write to us) and Delete my data
+• Share your victories with friends
+Thanks to our test team!
 
 ---
 
