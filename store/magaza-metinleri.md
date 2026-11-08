@@ -45,6 +45,15 @@ Kısa oturumlar için ideal: bir kuşatma birkaç dakika sürer.
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
 topçu,kuşatma,osmanlı,top,kale,strateji,tarih,yeniçeri,viyana,artillery,siege
 
+**Sürüm 1.2 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
+Kuşatma artık daha canlı:
+• Topunu yürüt: her sırada topunu biraz ileri geri sürüp daha iyi bir açı ya da siper bulabilirsin
+• Sıra süresi: her sıranın bir süresi var; ateşten sonra 3 saniye siper alma fırsatı
+• İkmal sandıkları: ordudan paraşütle mühimmat ve şifa sandıkları iner
+• Uzayan kuşatmada sular yükselir: alçakta kalan top boğulur
+• Uçurumdan düşen top hasar alır
+(1.1 henüz yayınlanmadıysa aşağıdaki 1.1 notlarını da bunların altına ekle.)
+
 **Sürüm 1.1 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
 Test ekibimizin önerileriyle gelen yenilikler:
 • Rehber: oyunda yeni bir şeyle ilk karşılaştığında kısa bir ipucu çıkar ("Anladım" ya da "Rehberi kapat")
@@ -79,6 +88,14 @@ The fortress fights back. Archers, musketeers, fortress cannons and mortars retu
 • Wind, range and angle: aim like a real artilleryman
 • 3 stars per level: take the fortress in as few shots as you can
 • No ads, works offline, no data collected
+
+**Version 1.2 notes (What's New, no emoji)**
+Sieges just got livelier:
+• Move your cannon: roll it a little each turn to find a better angle or cover
+• Turn timer: every turn is timed, with 3 seconds to take cover after you fire
+• Supply crates: ammunition and healing crates parachute in from the army
+• Long sieges flood the field: the water rises every turn and low cannons drown
+• Cannons take damage when they fall from cliffs
 
 **Version 1.1 notes (What's New, no emoji)**
 New in this update, from our testers' suggestions:

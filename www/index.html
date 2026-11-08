@@ -19,6 +19,7 @@ button{font-family:inherit}
 #title span{font-size:12px;opacity:.85}
 #turn{font-size:14px;text-align:center;min-width:170px}
 #turn small{display:block;opacity:.75;font-size:11px;letter-spacing:1px}
+#tmr{display:inline-block;min-width:44px;padding:6px 10px;text-align:center;font:bold 20px Georgia;color:var(--a);background:#2a1a0ecc;border:1px solid #e0b04a88;border-radius:8px}#tmr.low{color:#ff8a7a;border-color:#ff8a7a}
 .rgt{display:flex;gap:8px;align-items:flex-start}
 #windBox{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1px;height:40px}
 #windBar{width:100px;height:10px;background:#0006;border:1px solid #e0b04a88;position:relative;border-radius:5px;overflow:hidden}
@@ -36,6 +37,7 @@ button{font-family:inherit}
 .wbtn small{opacity:.85}
 #aimInfo{font-size:14px;white-space:nowrap;display:flex;gap:12px;padding:5px 8px}
 .ctl{display:flex;align-items:center;gap:5px}
+#walkBar{display:inline-block;width:42px;height:8px;border-radius:4px;background:#0006;border:1px solid #e0b04a66;overflow:hidden}#walkBar i{display:block;height:100%;width:0;background:#7fc3e8}
 .ctl b{min-width:42px;text-align:center;display:inline-block;color:var(--a)}
 .sbtn{width:32px;height:32px;border-radius:6px;border:1px solid #e0b04a88;background:#3a2516;color:var(--p);font:bold 14px Georgia;cursor:pointer;touch-action:none}
 .sbtn:active{background:var(--k)}
@@ -138,6 +140,7 @@ body.portrait.touch #rotate{display:flex}
     <div class="panel" id="title"><b>TOPÇULAR</b><span id="lvTitle">—</span></div>
     <div class="panel" id="turn">—</div>
     <div class="rgt">
+      <span id="tmr" style="display:none"></span>
       <div class="panel" id="windBox"><span>RÜZGÂR</span><div id="windBar"><div id="windFill"></div></div><span id="windTxt">0</span></div>
       <button class="rbtn" id="pauseBtn" title="Duraklat">❚❚</button>
     </div>
@@ -149,7 +152,7 @@ body.portrait.touch #rotate{display:flex}
       <button class="wbtn" data-w="humbara"><i style="width:15px;height:15px"></i><span class="wl">Humbara</span> <small id="am_humbara">×2</small></button>
       <button class="wbtn" data-w="balyemez"><i style="width:15px;height:15px;background:#3b3026"></i><span class="wl">Balyemez</span> <small id="am_balyemez">×2</small></button>
     </div>
-    <div class="panel" id="aimInfo"><span class="ctl"><button class="sbtn" data-k="ang" data-d="-1">▼</button><span class="lb">Açı</span><b id="angT">35°</b><button class="sbtn" data-k="ang" data-d="1">▲</button></span><span class="ctl"><button class="sbtn" data-k="pow" data-d="-1">−</button><span class="lb">Güç</span><b id="powT">%60</b><button class="sbtn" data-k="pow" data-d="1">+</button></span></div>
+    <div class="panel" id="aimInfo"><span class="ctl"><button class="sbtn" data-k="mv" data-d="-1">◄</button><span class="lb">Yürü</span><span id="walkBar"><i id="walkT"></i></span><button class="sbtn" data-k="mv" data-d="1">►</button></span><span class="ctl"><button class="sbtn" data-k="ang" data-d="-1">▼</button><span class="lb">Açı</span><b id="angT">35°</b><button class="sbtn" data-k="ang" data-d="1">▲</button></span><span class="ctl"><button class="sbtn" data-k="pow" data-d="-1">−</button><span class="lb">Güç</span><b id="powT">%60</b><button class="sbtn" data-k="pow" data-d="1">+</button></span></div>
     <button id="fireBtn">ATEŞ!</button>
   </div>
   <div id="hint" class="panel hidden"></div>
@@ -165,7 +168,7 @@ body.portrait.touch #rotate{display:flex}
     <div class="tag">Rumeli'den Viyana'ya · 20 kuşatma</div>
     <button class="bigbtn" id="playBtn">SEFERE BAŞLA</button>
     <div class="row"><button class="btn2" id="howBtn">Nasıl Oynanır</button><button class="btn2" id="sndBtn">Ses: Açık</button><button class="btn2" id="setBtn">Ayarlar</button><button class="btn2" id="shareBtn">Arkadaşına öner</button></div>
-    <div class="credit">Bir Mr. Anduv! yapımıdır. · v1.1</div>
+    <div class="credit">Bir Mr. Anduv! yapımıdır. · v1.2</div>
   </div>
 </div>
 
@@ -189,7 +192,10 @@ body.portrait.touch #rotate{display:flex}
 <script>
 'use strict';
 // ================= SABİTLER =================
-const W=2400,H=900,WATER=832,G=620,US=2.0,AIM_LEN=320,PV=1200;
+const W=2400,H=900,WATER0=832,G=620,US=2.0,AIM_LEN=320,PV=1200;
+let WATER=WATER0;
+// sıra kuralları: yürüme yolu, sıra süresi, atış sonrası siper süresi
+const WALK=230,WALK_V=85,RETREAT=3;
 const KIND={
   gulle:{r:33,dmg:45,size:6,wm:1,sm:0.72},
   sacma:{r:16,dmg:18,size:3.4,wm:1.2,sm:0.6},
@@ -271,7 +277,7 @@ try{const r=localStorage.getItem(SKEY);if(r)S=Object.assign(S,JSON.parse(r));}ca
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
 
 // ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
-const SURUM='1.1.0';
+const SURUM='1.2.0';
 const IPUCU={
   nisan:['Nişan','Topunun önüne dokun ve hedefe doğru sürükle; ok uzadıkça güç artar. ▲▼ açıyı, −/+ gücü ince ayarlar.'],
   ruzgar:['Rüzgâr','Sağ üstteki çubuk rüzgârı gösterir ve her turda değişir. Rüzgâr hangi yöne eserse gülle o yana kayar: ters rüzgârda biraz daha güç ver.'],
@@ -284,9 +290,13 @@ const IPUCU={
   m_humbara:['Yeni mühimmat: Humbara','Büyük patlama, geniş yarıçap ama az sayıda. Düşmanlar yan yanaysa kullan.'],
   m_balyemez:['Yeni mühimmat: Balyemez','Ağır gülle rüzgârdan az etkilenir, taşı derin oyar. Kalın surlar için sakla.'],
   d_tufek:['Yeni düşman: Tüfekçi','Kurşunu dümdüz ve hızlı gelir, rüzgâr onu pek savurmaz. Yakındaysa önce onu düşür.'],
-  d_havan:['Yeni düşman: Havan','Mermisi yüksekten düşer, geniş alana zarar verir; siper işe yaramaz. Önce havanı sustur.']
+  d_havan:['Yeni düşman: Havan','Mermisi yüksekten düşer, geniş alana zarar verir; siper işe yaramaz. Önce havanı sustur.'],
+  yuru:['Topu yürüt','◄ ► ile topunu her sırada biraz ileri geri sürebilirsin. Daha iyi bir açı ya da siper bul. Uçurumdan düşen top hasar alır.'],
+  sure:['Sıra süresi','Her sıranın bir süresi var, sağ üstte geri sayar. Süre biterse atış hakkın düşmana geçer. Ateş ettikten sonra 3 saniye siper alabilirsin.'],
+  sandik:['İkmal sandığı','Ordudan paraşütle sandık iner. Topunu üstüne sür: içinden mühimmat ya da şifa çıkar. Gülle değerse sandık patlar!'],
+  anioolum:['Sular yükseliyor','Kuşatma uzadı! Her turda su biraz yükselir, alçakta kalan top boğulur. Topunu yükseğe sür, kaleyi çabuk düşür.']
 };
-const RH_SIRA=['nisan','ruzgar','kaydir','dusman','mola','yildiz','harita','m_sacma','m_humbara','m_balyemez','d_tufek','d_havan'];
+const RH_SIRA=['nisan','yuru','sure','sandik','anioolum','ruzgar','kaydir','dusman','mola','yildiz','harita','m_sacma','m_humbara','m_balyemez','d_tufek','d_havan'];
 const RH_BOLUM={m_sacma:3,m_humbara:5,m_balyemez:11,d_tufek:4,d_havan:9}; // ilk göründüğü bölüm
 const PK=MrAnduvPaket({ad:'Topçular',surum:SURUM,onek:'topcular_',androidId:'com.anduv.topcular',iosId:'',ipuclari:IPUCU,
   eskiMi:S.open>1||S.stars.some(x=>x),
@@ -311,7 +321,7 @@ function rhGizle(el){rhAktif=null;const r=$('rh');r.classList.add('hidden');r.in
 function rhTur(){
   if(state!=='aim'||turnTeam!==0||paused)return;
   const c=[];
-  if(LV.n>1||shots>0)c.push('ruzgar');
+  if(LV.n>1||shots>0)c.push('yuru','sure','ruzgar');
   for(const k of ['sacma','humbara','balyemez'])if(LV.ammo[k]>0)c.push('m_'+k);
   for(const t of ['tufek','havan'])if(enemySpots.some(e=>e[0]===t))c.push('d_'+t);
   if(LV.n>1)c.push('kaydir','mola');
@@ -447,6 +457,7 @@ let units=[],projs=[],parts=[],texts=[],arrows=[],clouds=[];
 let wind=0,state='menu',paused=false,turnTeam=0,pIdx=-1,eIdx=-1,active=null,shots=0,enemyShots=0;
 let weapon='gulle',ammo={},aimPow=0.6,settleT=0,thinkT=0,aiPlan=null,time=0,smokeT=0,introT=0;
 let aiming=false,panning=false,dragPt=null,lastPanX=0,hintOn=false;
+let turnT=0,retreatT=0,walkLeft=0,playerTurns=0,sdRound=-1,waterTo=WATER0,crates=[],tickS=-1,dustT=0;
 for(let i=0;i<9;i++)clouds.push({x:rnd(-300,W),y:rnd(60,300),s:rnd(0.7,1.5)});
 
 const PNAMES=['Topçu Hasan','Topçu Ali','Topçu Osman'];
@@ -456,12 +467,12 @@ function spawn(team,type,x,name){
   return{team,type,x,y:surfaceY(x)-1,vx:0,vy:0,hp,max:hp,name,air:false,aim:team===0?35:150,dead:false,gone:false,recoil:0,flash:0,lastPow:0.6,lastPath:null};
 }
 function setup(i){
-  LI=i;LV=levelInfo(i);T=TER[LV.ter];
+  LI=i;LV=levelInfo(i);T=TER[LV.ter];WATER=waterTo=WATER0;
   buildWorld();
   const px=LV.cannons===3?[170,310,450]:[200,360];
   units=px.map((x,k)=>spawn(0,'top',x,PNAMES[k]));
   for(const [t,x] of enemySpots)units.push(spawn(1,t,x,ETYPE[t].name));
-  projs=[];parts=[];texts=[];arrows=[];
+  projs=[];parts=[];texts=[];arrows=[];crates=[];playerTurns=0;sdRound=-1;turnT=0;retreatT=0;walkLeft=0;
   shots=0;enemyShots=0;pIdx=-1;eIdx=-1;ammo=Object.assign({},LV.ammo);weapon='gulle';wind=0;
 }
 
@@ -481,12 +492,24 @@ function startLevel(i){
   updateHUD();
 }
 
+function sdStart(){return LV.foes*4+4;}
+function turnLimit(){return LV.n===1?60:LV.n<=3?45:30;}
 function nextTurn(){
   const pl=units.filter(u=>u.team===0&&!u.dead),en=units.filter(u=>u.team===1&&!u.dead);
   if(!en.length)return endGame(true);
   if(!pl.length)return endGame(false);
+  // ani ölüm: kuşatma uzayınca her turdan önce su yükselir
+  if(turnTeam===1&&playerTurns>=sdStart()&&sdRound!==playerTurns&&WATER>380){
+    sdRound=playerTurns;waterTo=Math.max(380,WATER-20);state='rise';active=null;
+    banner('SULAR YÜKSELİYOR',playerTurns===sdStart()?'Kuşatma uzadı!':'');
+    if(!rhGoster('anioolum')&&playerTurns===sdStart())toast('Alçakta kalan top boğulur!');
+    updateHUD();return;
+  }
   wind=Math.round(rnd(-1,1)*LV.wind);turnTeam=1-turnTeam;manualCam=false;
   if(turnTeam===0){
+    playerTurns++;turnT=turnLimit();retreatT=0;walkLeft=WALK;tickS=-1;
+    if(playerTurns===sdStart()-1)toast('Kuşatma uzuyor: gelecek turdan itibaren sular yükselecek!');
+    if(LV.n>=2&&crates.filter(c=>!c.gone).length<2&&playerTurns>1&&Math.random()<0.4)dropCrate();
     const list=units.filter(u=>u.team===0);
     do{pIdx=(pIdx+1)%list.length;}while(list[pIdx].dead);
     active=list[pIdx];aimPow=active.lastPow;state='aim';
@@ -643,7 +666,10 @@ function explode(x,y,r,dmg,sm){
       u.vx+=nx*f*260*m;u.vy+=(Math.min(ny,0)*f*260-f*180)*m;u.air=true;
     }
   }
+  const pat=[];
+  for(const c of crates){if(c.gone)continue;if(Math.hypot(c.x-x,c.y-12-y)<r+16){c.gone=true;pat.push(c);}else if(Math.hypot(c.x-x,c.y-y)<r+40&&c.land)c.land=false;}
   shake+=r*0.3;sndBoom(r/30);
+  for(const c of pat)explode(c.x,c.y-12,24,14,0.5);
 }
 
 function splashAt(x,size){
@@ -662,6 +688,73 @@ function damage(u,amt){
   }
 }
 
+// ================= YÜRÜME =================
+function walk(u,dir,dt){
+  if(u.air||walkLeft<=0)return;
+  const step=Math.min(WALK_V*dt,walkLeft),nx=u.x+dir*step;
+  if(nx<30||nx>LV.cx-280){return;}
+  let ny=u.y,k=0;
+  if(solid(nx,ny)){while(solid(nx,ny)&&k<=14){ny--;k++;}if(k>14)return;}   // yokuş: en fazla 14 birim tırmanır
+  else{while(!solid(nx,ny+1)&&k<=12){ny++;k++;}
+    if(k>12){u.x=nx;u.air=true;u.vx=dir*50;u.vy=0;walkLeft=0;return;}}   // uçurum: düşer
+  if(solid(nx,ny-20*US))return;   // tavan
+  u.x=nx;u.y=ny;walkLeft-=step;u.wheel=(u.wheel||0)+dir*step*0.08;
+  dustT-=dt;if(dustT<=0){dustT=0.12;parts.push({type:'debris',x:u.x-dir*14,y:u.y-2,vx:-dir*rnd(10,40),vy:rnd(-60,-20),life:0.4,max:0.4,size:2,g:400,c:T&&T.top||'#8b6a3f'});}
+  manualCam=false;updateWalkHUD();
+}
+function updateWalkHUD(){const e=$('walkT');if(e)e.style.width=(active&&active.team===0&&state==='aim'?Math.round(walkLeft/WALK*100):0)+'%';}
+function updateTimer(){const e=$('tmr');if(!e)return;
+  if(state==='aim'&&active&&active.team===0){const v=Math.max(0,Math.ceil(turnT));e.textContent=v;e.className=v<=5?'low':'';e.style.display='';}
+  else if(retreatT>0&&(state==='fly'||state==='settle')){e.textContent='SİPER '+Math.ceil(retreatT);e.className='low';e.style.display='';}
+  else e.style.display='none';}
+
+// ================= İKMAL SANDIĞI =================
+function dropCrate(){
+  const lo=60,hi=Math.min(LV.cx-320,lo+760);
+  for(let t=0;t<12;t++){const x=rnd(lo,hi),sy=surfaceY(x);if(sy<WATER-10){
+    const pool=['sacma','humbara','balyemez'].filter(k=>LV.ammo[k]>0);
+    crates.push({x,y:-30,vy:55,land:false,gone:false,kind:pool.length&&Math.random()<0.65?pool[Math.floor(Math.random()*pool.length)]:'sifa',chute:true});
+    toast('Ordudan ikmal sandığı geliyor!');return;}}
+}
+function updateCrates(dt){
+  for(const c of crates){
+    if(c.gone)continue;
+    if(!c.land){
+      if(c.chute){c.vy=55;c.x+=wind*0.25*dt;}else c.vy+=G*dt;
+      let ny=c.y+c.vy*dt;
+      if(solid(c.x,ny)){let k=0;while(solid(c.x,ny)&&k<60){ny--;k++;}c.y=ny;c.land=true;c.chute=false;c.vy=0;sndThud();if(state==='aim')rhGoster('sandik');}
+      else c.y=ny;
+      if(c.y>WATER+4&&!solid(c.x,WATER)){c.gone=true;splashAt(c.x,4);}
+      if(c.y>H+20||c.x<-50||c.x>W+50)c.gone=true;
+    }else if(!solid(c.x,c.y+1)){c.land=false;c.vy=0;}
+    if(c.y>WATER+4&&!solid(c.x,WATER)){c.gone=true;splashAt(c.x,4);continue;}
+    for(const u of units){
+      if(u.team!==0||u.dead||u.gone)continue;
+      if(Math.abs(u.x-c.x)<30*US&&Math.abs(u.y-c.y)<26*US){openCrate(c,u);break;}
+    }
+  }
+}
+function openCrate(c,u){
+  c.gone=true;sndClick();tone(520,780,0.18,0.15,'triangle');
+  for(let k=0;k<10;k++)parts.push({type:'spark',x:c.x,y:c.y-12,vx:rnd(-120,120),vy:rnd(-200,-60),life:0.5,max:0.5,size:2.5,g:400});
+  if(c.kind==='sifa'){const a=Math.min(40,u.max-u.hp);u.hp+=a;texts.push({x:u.x,y:u.y-62*US,t:'+'+a,life:1.3,c:'#8be07a'});toast(`${u.name} şifa buldu: +${a} can`);}
+  else{const n=c.kind==='sacma'?2:1;ammo[c.kind]=(ammo[c.kind]||0)+n;texts.push({x:u.x,y:u.y-62*US,t:`+${n} ${WNAMES[c.kind]}`,life:1.5,c:'#ffe08a'});toast(`Sandıktan ${n} ${WNAMES[c.kind]} çıktı!`);}
+  updateHUD();
+}
+function drawCrates(){
+  for(const c of crates){if(c.gone)continue;
+    ctx.save();ctx.translate(c.x,c.y);ctx.scale(US,US);
+    if(c.chute){ctx.strokeStyle='rgba(60,40,20,.8)';ctx.lineWidth=0.6;ctx.beginPath();ctx.moveTo(-7,-12);ctx.lineTo(-15,-30);ctx.moveTo(7,-12);ctx.lineTo(15,-30);ctx.moveTo(0,-12);ctx.lineTo(0,-32);ctx.stroke();
+      ctx.fillStyle='#b8261e';ctx.beginPath();ctx.moveTo(-17,-30);ctx.quadraticCurveTo(0,-50,17,-30);ctx.quadraticCurveTo(0,-36,-17,-30);ctx.fill();
+      ctx.fillStyle='#f3e4c0';ctx.beginPath();ctx.moveTo(-6,-41);ctx.quadraticCurveTo(0,-44,6,-41);ctx.lineTo(4,-32);ctx.lineTo(-4,-32);ctx.closePath();ctx.fill();}
+    const sifa=c.kind==='sifa';
+    ctx.fillStyle=sifa?'#3f6e3a':'#8a5a2b';ctx.strokeStyle='#2b1a0e';ctx.lineWidth=1;ctx.fillRect(-8,-13,16,13);ctx.strokeRect(-8,-13,16,13);
+    ctx.fillStyle='#e0b04a';ctx.fillRect(-8,-8,16,2.4);ctx.fillRect(-1.2,-13,2.4,13);
+    if(sifa){ctx.fillStyle='#f3e4c0';ctx.beginPath();ctx.arc(0,-6.8,3.2,0,7);ctx.fill();ctx.fillStyle='#3f6e3a';ctx.beginPath();ctx.arc(1.2,-6.8,2.6,0,7);ctx.fill();}
+    else{ctx.fillStyle='#151515';ctx.beginPath();ctx.arc(-4,-4,2,0,7);ctx.arc(4,-4,2,0,7);ctx.fill();}
+    ctx.restore();}
+}
+
 // ================= BİRİM FİZİĞİ =================
 function updateUnits(dt){
   for(const u of units){
@@ -674,7 +767,7 @@ function updateUnits(dt){
       let ny=u.y+u.vy*dt;
       if(u.vy>0&&solid(u.x,ny)){
         let k=0;while(solid(u.x,ny)&&k<80){ny--;k++;}
-        if(u.vy>380&&!u.dead)damage(u,Math.round((u.vy-380)*0.08));
+        if(u.vy>360&&!u.dead)damage(u,Math.round((u.vy-360)*0.1));
         u.y=ny;u.vy=0;u.vx=0;u.air=false;
       }else if(u.vy<0&&solid(u.x,ny-24*US)){u.vy=0;}
       else u.y=ny;
@@ -691,7 +784,7 @@ function updateUnits(dt){
 }
 
 // ================= GÜNCELLEME =================
-const keys={},hold={ang:0,pow:0};
+const keys={},hold={ang:0,pow:0,mv:0};
 function update(dt){
   time+=dt;
   for(const c of clouds){c.x+=(wind*0.35+8)*dt;if(c.x>W+400)c.x=-400;if(c.x<-400)c.x=W+400;}
@@ -701,6 +794,20 @@ function update(dt){
   for(let i=arrows.length-1;i>=0;i--){const a=arrows[i];if(!solid(a.x+Math.cos(a.a)*2,a.y+Math.sin(a.a)*2))arrows.splice(i,1);}
   if(state!=='menu'&&state!=='map')updateUnits(dt);
 
+  updateCrates(dt);
+  const canWalk=active&&active.team===0&&!active.dead&&!active.gone&&(state==='aim'||((state==='fly'||state==='settle')&&retreatT>0));
+  if(canWalk){const d=(keys.a||keys.A?-1:0)+(keys.d||keys.D?1:0)+hold.mv;if(d)walk(active,Math.sign(d),dt);}
+  if((state==='fly'||state==='settle')&&retreatT>0){retreatT=Math.max(0,retreatT-dt);updateTimer();}
+  if(state==='aim'&&active&&(active.dead||active.gone)){state='settle';settleT=0;}
+  if(state==='aim'&&active&&!rhAktif&&!hintOn&&!$('overlay').classList.contains('show')){
+    turnT-=dt;const sN=Math.ceil(turnT);
+    if(sN!==tickS){tickS=sN;updateTimer();if(sN<=5&&sN>0)tone(880,880,0.05,0.08,'square');}
+    if(turnT<=0){aiming=false;dragPt=null;setHint(null);toast('Süre doldu! Sıra düşmana geçti.');state='settle';settleT=0;updateHUD();}
+  }
+  if(state==='rise'){
+    WATER=Math.max(waterTo,WATER-40*dt);
+    if(WATER<=waterTo){state='settle';settleT=0;}
+  }
   if(state==='aim'&&active){
     let ch=false;const fine=keys.Shift?0.25:1;
     const da=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0)+hold.ang,dp=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)+hold.pow;
@@ -714,7 +821,7 @@ function update(dt){
   }
   if(state==='fly'){updateProjs(dt);if(!projs.length){state='settle';settleT=0;}}
   if(state==='settle'){
-    if(units.every(u=>u.gone||!u.air))settleT+=dt;else settleT=0;
+    if(units.every(u=>u.gone||!u.air)&&retreatT<=0&&crates.every(c=>c.gone||c.land))settleT+=dt;else settleT=0;
     if(settleT>0.7)nextTurn();
   }
   shake=Math.max(0,shake-dt*28);
@@ -866,6 +973,7 @@ function drawUnit(u){
     ctx.font='bold 20px Georgia';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,0.75)';
     ctx.strokeText(u.name,u.x,hy-6);ctx.fillStyle=u.team===0?'#ffe7b8':'#d8e6f5';ctx.fillText(u.name,u.x,hy-6);
   }
+  if(u===active&&u.team===0&&state==='aim'&&walkLeft<WALK){const hy=u.y+8;ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(u.x-27,hy,54,6);ctx.fillStyle='#7fc3e8';ctx.fillRect(u.x-26,hy+1,52*walkLeft/WALK,4);}
   if(u===active&&(state==='aim'||state==='think')){
     const by=u.y-50*US-30+Math.sin(time*5)*4;
     ctx.fillStyle='#e0b04a';ctx.strokeStyle='#5a3a10';ctx.lineWidth=1.5;
@@ -929,7 +1037,9 @@ function draw(){
   drawTent(48);drawFlag(102,surfaceY(102),true);
   if(flagSpot){const fy=surfaceY(flagSpot.x);if(fy<flagSpot.top+20)drawFlag(flagSpot.x,fy,false);}
   for(const a of arrows)drawArrowShape(a.x,a.y,a.a,15);
-  if(state!=='menu'&&state!=='map')for(const u of units)drawUnit(u);
+  if(state!=='menu'&&state!=='map'){drawCrates();for(const u of units)drawUnit(u);}
+  if(WATER<WATER0-1){const yy=WATER;ctx.fillStyle='rgba(47,110,140,0.55)';ctx.fillRect(camX-60,yy,viewW+120,H-yy+10);
+    ctx.strokeStyle='rgba(220,240,255,0.7)';ctx.lineWidth=3;ctx.beginPath();for(let x=camX-20;x<=camX+viewW+20;x+=10){const y=yy+Math.sin(x*0.03+time*2)*2;x===camX-20?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();}
   drawProjs();drawParts();drawAimGuide();
   ctx.font='bold 22px Georgia';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,0.8)';
   for(const t of texts){ctx.globalAlpha=clamp(t.life,0,1);ctx.strokeText(t.t,t.x,t.y);ctx.fillStyle=t.c;ctx.fillText(t.t,t.x,t.y);}
@@ -964,7 +1074,7 @@ function updateHUD(){
   document.querySelectorAll('.wbtn').forEach(b=>{const k=b.dataset.w;b.classList.toggle('sel',k===weapon);b.disabled=!my||ammo[k]<=0;b.classList.toggle('hidden',!LV||LV.ammo[k]===0);});
   for(const k of ['sacma','humbara','balyemez'])$('am_'+k).textContent='×'+(ammo[k]||0);
   $('fireBtn').disabled=!my;
-  updateAimHUD();
+  updateAimHUD();updateWalkHUD();updateTimer();
 }
 function showCard(html){$('card').innerHTML=html;$('overlay').classList.add('show');}
 function hideCard(){$('overlay').classList.remove('show');}
@@ -993,7 +1103,7 @@ function playerFire(){
   if(paused||state!=='aim'||!active||aimPow<0.05||ammo[weapon]<=0)return;
   ammo[weapon]--;shots++;active.lastPow=aimPow;setHint(null);
   if(shots===1&&PK.gosterilsin('nisan'))PK.goruldu('nisan');
-  fire(active,active.aim,aimPow,weapon);
+  fire(active,active.aim,aimPow,weapon);retreatT=RETREAT;walkLeft=Math.max(walkLeft,90);
   if(ammo[weapon]<=0)weapon='gulle';
   updateHUD();
 }
@@ -1047,6 +1157,10 @@ function howCard(back){
   <div class="help"><b>Nişan:</b> Topunun önüne dokun, atmak istediğin yöne sürükle. Ok uzadıkça güç artar. Bırakınca top atmaz.<br>
   <b>İnce ayar:</b> ▲▼ açı · −/+ güç. Klavyede ↑↓ ←→, Shift ile hassas.<br>
   <b>Ateş:</b> ATEŞ! düğmesi ya da Boşluk. Silik noktalar önceki atışının izidir.<br>
+  <b>Yürü:</b> ◄ ► (klavye A/D) ile topunu her sırada biraz sürebilirsin. Uçurumdan düşen top hasar alır.<br>
+  <b>Süre:</b> Her sıranın süresi sağ üstte. Ateşten sonra 3 saniye siper alabilirsin.<br>
+  <b>Sandık:</b> Paraşütle inen sandığa topunu sür: mühimmat ya da şifa çıkar.<br>
+  <b>Uzayan kuşatma:</b> Bir süre sonra sular her turda yükselir.<br>
   <b>Rüzgâr:</b> Her turda değişir. Okçuların okları rüzgârdan çok etkilenir, tüfek kurşunları az.<br>
   <b>Mühimmat:</b> Gülle sınırsız · Saçma 5'li yaylım · Humbara büyük patlama · Balyemez taşı derin oyar, rüzgâra direnir.<br>
   <b>Yıldız:</b> Ne kadar az atışla alırsan o kadar çok yıldız.<br>
@@ -1117,7 +1231,7 @@ addEventListener('keydown',e=>{
   if(e.key.startsWith('Arrow'))e.preventDefault();
 });
 addEventListener('keyup',e=>{keys[e.key]=false;});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;hold.ang=hold.pow=0;});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;hold.ang=hold.pow=hold.mv=0;});
 document.querySelectorAll('.wbtn').forEach(b=>b.onclick=()=>{if(state==='aim'&&ammo[b.dataset.w]>0){weapon=b.dataset.w;sndClick();updateHUD();}});
 document.querySelectorAll('.sbtn').forEach(b=>{
   const on=e=>{e.preventDefault();hold[b.dataset.k]=+b.dataset.d;};const off=()=>{hold[b.dataset.k]=0;};
