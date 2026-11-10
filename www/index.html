@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="paket.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="paket.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e140c">
@@ -168,7 +168,7 @@ body.portrait.touch #rotate{display:flex}
     <div class="tag">Rumeli'den Viyana'ya · 20 kuşatma</div>
     <button class="bigbtn" id="playBtn">SEFERE BAŞLA</button>
     <div class="row"><button class="btn2" id="howBtn">Nasıl Oynanır</button><button class="btn2" id="sndBtn">Ses: Açık</button><button class="btn2" id="setBtn">Ayarlar</button><button class="btn2" id="shareBtn">Arkadaşına öner</button></div>
-    <div class="credit">Bir Mr. Anduv! yapımıdır. · v1.3</div>
+    <div class="credit">Bir Mr. Anduv! yapımıdır. · v1.4</div>
   </div>
 </div>
 
@@ -279,7 +279,7 @@ try{const r=localStorage.getItem(SKEY);if(r)S=Object.assign(S,JSON.parse(r));}ca
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
 
 // ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
-const SURUM='1.3.2';
+const SURUM='1.4.0';
 const IPUCU={
   nisan:['Nişan','Topunun önüne dokun ve hedefe doğru sürükle; ok uzadıkça güç artar. ▲▼ açıyı, −/+ gücü ince ayarlar.'],
   ruzgar:['Rüzgâr','Sağ üstteki çubuk rüzgârı gösterir ve her turda değişir. Rüzgâr hangi yöne eserse gülle o yana kayar: ters rüzgârda biraz daha güç ver.'],
@@ -1199,6 +1199,7 @@ function howCard(back){
 function ayarCard(back){
   back=back||hideCard;
   showCard(`<h1>AYARLAR</h1><div class="sub">Topçular · v${SURUM}</div>
+  <div class="row"><button class="btn2" id="aDil">🌐 Dil: Türkçe</button></div>
   <div class="row"><button class="btn2" id="aKum">🎮 Klasik kumanda: ${window.__tpKumanda&&__tpKumanda.acik()?'Açık':'Kapalı'}</button></div>
   <div class="row"><button class="btn2" id="aSnd">Ses: ${S.sound?'Açık':'Kapalı'}</button><button class="btn2" id="aHow">Nasıl Oynanır</button>${PK.mobil()?'<button class="btn2" id="aPuan">★ Puan ver</button>':''}<button class="btn2" id="aPay">Arkadaşına öner</button></div>
   <div class="help"><b>Görüş ve öneri</b><br>Bir hata mı buldun, bir fikrin mi var? Bize yaz: e-posta sürüm bilgisiyle hazır açılır, sen gönderirsin.
@@ -1207,6 +1208,7 @@ function ayarCard(back){
    <div class="row" style="margin-top:6px"><button class="btn2 mini" id="aSil">Verilerimi sil</button></div></div>
   <div class="row"><button class="bigbtn" id="aOk">TAMAM</button></div>
   <div class="credit">Bir Mr. Anduv! yapımıdır.</div>`);
+  $('aDil').onclick=()=>{sndClick();window.DIL&&DIL.degistir();};
   $('aKum').onclick=()=>{sndClick();const a=window.__tpKumanda&&__tpKumanda.degistir();$('aKum').textContent='🎮 Klasik kumanda: '+(a?'Açık':'Kapalı');};
   $('aSnd').onclick=()=>{S.sound=!S.sound;save();syncSnd();initAudio();sndClick();$('aSnd').textContent='Ses: '+(S.sound?'Açık':'Kapalı');};
   $('aHow').onclick=()=>{sndClick();howCard(()=>ayarCard(back));};

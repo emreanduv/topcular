@@ -45,6 +45,18 @@ Kısa oturumlar için ideal: bir kuşatma birkaç dakika sürer.
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
 topçu,kuşatma,osmanlı,top,kale,strateji,tarih,yeniçeri,viyana,artillery,siege
 
+**Sürüm 1.4.0 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
+Yeni: İngilizce!
+• Oyun ilk açılışta dilini soruyor: Türkçe ya da English
+• Bütün menüler, kale brifingleri ve ipuçları İngilizce de oynanabiliyor; kaleler İngilizcede bilinen adlarıyla
+• Dil, Ayarlar > Dil düğmesinden her zaman değiştirilebilir
+
+**Version 1.4.0 notes (English, no emoji)**
+New: English language!
+• The game asks for your language on first launch: Turkish or English
+• All menus, siege briefings and tips are now available in English, with fortresses under their internationally known names
+• You can switch language any time from Settings > Language
+
 **Sürüm 1.3.2 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
 Yeni: Klasik kumanda!
 • Ayarlar > Klasik kumanda: telefon dikken savaş ekranı üstte, eski usul kumanda altta; yan çevrilince iki yanda

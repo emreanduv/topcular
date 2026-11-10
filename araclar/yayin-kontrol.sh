@@ -21,6 +21,8 @@ var "Bize yaz (görüş e-postası)" "emreanduvart@gmail.com"
 var "Verilerimi sil" "Verilerimi sil"
 
 # 3) İmza ana ekranda mı
+grep -q 'src="dil.js"' www/index.html && [ -f www/dil-en.js ] \
+  && tamam "dil seçimi (Türkçe/English) var" || hata "dil seçimi yok (www/dil.js + www/dil-en.js)"
 grep -q "Bir Mr. Anduv! yapımıdır." www/index.html \
   && tamam "\"Bir Mr. Anduv! yapımıdır.\" ana ekranda" || hata "\"Bir Mr. Anduv! yapımıdır.\" ana ekranda yok"
 
