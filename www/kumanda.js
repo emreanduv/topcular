@@ -174,6 +174,7 @@
     body.tp-gb #tpEkran #bottom{bottom:6px;left:6px;right:6px;flex-wrap:wrap;gap:6px}
     body.tp-gb #tpEkran #hint{bottom:56px}
     body.tp-gb #fireBtn,body.tp-gb .sbtn,body.tp-gb #title,body.tp-gb .wl,body.tp-gb #rotate{display:none!important}
+    body.tp-gbayar #rotate{display:none!important}
     body.tp-gb #weapons .wbtn{padding:4px 6px}
     body.tp-gb #tpEkran #top{flex-wrap:wrap;font-size:12px}body.tp-gb #windBar{width:60px}body.tp-gb #windBox{padding:4px 8px}
     .tp-kabuk{position:fixed;inset:0;z-index:0;touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden;

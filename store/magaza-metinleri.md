@@ -45,7 +45,7 @@ Kısa oturumlar için ideal: bir kuşatma birkaç dakika sürer.
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
 topçu,kuşatma,osmanlı,top,kale,strateji,tarih,yeniçeri,viyana,artillery,siege
 
-**Sürüm 1.3 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
+**Sürüm 1.3.1 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
 Yeni: Klasik kumanda!
 • Ayarlar > Klasik kumanda: telefon dikken savaş ekranı üstte, eski usul kumanda altta; yan çevrilince iki yanda
 • Yukarı/aşağı açı, sağ/sol güç, A ateş, B cephane değiştirir; B basılıyken sağ/sol topçuyu yürütür
