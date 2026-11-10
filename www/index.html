@@ -279,7 +279,7 @@ try{const r=localStorage.getItem(SKEY);if(r)S=Object.assign(S,JSON.parse(r));}ca
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
 
 // ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
-const SURUM='1.3.1';
+const SURUM='1.3.2';
 const IPUCU={
   nisan:['Nişan','Topunun önüne dokun ve hedefe doğru sürükle; ok uzadıkça güç artar. ▲▼ açıyı, −/+ gücü ince ayarlar.'],
   ruzgar:['Rüzgâr','Sağ üstteki çubuk rüzgârı gösterir ve her turda değişir. Rüzgâr hangi yöne eserse gülle o yana kayar: ters rüzgârda biraz daha güç ver.'],
@@ -602,7 +602,8 @@ function fire(u,ang,pow,kind){
   const mx=u.x+dx*24*US,my=u.y-16*US+dy*24*US;
   const vmax=u.team===1?ETYPE[u.type].vmax:PV,v=vmax*pow;
   if(u.team===0)u.lastPath=[];
-  const mk=(da,dv,rec)=>{const aa=a+da;projs.push({x:mx,y:my,vx:Math.cos(aa)*v*dv,vy:-Math.sin(aa)*v*dv,kind,owner:u,t:0,trail:[],rec});};
+  const icinde=solid(mx,my); /* mazgal/surun içinden atış: mermi duvardan çıkana kadar duvara çarpmaz */
+  const mk=(da,dv,rec)=>{const aa=a+da;projs.push({x:mx,y:my,vx:Math.cos(aa)*v*dv,vy:-Math.sin(aa)*v*dv,kind,owner:u,t:0,trail:[],rec,icinde});};
   if(kind==='sacma'){mk(0,1,u.lastPath);for(let k=0;k<4;k++)mk(rnd(-0.06,0.06),rnd(0.93,1.05));}else mk(0,1,u.lastPath);
   u.recoil=1;u.aim=ang;
   if(kind==='ok')sndBow();
@@ -623,7 +624,8 @@ function updateProjs(dt){
       p.vx+=wind*K.wm*sd;p.vy+=G*sd;p.x+=p.vx*sd;p.y+=p.vy*sd;
       if(p.y>=WATER&&!solid(p.x,WATER)){splashAt(p.x,K.size);done=true;break;}
       if(p.x<-200||p.x>W+200||p.y>H+50){done=true;break;}
-      if(solid(p.x,p.y)){impact(p,null);done=true;break;}
+      if(solid(p.x,p.y)){if(p.icinde&&p.t<0.6)continue;impact(p,null);done=true;break;}
+      p.icinde=false;
       for(const u of units){
         if(u.dead||u.gone||(u===p.owner&&p.t<0.25))continue;
         const dx=p.x-u.x,dy=p.y-(u.y-13*US);
@@ -651,6 +653,25 @@ function impact(p,hit){
   explode(p.x,p.y,K.r,Math.round(K.dmg*dm),K.sm);
 }
 
+// Zemine bağlı olmayan (havada kalan) toprak ve taş parçaları çöker: üstündeki asker de düşer (birim fiziği)
+const CK=4,CW=Math.ceil(W/CK),CH=Math.ceil(H/CK);
+function cokme(){
+  const dolu=new Uint8Array(CW*CH),bag=new Uint8Array(CW*CH),q=new Int32Array(CW*CH);let qh=0,qt=0;
+  for(let cy=0;cy<CH;cy++)for(let cx=0;cx<CW;cx++){const x=Math.min(W-1,cx*CK+2),y=Math.min(H-1,cy*CK+2),i=y*W+x;if(earth[i]||stone[i])dolu[cy*CW+cx]=1;}
+  for(let cx=0;cx<CW;cx++){const k=(CH-1)*CW+cx;if(dolu[k]){bag[k]=1;q[qt++]=k;}}
+  while(qh<qt){const k=q[qh++],cx=k%CW,cy=(k/CW)|0;
+    const n=[cx>0?k-1:-1,cx<CW-1?k+1:-1,cy>0?k-CW:-1,cy<CH-1?k+CW:-1];
+    for(const m of n)if(m>=0&&dolu[m]&&!bag[m]){bag[m]=1;q[qt++]=m;}}
+  let say=0;
+  for(let k=0;k<CW*CH;k++){if(!dolu[k]||bag[k])continue;say++;
+    const x0=(k%CW)*CK,y0=((k/CW)|0)*CK;
+    let tas=false;
+    for(let y=y0;y<Math.min(H,y0+CK);y++)for(let x=x0;x<Math.min(W,x0+CK);x++){const i=y*W+x;if(stone[i])tas=true;earth[i]=0;stone[i]=0;}
+    ectx.clearRect(x0,y0,CK,CK);sctx.clearRect(x0,y0,CK,CK);
+    if(say%3===0&&parts.length<900)parts.push({type:'debris',x:x0+2,y:y0+2,vx:rnd(-40,40),vy:rnd(-20,40),life:rnd(0.8,1.4),max:1.4,size:rnd(3,6),g:900,c:tas?'#9a907e':'#6e4a2a'});
+  }
+  if(say)for(const u of units)if(!u.gone&&!solid(u.x,u.y+1))u.air=true;
+}
 function explode(x,y,r,dmg,sm){
   const i=(clamp(y|0,0,H-1))*W+clamp(x|0,0,W-1),wasStone=stone[i]===1;
   carve(earth,ectx,x,y,r);carve(stone,sctx,x,y,r*(sm||0.72));
@@ -672,6 +693,7 @@ function explode(x,y,r,dmg,sm){
   for(const c of crates){if(c.gone)continue;if(Math.hypot(c.x-x,c.y-12-y)<r+16){c.gone=true;pat.push(c);}else if(Math.hypot(c.x-x,c.y-y)<r+40&&c.land)c.land=false;}
   shake+=r*0.3;sndBoom(r/30);
   for(const c of pat)explode(c.x,c.y-12,24,14,0.5);
+  cokme();
 }
 
 function splashAt(x,size){
