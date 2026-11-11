@@ -543,7 +543,7 @@ function endGame(win){
       showCard(`<h1>${last?'KIZIL ELMA!':'ZAFER!'}</h1><div class="sub">${LV.name} düştü</div>
        <div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?'':'off'}">★</span>`).join('')}</div>
        <p><b>${shots}</b> atışta kaleyi aldın. ${stars<3?`Üç yıldız için en fazla <b>${par}</b> atış.`:'Topçubaşı seni kutluyor!'}</p>
-       ${last?'<p>Rumeli\'den Viyana\'ya bütün seferleri tamamladın. Yeni seferler yolda!</p>':''}
+       ${last?'<p>Rumeli\'den Viyana\'ya bütün seferleri tamamladın. Topların en güzel sesi daha gelmedi: 29 Ekim 1923, Ankara, 101 pare.</p>':''}
        <div id="rhIc"></div>
        ${sor?`<div class="help" id="puanKutu"><b>Kuşatma güzel gidiyor!</b> Topçular'ı beğendiysen mağazada bir puan verir misin? Bir önerin varsa onu da duymak isteriz.
         <div class="row" style="margin-top:6px"><button class="btn2 mini" id="qP">★ Puan ver</button><button class="btn2 mini" id="qO">Önerim var</button><button class="btn2 ghost mini" id="qS">Sonra</button></div></div>`:''}

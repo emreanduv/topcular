@@ -221,7 +221,7 @@ window.DIL_EN = {
 "Üç yıldız için en fazla": "For three stars, at most",
 "atış.": "shots.",
 "Topçubaşı seni kutluyor!": "The Master Gunner congratulates you!",
-"Rumeli'den Viyana'ya bütün seferleri tamamladın. Yeni seferler yolda!": "You have completed every campaign from the Balkans to Vienna. New campaigns are on the way!",
+"Rumeli'den Viyana'ya bütün seferleri tamamladın. Topların en güzel sesi daha gelmedi: 29 Ekim 1923, Ankara, 101 pare.": "You have completed every campaign from the Balkans to Vienna. The cannons' finest hour is yet to come: Ankara, 29 October 1923, a 101-gun salute for the new Republic.",
 "Kuşatma güzel gidiyor!": "The siege is going well!",
 "Topçular'ı beğendiysen mağazada bir puan verir misin? Bir önerin varsa onu da duymak isteriz.": "If you enjoy Topçular, would you rate it in the store? If you have a suggestion, we'd love to hear it too.",
 "Tekrar": "Again",
