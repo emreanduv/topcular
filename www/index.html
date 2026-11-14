@@ -279,7 +279,7 @@ try{const r=localStorage.getItem(SKEY);if(r)S=Object.assign(S,JSON.parse(r));}ca
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
 
 // ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
-const SURUM='1.4.0';
+const SURUM='1.4.1';
 const IPUCU={
   nisan:['Nişan','Topunun önüne dokun ve hedefe doğru sürükle; ok uzadıkça güç artar. ▲▼ açıyı, −/+ gücü ince ayarlar.'],
   ruzgar:['Rüzgâr','Sağ üstteki çubuk rüzgârı gösterir ve her turda değişir. Rüzgâr hangi yöne eserse gülle o yana kayar: ters rüzgârda biraz daha güç ver.'],
@@ -485,7 +485,7 @@ function startLevel(i){
   const cnt={};for(const [t] of enemySpots)cnt[t]=(cnt[t]||0)+1;
   const foes=Object.keys(cnt).map(t=>`<span>${cnt[t]} × ${ETYPE[t].name}</span>`).join('');
   const newW=LV.n===3?'saçma':LV.n===5?'humbara':LV.n===11?'balyemez':null;
-  const tips=LV.n===1&&window.__tpKumanda&&__tpKumanda.acik()?`<div class="help"><b>Klasik kumanda:</b> ▲︎▼︎ açı · ◀︎▶︎ güç · <b>A</b> ateş · <b>B</b> cephane (B basılıyken ◀︎▶︎ yürü) · <b>MENÜ</b> mola.<br><b>Rüzgâr</b> gülleyi savurur, sağ üstten takip et.</div>`:LV.n===1?`<div class="help"><b>1. Nişan al:</b> Topunun önüne dokun, atmak istediğin yöne sürükle. Ok uzadıkça güç artar.<br><b>2. İnce ayar:</b> ▲▼ açı · −/+ güç (klavye: ↑↓ ←→, Shift ile hassas)<br><b>3. Ateş:</b> ATEŞ! ya da Boşluk. Silik noktalar önceki atışının izidir.<br><b>Rüzgâr</b> gülleyi savurur, sağ üstten takip et.</div>`:'';
+  const tips=LV.n===1&&window.__tpKumanda&&__tpKumanda.acik()?`<div class="help"><b>Klasik kumanda:</b> ▲︎▼︎ açı · ◀︎▶︎ güç · <b>A</b> ateş · <b>B</b> cephane (B basılıyken ◀︎▶︎ yürü) · <b>MENÜ</b> mola.<br><b>Rüzgâr</b> gülleyi savurur, sağ üstten takip et.</div>`:LV.n===1?`<div class="help"><b>1. Nişan al:</b> Topunun önüne dokun, atmak istediğin yöne sürükle. Ok uzadıkça güç artar.<br><b>2. İnce ayar:</b> ▲▼ açı · −/+ güç (klavye: W S ya da ↑↓ açı, Q E ya da ←→ güç, Shift ile hassas)<br><b>3. Ateş:</b> ATEŞ! ya da Boşluk. Silik noktalar önceki atışının izidir.<br><b>Rüzgâr</b> gülleyi savurur, sağ üstten takip et.</div>`:'';
   showCard(`<div class="sub" style="margin:0">${SEFER[LV.sefer].no} · ${LV.n}. bölüm</div><h1>${LV.name.toLocaleUpperCase('tr')}</h1><div class="sub">Kuşatma, ${LV.year}</div>
     <p>${LV.brief}</p><div class="foes">${foes}</div>${newW?`<div class="new">Yeni mühimmat: ${newW}</div>`:''}${tips}
     <div class="row"><button class="btn2" id="bMap">Harita</button><button class="bigbtn" id="bGo">ATEŞLE!</button></div>`);
@@ -820,7 +820,7 @@ function update(dt){
 
   updateCrates(dt);
   const canWalk=active&&active.team===0&&!active.dead&&!active.gone&&(state==='aim'||((state==='fly'||state==='settle')&&retreatT>0));
-  if(canWalk){const d=(keys.a||keys.A?-1:0)+(keys.d||keys.D?1:0)+hold.mv;if(d)walk(active,Math.sign(d),dt);}
+  if(canWalk){const d=(keys.KeyA?-1:0)+(keys.KeyD?1:0)+hold.mv;if(d)walk(active,Math.sign(d),dt);}
   if((state==='fly'||state==='settle')&&retreatT>0){retreatT=Math.max(0,retreatT-dt);updateTimer();}
   if(state==='aim'&&active&&(active.dead||active.gone)){state='settle';settleT=0;}
   if(state==='aim'&&active&&!rhAktif&&!hintOn&&!$('overlay').classList.contains('show')){
@@ -834,7 +834,7 @@ function update(dt){
   }
   if(state==='aim'&&active){
     let ch=false;const fine=keys.Shift?0.25:1;
-    const da=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0)+hold.ang,dp=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)+hold.pow;
+    const da=(keys.ArrowUp||keys.KeyW?1:0)-(keys.ArrowDown||keys.KeyS?1:0)+hold.ang,dp=(keys.ArrowRight||keys.KeyE?1:0)-(keys.ArrowLeft||keys.KeyQ?1:0)+hold.pow;
     if(da){active.aim=clamp(active.aim+da*25*fine*dt,-5,85);ch=true;}
     if(dp){aimPow=clamp(aimPow+dp*0.35*fine*dt,0.05,1);ch=true;}
     if(ch){manualCam=false;updateAimHUD();}
@@ -1179,7 +1179,7 @@ function howCard(back){
   const d=PK.durum();
   showCard(`<h1>NASIL?</h1><div class="sub">Topçubaşının öğüdü</div>
   <div class="help"><b>Nişan:</b> Topunun önüne dokun, atmak istediğin yöne sürükle. Ok uzadıkça güç artar. Bırakınca top atmaz.<br>
-  <b>İnce ayar:</b> ▲▼ açı · −/+ güç. Klavyede ↑↓ ←→, Shift ile hassas.<br>
+  <b>İnce ayar:</b> ▲▼ açı · −/+ güç. Klavyede W S ya da ↑↓ açı, Q E ya da ←→ güç, Shift ile hassas.<br>
   <b>Ateş:</b> ATEŞ! düğmesi ya da Boşluk. Silik noktalar önceki atışının izidir.<br>
   <b>Yürü:</b> ◄ ► (klavye A/D) ile topunu her sırada biraz sürebilirsin. Uçurumdan düşen top hasar alır.<br>
   <b>Süre:</b> Her sıranın süresi sağ üstte. Ateşten sonra 3 saniye siper alabilirsin.<br>
@@ -1252,13 +1252,13 @@ function aimFrom(w){
 }
 cv.addEventListener('wheel',e=>{e.preventDefault();if(state==='menu'||state==='map')return;camX=clampCam(camX+(e.deltaX+e.deltaY)/scale);manualCam=true;},{passive:false});
 addEventListener('keydown',e=>{
-  keys[e.key]=true;
+  keys[e.key]=true;keys[e.code]=true;
   if(e.key===' '){e.preventDefault();initAudio();playerFire();}
-  if(e.key==='Escape'||e.key==='p'||e.key==='P')setPause(!paused);
+  if(e.key==='Escape'||e.code==='KeyP')setPause(!paused);
   if(state==='aim'){const m={'1':'gulle','2':'sacma','3':'humbara','4':'balyemez'}[e.key];if(m&&ammo[m]>0){weapon=m;updateHUD();}}
   if(e.key.startsWith('Arrow'))e.preventDefault();
 });
-addEventListener('keyup',e=>{keys[e.key]=false;});
+addEventListener('keyup',e=>{keys[e.key]=false;keys[e.code]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;hold.ang=hold.pow=hold.mv=0;});
 document.querySelectorAll('.wbtn').forEach(b=>b.onclick=()=>{if(state==='aim'&&ammo[b.dataset.w]>0){weapon=b.dataset.w;sndClick();updateHUD();}});
 document.querySelectorAll('.sbtn').forEach(b=>{
