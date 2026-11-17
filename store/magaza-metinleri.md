@@ -45,6 +45,22 @@ Kısa oturumlar için ideal: bir kuşatma birkaç dakika sürer.
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
 topçu,kuşatma,osmanlı,top,kale,strateji,tarih,yeniçeri,viyana,artillery,siege
 
+**Sürüm 1.5.0 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
+Yeni: Baştan çizilmiş Topçular!
+• Topçular, toplar, kale savunucuları, otağ ve sancaklar ayrıntılı yeni çizimlerle; ekran her telefonda keskin
+• Patlamada parlama ve şok halkası, kabaran duman, uçuşan taş ve toprak, suya düşen güllede su sütunu
+• Gülleler parlıyor ve iz bırakıyor; humbaranın fitili yanıyor; ikmal sandıkları al-ak paraşütle iniyor
+• Kalelerde mazgal, korniş, meşaleli pencere ve demir lamalı kapı; arazide taş, kök, çimen ve gelincik
+• Klavyede W/S açı, Q/E güç, A/D yürüme (1.4.1)
+
+**Version 1.5.0 notes (English, no emoji)**
+New: Topçular, redrawn!
+• Cannoneers, cannons, defenders, tents and banners in detailed new artwork, sharp on every screen
+• Explosions with flash and shockwave, billowing smoke, flying stone and earth, water columns when a shot hits the sea
+• Glowing cannonballs with trails, burning shell fuses, supply crates under red and white parachutes
+• Fortresses with battlements, cornices, torch-lit windows and iron-banded gates; terrain with rocks, roots, grass and poppies
+• Keyboard: W/S angle, Q/E power, A/D move (1.4.1)
+
 **Sürüm 1.4.0 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
 Yeni: İngilizce!
 • Oyun ilk açılışta dilini soruyor: Türkçe ya da English
