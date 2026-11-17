@@ -19,8 +19,9 @@ const path=require('path');const R=path.resolve(__dirname,'..');
   // oyun içi sahneler
   async function game(w,h,dsf,cb,out){
     const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:dsf});
+    await p.addInitScript(()=>{try{localStorage.setItem('mranduv.dil','tr');}catch(e){}});   // dil sorusu görüntüde çıkmasın
     await p.goto('file://'+R+'/www/index.html');await p.waitForTimeout(400);
-    await p.evaluate(()=>{S.sound=false;});
+    await p.evaluate(()=>{S.sound=false;try{PK.kapat();}catch(e){}});   // rehber kartları görüntüde çıkmasın
     await cb(p);await p.screenshot({path:out});await p.close();
   }
   const battle=(lvl,shotsN,cam)=>async p=>{
