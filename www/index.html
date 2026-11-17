@@ -254,8 +254,8 @@ const NODEPOS=[[12,68],[30,34],[50,64],[70,30],[88,60]];
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let DPR=1,scale=1,viewW=W,viewH=H,camX=0,camY=0,shake=0,manualCam=false;
 function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);
   const K=window.__tpKutu,bw=K?K.w:innerWidth,bh=K?K.h:innerHeight; // klasik kumandada savaş ekranı bir kutu (kumanda.js)
+  {const d=window.devicePixelRatio||1;DPR=Math.max(Math.min(d,2),Math.min(d,3,Math.sqrt(3.6e6/(bw*bh))));} // netlik: telefonda gerçek piksel (en çok 3x), büyük ekranda 2x
   cv.width=Math.round(bw*DPR);cv.height=Math.round(bh*DPR);
   cv.style.width=bw+'px';cv.style.height=bh+'px';
   const phone=Math.min(innerWidth,innerHeight)<520;
@@ -1274,6 +1274,7 @@ let last=performance.now();
 function loop(now){const dt=Math.min(0.033,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 </script>
+<script src="gorsel.js"></script>
 <script src="kumanda.js"></script>
 </body>
 </html>
