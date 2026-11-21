@@ -256,7 +256,12 @@
       document.body.appendChild(prob);
     }
     const c = getComputedStyle(prob), n = (v) => parseFloat(v) || 0;
-    return { ust: n(c.paddingTop), sag: n(c.paddingRight), alt: n(c.paddingBottom), sol: n(c.paddingLeft) };
+    const g = { ust: n(c.paddingTop), sag: n(c.paddingRight), alt: n(c.paddingBottom), sol: n(c.paddingLeft) };
+    // iPhone açılışta güvenli alanı 0 bildirebilir (Legend Heads TestFlight, 21 Kas 2026: çerçeve saatin altına kaydı): gerçek değer saklanır, 0 gelirse saklanan ya da tahmin
+    try { const dik = innerHeight > innerWidth, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || window.Capacitor?.getPlatform?.() === 'ios';
+      if (dik && g.ust > 0) localStorage.setItem('mranduv-guvenli-ust', String(g.ust));
+      if (dik && g.ust === 0 && ios) { const k = parseFloat(localStorage.getItem('mranduv-guvenli-ust')); g.ust = k > 0 ? k : (screen.height >= 812 ? 60 : 20); } } catch (e) { /* */ }
+    return g;
   }
   const yer = (el, o) => { for (const p of ['left', 'right', 'top', 'bottom', 'transform']) el.style[p] = o[p] ?? ''; };
   window.__tpKutu = null;   // index.html resize() bunu okur: {w,h} ya da null (tam ekran)
