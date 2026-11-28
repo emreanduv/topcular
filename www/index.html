@@ -538,7 +538,7 @@ function endGame(win){
   overTimer=setTimeout(()=>{
     if(state!=='over')return;
     const last=LI===LEVELS.length-1;
-    if(win){sndWin();
+    if(win){sndWin();if(window.BildirimOrtak)BildirimOrtak.basari();
       const won=S.stars.filter(x=>x>0).length,esik=last?'son':won,sor=PK.puanSorulsunMu(esik,[3,10,'son']);
       showCard(`<h1>${last?'KIZIL ELMA!':'ZAFER!'}</h1><div class="sub">${LV.name} düştü</div>
        <div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?'':'off'}">★</span>`).join('')}</div>
@@ -1276,5 +1276,6 @@ requestAnimationFrame(loop);
 </script>
 <script src="kumanda.js"></script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
+<script src="bildirim-ortak.js"></script><script src="bildirim-paket.js"></script>
 </body>
 </html>
