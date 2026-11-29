@@ -14,6 +14,7 @@ Her oyun/uygulamada olması gerekenler:
 6. **Verilerimi sil:** Ayarlar'da iki dokunuşla onaylanan silme; gizlilik politikasında e-postayla silme talebi (30 gün) ve hangi verinin neden işlendiği (Meta DUC şartı).
 7. **ASO:** Kısa açıklama ve uzun açıklamanın ilk 2-3 satırı aranan kelimeleri taşır (oyunun türü + konusu + öne çıkan özellik); yenilikler metni her sürümde güncellenir; App Store notlarında emoji yok.
 8. **Mağaza başvurusu cevapları:** Kalıp metin değil, gerçek süreç ve testten sonra yapılan değişiklikler yazılır (örnek: malazgirt-akincilari `store/surum-1.6.md`).
+9. **Fiyat ve Tam Sürüm (Emre'nin kuralı, 17 Kasım 2026; teyit 30 Kasım 2026; evrenin bütün ürünleri):** Yaşam Rehberi ve Nutuk Salonu hariç her ürün 1,99 $; ücretsiz indirme + oyun içinde Tam Sürüm. Bütün mağazalarda aynı düzen: insanlar indirip dener, ilk bölüm sonuna kadar oynanır, devamı için oyun içinde tek seferlik **Tam Sürüm 1,99 $** (Apple IAP / Google Play Billing / Steam / Meta; "Satın alımı geri yükle" düğmesi; kilit ekranı kibar, oyunun ortasında değil bölüm sonunda). Yaşam Rehberi ve Nutuk Salonu tamamen ücretsizdir, kilit yoktur. Repoların public olması fiyatı değiştirmez. Raporlarda ve mesajlarda "fiyat 0" gibi yanlış anlaşılacak ifade kullanılmaz. Gelişim Defteri G70.
 
 Yayın sırası: incelemedeki/testteki mağazada gönderilen sürüme onay gelene kadar dokunulmaz; onay gelince güncel sürüm yüklenir. Yayında olan mağazaya güncel sürüm hemen gönderilir. Derlemeler her zaman bütün değişiklikleri içeren daldan (main) alınır.
 
