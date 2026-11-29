@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="paket.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script><script src="paket.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e140c">
@@ -538,7 +538,7 @@ function endGame(win){
   overTimer=setTimeout(()=>{
     if(state!=='over')return;
     const last=LI===LEVELS.length-1;
-    if(win){sndWin();if(window.BildirimOrtak)BildirimOrtak.basari();
+    if(win){sndWin();if(window.BildirimOrtak)(BildirimOrtak.basari(), window.Titresim && Titresim.basari());
       const won=S.stars.filter(x=>x>0).length,esik=last?'son':won,sor=PK.puanSorulsunMu(esik,[3,10,'son']);
       showCard(`<h1>${last?'KIZIL ELMA!':'ZAFER!'}</h1><div class="sub">${LV.name} düştü</div>
        <div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?'':'off'}">★</span>`).join('')}</div>
