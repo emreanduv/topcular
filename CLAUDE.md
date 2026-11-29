@@ -93,6 +93,9 @@ Kervan Yolu'nun "İç Anadolu: temel betonu dökülecek. Ankraj kafesi gecikirse
 - Bildirime dokununca mümkünse o habere bağlı iş açılır (Kervan Yolu: o yük tipinde acil sefer, +%25 prim).
 - Gizlilik politikasında (vitrindeki kopya dahil) "Bildirimler" paragrafı (TR + EN) bulunur. Yayın öncesi kontrol `bildirim-ortak.js`'i arar.
 
+### Fiyat kuralı (Emre'nin kuralı, 30 Kasım 2026)
+Yaşam Rehberi ve Nutuk Salonu hariç her ürünün fiyatı **1,99 $**'dır: mağazadan ücretsiz indirilir, oyun içinde tek seferlik **Tam Sürüm** (1,99 $) ile açılır. Raporlarda, mesajlarda ve notlarda "fiyat 0" ya da "ücretsiz oyun" denmez; "1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm)" yazılır. Yaşam Rehberi ve Nutuk Salonu tamamen ücretsizdir, Tam Sürüm kilidi yoktur.
+
 ### Repolar public (Emre'nin kararı, 29 Kasım 2026)
 - **Bütün repolar public.** Emre: "Önce Allah rızası için, sonra kendi markamın ve ülkemin bilinirliği için yapıyorum; mesele 2 dolar değil." Kodun açık olmasıyla Tam Sürüm kilidinin atlanabileceği ve oyunun kopyalanabileceği bilinerek kabul edildi. Yeni oyun/uygulama reposu ilk günden public açılır. (28 Kasım'daki "repolar private" kuralının yerine geçer.)
 - Public olduğu için repoya **asla** sır girmez: imza anahtarı (.jks/.keystore/.p8/.p12), şifre, .env, API anahtarı, service account, imza şifresi dosyası. Bunlar GitHub Secrets'ta ya da Emre'nin Mac'inde (Belgeler/<ürün>/imza-anahtari) durur. Her commit öncesi `git diff --cached` sır gözüyle okunur; şüpheli bir şey girdiyse geçmişten de temizlenir ve anahtar yenilenir.
