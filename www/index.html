@@ -1191,6 +1191,7 @@ function howCard(back){
   <b>Harita:</b> Boş alanı sürükleyerek savaş alanını kaydırabilirsin.</div>
   <div class="sub" style="margin:4px 0 0">Rehber${d.kapali?' (kapalı)':''} · altın çerçeveliler henüz görmediğin ipuçları</div>
   <div class="rhListe">${RH_SIRA.map(k=>`<div class="${d.gor[k]?'':'yeni'}"><b>${IPUCU[k][0]}:</b> ${IPUCU[k][1]}</div>`).join('')}</div>
+  <div class="sub" style="margin:6px 0 0"><b>Lisanslar ve kaynaklar:</b> çizimler, müzik ve hikâye Mr. Anduv!; Capacitor (MIT Lisansı, Ionic).</div>
   <div class="row"><button class="btn2" id="hBas">↺ Rehberi baştan göster</button><button class="bigbtn" id="bOk">TAMAM</button></div>`);
   $('hBas').onclick=()=>{sndClick();PK.bastan();toast('Rehber açıldı, ipuçları yeniden gösterilecek.');howCard(back);};
   $('bOk').onclick=()=>{sndClick();(back||hideCard)();};
