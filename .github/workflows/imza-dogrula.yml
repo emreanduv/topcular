@@ -1,0 +1,16 @@
+name: imza-dogrula
+# İmza anahtarları GitHub Secrets'ta mı ve şifreleri tutuyor mu? Yalnız takma ad ve SHA-256 parmak izi yazılır; şifre ve anahtar asla.
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  dogrula:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: PLAY
+        env: { K: "${{ secrets.PLAY_KEYSTORE_B64 }}", P: "${{ secrets.PLAY_KEYSTORE_PASS }}" }
+        run: |
+          if [ -z "$K" ] || [ -z "$P" ]; then echo "::error::PLAY anahtarı Secrets'ta yok"; exit 1; fi
+          echo "$K" | base64 -d > k.jks
+          keytool -list -v -keystore k.jks -storepass "$P" | grep -E "^(Alias name|Takma ad)|SHA256:" | head -2
+          rm -f k.jks
