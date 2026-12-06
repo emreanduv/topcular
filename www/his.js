@@ -58,7 +58,10 @@
       setTimeout(function () { if (w.__hisId === id && w.__hisDurdurdu) { w.__hisDurdurdu = false; w.resume(); } }, Math.min(150, (sn == null ? 0.06 : sn) * 1000));
     },
     // Kademeli olay: 'kucuk' | 'orta' | 'buyuk'
+    // (G110 + G117) Aynı anda telefon da titrer: büyük → ağır, orta → orta, küçük → hafif (Titresim ayarına uyar, 90 ms'de bir)
     olay: function (kademe) {
+      var T = window.Titresim, n = Date.now();
+      if (T && n - (His._tit || 0) > 90) { His._tit = n; try { (kademe === 'buyuk' ? T.agir : kademe === 'orta' ? T.orta : T.hafif)(); } catch (e) {} }
       if (kademe === 'buyuk') { His.sars(0.8); His.dur(0.12); }
       else if (kademe === 'orta') { His.sars(0.4); His.dur(0.05); }
       else His.sars(0.15);
