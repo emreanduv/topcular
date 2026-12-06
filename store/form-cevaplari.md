@@ -35,7 +35,7 @@
 - **App Privacy:** Data Not Collected
 - **Şifreleme (Export Compliance):** Hayır. Projede zaten `ITSAppUsesNonExemptEncryption = NO` var.
 - **İçerik hakları:** Üçüncü taraf içerik yok. Tüm görseller ve sesler oyun içinde kodla üretiliyor.
-- **Fiyat:** Ücretsiz · **Erişilebilirlik:** Tüm ülkeler
+- **Fiyat:** Mağaza formunda "Ücretsiz" (indirme ücretsiz); oyun içinde Tam Sürüm 1,99 $ · **Erişilebilirlik:** Tüm ülkeler
 - **Destek URL'si:** gizlilik politikası linki · **Pazarlama URL'si:** boş bırakılabilir
 - **İnceleme notu (Review Notes):** "Topçular is a fully offline, turn-based artillery game set in historical Ottoman sieges. No login, no ads, no in-app purchases, no data collection. The game is played in landscape."
 - **Telif:** © 2026 Emre Anduv

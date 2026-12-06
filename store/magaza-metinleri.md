@@ -4,7 +4,7 @@
 - Uygulama adı: **Topçular**
 - Paket / Bundle ID: `com.anduv.topcular`
 - Kategori: Oyun → Strateji (alt tür: topçu / kuşatma, sıra tabanlı)
-- Fiyat: Ücretsiz, reklamsız, uygulama içi satın alma yok
+- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız. Tam Sürüm kilidi henüz kodda yok, gelene kadar oyun tamamen açık (Gelişim Defteri G70 ⏳).
 - Yaş sınıflandırması: Çizgi film tarzı hafif şiddet (kan yok). Beklenen: Google Play IARC 7+ / PEGI 7, Apple 9+
 - Veri toplama: Yok (ilerleme yalnızca cihazda saklanır; Ayarlar → Verilerimi sil ile silinir)
 - Gizlilik politikası: https://emreanduv.github.io/topcular/
