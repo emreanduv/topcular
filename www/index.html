@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="his.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="his.js"></script><script src="ornek-ses.js"></script>
 <script src="titresim.js"></script><script src="paket.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -427,7 +427,8 @@ function carve(mask,c,x,y,r){
 let ac=null,noiseBuf=null;
 window.SesKurtarici&&SesKurtarici.yenidenKur(()=>{ac=null});
 function initAudio(){
-  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*2;noiseBuf=ac.createBuffer(1,len,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}catch(e){ac=null;}}
+  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*2;noiseBuf=ac.createBuffer(1,len,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}catch(e){ac=null;}
+    if(ac&&window.OrnekSes){OrnekSes.kur({ac:()=>ac,sfx:()=>ac.destination,kok:'sesler/',takim:{patlama:['patlama'],top:['atis1'],tufek:['atis2'],vurus:['vurus1','vurus2','vurus3','vurus4'],tik:['tik1'],savur:['savur1','savur2']}});OrnekSes.yenile();}}
   if(ac&&ac.state==='suspended')ac.resume();
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ac)ac.suspend();if(state!=='menu'&&state!=='map'&&state!=='over'&&state!=='brief')setPause(true);}else if(ac)ac.resume();});
@@ -445,13 +446,15 @@ function tone(f0,f1,dur,vol,type,delay){
   const g=ac.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.min(vol,1),t+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+0.05);
 }
-const sndBoom=s=>{noise(0.5+s*0.5,700,'lowpass',0.55+s*0.3,0.8,60);tone(90,28,0.7,0.5*s);};
-const sndFire=()=>{noise(0.4,1400,'lowpass',0.7,0.7,120);tone(150,40,0.3,0.45);};
-const sndBow=()=>{noise(0.2,2600,'bandpass',0.3,2,900);tone(260,190,0.12,0.12,'triangle');};
-const sndShot=()=>{noise(0.15,2200,'highpass',0.4,0.7);tone(400,120,0.08,0.15,'square');};
-const sndThud=()=>noise(0.09,900,'lowpass',0.35);
+// Gerçek CC0 kayıtlar (www/sesler, ornek-ses.js; kaynaklar sesler/LISANSLAR-SES.md); yüklenmezse sentez yedek çalar
+const ornek=(ad,o)=>!!(ac&&S.sound&&window.OrnekSes&&OrnekSes.cal(ad,o));
+const sndBoom=s=>{if(ornek('patlama',{ses:0.55+s*0.4,hiz:1.05-s*0.25})){tone(90,28,0.7,0.35*s);return;}noise(0.5+s*0.5,700,'lowpass',0.55+s*0.3,0.8,60);tone(90,28,0.7,0.5*s);};
+const sndFire=()=>{if(ornek('top',{ses:0.8,hiz:0.8})){tone(150,40,0.3,0.3);return;}noise(0.4,1400,'lowpass',0.7,0.7,120);tone(150,40,0.3,0.45);};
+const sndBow=()=>{ornek('savur',{ses:0.4});noise(0.2,2600,'bandpass',0.3,2,900);tone(260,190,0.12,0.12,'triangle');};
+const sndShot=()=>{if(ornek('tufek',{ses:0.6}))return;noise(0.15,2200,'highpass',0.4,0.7);tone(400,120,0.08,0.15,'square');};
+const sndThud=()=>{if(!ornek('vurus',{ses:0.45,ara:0.05}))noise(0.09,900,'lowpass',0.35);};
 const sndSplash=()=>noise(0.7,1600,'bandpass',0.35,0.7,400);
-const sndClick=()=>tone(700,500,0.06,0.12,'triangle');
+const sndClick=()=>{if(!ornek('tik',{ses:0.4,perde:0.03}))tone(700,500,0.06,0.12,'triangle');};
 function sndWin(){const n=[392,494,587,784];n.forEach((f,i)=>{tone(f,f,0.35,0.2,'triangle',i*0.16);});for(let i=0;i<4;i++)noise(0.12,200,'lowpass',0.5,1,80,i*0.16);}
 function sndLose(){[392,349,311,262].forEach((f,i)=>tone(f,f*0.98,0.45,0.18,'triangle',i*0.22));}
 
@@ -1192,7 +1195,7 @@ function howCard(back){
   <b>Harita:</b> Boş alanı sürükleyerek savaş alanını kaydırabilirsin.</div>
   <div class="sub" style="margin:4px 0 0">Rehber${d.kapali?' (kapalı)':''} · altın çerçeveliler henüz görmediğin ipuçları</div>
   <div class="rhListe">${RH_SIRA.map(k=>`<div class="${d.gor[k]?'':'yeni'}"><b>${IPUCU[k][0]}:</b> ${IPUCU[k][1]}</div>`).join('')}</div>
-  <div class="sub" style="margin:6px 0 0"><b>Lisanslar ve kaynaklar:</b> çizimler, müzik ve hikâye Mr. Anduv!; Capacitor (MIT Lisansı, Ionic).</div>
+  <div class="sub" style="margin:6px 0 0"><b>Lisanslar ve kaynaklar:</b> çizimler, müzik ve hikâye Mr. Anduv!; top, tüfek ve patlama sesleri OpenGameArt CC0 (rubberduck, artisticdude); Capacitor (MIT Lisansı, Ionic).</div>
   <div class="row"><button class="btn2" id="hBas">↺ Rehberi baştan göster</button><button class="bigbtn" id="bOk">TAMAM</button></div>`);
   $('hBas').onclick=()=>{sndClick();PK.bastan();toast('Rehber açıldı, ipuçları yeniden gösterilecek.');howCard(back);};
   $('bOk').onclick=()=>{sndClick();(back||hideCard)();};

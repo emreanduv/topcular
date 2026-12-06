@@ -154,7 +154,7 @@ window.DIL_EN = {
 "Rehberi baştan göster": "Show the guide again",
 "TAMAM": "OK",
 "Lisanslar ve kaynaklar:": "Licenses and sources:",
-" çizimler, müzik ve hikâye Mr. Anduv!; Capacitor (MIT Lisansı, Ionic).": " art, music and story by Mr. Anduv!; Capacitor (MIT License, Ionic).",
+" çizimler, müzik ve hikâye Mr. Anduv!; top, tüfek ve patlama sesleri OpenGameArt CC0 (rubberduck, artisticdude); Capacitor (MIT Lisansı, Ionic).": " art, music and story by Mr. Anduv!; cannon, musket and explosion sounds OpenGameArt CC0 (rubberduck, artisticdude); Capacitor (MIT License, Ionic).",
 "Tamam": "OK",
 "Topçular · v{0}": "Topçular · v{0}",
 "🌐 Dil: Türkçe": "🌐 Language: English",

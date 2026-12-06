@@ -12,7 +12,7 @@
 
 5. Regional differences: None. The app works the same in all regions. The interface language is Turkish.
 
-6. Regulated industry / third-party material: Not applicable. All graphics and sounds are original and generated in code; historical place names and dates are public historical facts.
+6. Regulated industry / third-party material: Not applicable. All graphics and music are original and generated in code; the cannon, musket and explosion sound effects are public-domain (CC0) recordings from OpenGameArt.org, listed in the in-game Help under "Licenses and sources"; historical place names and dates are public historical facts.
 
 ---
 
