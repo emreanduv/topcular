@@ -482,7 +482,10 @@ function setup(i){
   shots=0;enemyShots=0;pIdx=-1;eIdx=-1;ammo=Object.assign({},LV.ammo);weapon='gulle';wind=0;
 }
 
+/* Tam Sürüm (G70, 1,99 $): ilk sefer (ilk 5 bölüm) açık; sonraki seferler tek seferlik Tam Sürüm'le. Kilit bölüm seçilirken,
+   atışın ortasında değil. Ortak: tam-surum.js */
 function startLevel(i){
+  if(i>=5&&window.TamSurum&&TamSurum.kilitVar()){TamSurum.ac(()=>startLevel(i),null,(S.stars[4]||0)>0);return;}
   setup(i);paused=false;setHint(null);
   show('game');state='brief';camX=clampCam(W-viewW);manualCam=false;
   $('lvTitle').textContent=`${LV.n}. ${LV.name} · ${LV.year}`;
@@ -1281,6 +1284,6 @@ requestAnimationFrame(loop);
 </script>
 <script src="kumanda.js"></script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
-<script src="bildirim-ortak.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
+<script src="bildirim-ortak.js"></script><script src="tam-surum.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
 </body>
 </html>

@@ -27,3 +27,4 @@ BildirimOrtak.kur({
   renk: { zemin: '#1e1712', yazi: '#f5ecd8', vurgu: '#e0a23a' }
 });
 if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'topcular', dil: () => (window.DIL && DIL.kod) || 'tr', menuDugmesi: '#shareBtn', ayarSatiri: '#aKum', renk: { zemin: '#1e1712', yazi: '#f5ecd8', vurgu: '#e0a23a' } });
+if (window.TamSurum) /* Tam Sürüm (G70) */ TamSurum.kur({ urun: 'com.anduv.topcular.tamsurum', anahtar: 'topcular-tam', dil: () => (window.DIL && DIL.kod) || 'tr', menuDugmesi: '#shareBtn', ayarSatiri: '#aKum', goc: () => { try { const s = JSON.parse(localStorage.getItem('topcular_v1') || '{}'); return (s.open || 1) > 5 || (Array.isArray(s.stars) && (s.stars[4] || 0) > 0); } catch (e) { return false; } }, renk: { zemin: '#1e1712', yazi: '#f5ecd8', vurgu: '#e0a23a' } });
