@@ -26,3 +26,4 @@ BildirimOrtak.kur({
   kayitAnahtari: /^topcular/,
   renk: { zemin: '#1e1712', yazi: '#f5ecd8', vurgu: '#e0a23a' }
 });
+if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'topcular', dil: () => (window.DIL && DIL.kod) || 'tr', menuDugmesi: '#shareBtn', ayarSatiri: '#aKum', renk: { zemin: '#1e1712', yazi: '#f5ecd8', vurgu: '#e0a23a' } });
