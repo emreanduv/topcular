@@ -129,3 +129,16 @@ Her işte sıra: (1) evrenimiz ve kendi kurallarımız (EVREN.md, HUKUK.md, GELI
 Mağazadaki "Bu geliştiricinin diğer uygulamaları" bölümünün oyun içindeki karşılığı: ana menüde "Oyunlarımız" düğmesi, Ayarlar'da "Diğer oyunlarımız" satırı; dokununca Mr. Anduv! oyun ve uygulamaları kartlarla açılır (aynı türdekiler önce, çalışan ürün gizli). iPhone/iPad'de kart oyundan çıkmadan App Store sayfasını açar (iOS "Vitrin" eklentisi, `esitle_kur.py` bloğunda); Android'de yalnız Google Play'de yayında olanlar listelenir. Oyunun ortasında hiçbir şey açılmaz, veri gönderilmez.
 - Tek kaynak: emreanduv/emreanduv-tamga-yolu `ortak/vitrin.js` (birebir kopyalanır). Kurulum `bildirim-paket.js` sonundaki `Vitrin.kur({...})` satırıyla; canvas menülerde `Vitrin.ac()`.
 - Yeni ürün App Store'a ya da Google Play'e girince: `URUNLER`'e satır (App Store kimliği, Play paket adı), `ortak/vitrin-ikon/<anahtar>.jpg` (128 px), `python3 ortak/vitrin-yap.py` ve `python3 ortak/vitrin-yay.py`; sonra bütün repolar bir sonraki derlemeyle güncellenir.
+
+### Ses ve his katmanı (Emre'nin kuralı, 9 Aralık 2026; bütün oyun ve uygulamalar)
+Dönen Sofra'ya tahta, kaşık, tabak, yemek, para sesi ve şefin sesi; Malazgirt Akıncıları'na altın sesi, destan havasında müzik, kılıç çarpışması ve ekran sarsıntısı girince iki oyun "bambaşka bir boyuta" geçti. Ses ve his görselle eşit ağırlıktadır; sonradan eklenen süs değildir, ilk oynanabilir sürümde vardır. Gelişim Defteri G127.
+- **Her eyleme dünyasının malzemesinden gerçek kayıt (foley):** sofrada tabak, çatal, kasa; savaşta kılıç, ok, at, kalkan; tırda hava freni, zincir; uygulamada sayfa, kalem, tespih. Sentez bip yalnız yedektir. Her eyleme en az iki kayıt, perde ±%6; aynı ses art arda aynı çalmaz.
+- **Ödül sesi:** para, altın, yıldız toplanırken tatmin edici, kısa, parlak bir kayıt; büyük ödülde (kasa, sandık, zafer) daha dolgun bir katman.
+- **Ortam sesi:** sahnenin sürekli dokusu (lokanta uğultusu, ordugâh, rüzgâr, liman, kuş) döngüde, yumuşak açılış ve kapanışla. Sessiz sahne bırakılmaz.
+- **Müzik:** sahnenin ruhuna göre (destan için kopuz, mehter, orta çağ havası; lokanta için piyano; yol için Mr. Anduv! FM). Emre'nin kendi şarkıları önce, sonra lisansı belli kaynak (CC0, CC BY). Menüde ve oyunda ayrı parça; konuşma çalarken müzik kısılır.
+- **Konuşma:** kısa, karakterli replikler (karşılama, teşekkür, uyarı, zafer) Emre'nin kendi ses klonuyla (ElevenLabs), TR ve EN. Seyrek çalar (en az 4–5 sn arayla), marka adı söylenmez.
+- **His (oyunlarda):** vuruşta ekran sarsıntısı ve kısa vuruş duraklaması (`his.js`), önemli anda titreşim (`titresim.js`), ödülde küçük parıltı. "Hareketi azalt" ayarına uyar.
+- **Ayarlar:** Ses efektleri, Müzik, Konuşmalar ayrı ayrı açılıp kapanır (sürgü ya da aç/kapa); ses koruyucu (G90) ile arka plandan dönüşte hepsi geri gelir.
+- **Karışım:** kayıtlar loudnorm ile eşitlenir, iPhone'da çalan biçimde (.m4a/.mp3); aynı anda en çok 14 ses; ortak çekirdek `ortak/ornek-ses.js` (G120).
+- **Lisans:** her kaydın kaynağı `sesler/LISANSLAR-SES.md`'de ve Yardım → "Lisanslar ve kaynaklar"da. Kaynaksız ses girmez.
+- **Denetim:** yayından önce oyun baştan sona oynanır ve "sessiz kalan eylem" listesi çıkarılır; boş kalan eylem kalmaz. Örnek uygulamalar: emreanduv/donen-sofra `www/index.html` (`sfx`, `ortam`, `vox`, `musik`), emreanduv/malazgirt-akincilari.
