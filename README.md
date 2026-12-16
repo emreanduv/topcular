@@ -1,5 +1,14 @@
 # Topçular
 
+<!-- mr-anduv:bas -->
+> **Rumeli'den Viyana'ya Osmanlı topçularıyla sıra tabanlı kuşatma oyunu. iOS ve Android.**
+>
+> [Gizlilik](https://emreanduv.github.io/topcular/) · [Bütün oyunlarımız](https://emreanduv.github.io/)
+>
+> Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm), reklamsız. *Bir Mr. Anduv! yapımıdır.*
+<!-- mr-anduv:son -->
+
+
 Osmanlı topçularıyla sıra tabanlı kuşatma oyunu (Worms / Angry Birds türü). Rumeli'den Viyana'ya 4 sefer, 20 tarihî kale. Rüzgâr, açı ve güç hesabı, yıkılabilen arazi ve surlar. Reklamsız, internetsiz, veri toplamaz.
 
 ## Klasörler
