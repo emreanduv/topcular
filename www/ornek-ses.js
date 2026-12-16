@@ -10,19 +10,27 @@
  *   (isteğe bağlı onYukle: ['muzik-savas'] ses dosyalarını önceden yükler)
  *   OrnekSes.muzik('muzik-col', 0.6)  // döngü, yumuşak geçiş; OrnekSes.muzik(null) susturur
  * Her çalışta perde ±%6 ve takımdaki dosyalar sırayla değişir (aynı ses üst üste tekrar duyulmaz).
+ *
+ * v2 (16 Ara 2026, Gelişim Defteri G140 "kendi müziğinle oyna"): oyuncu Spotify/YouTube dinliyorsa
+ * (ses-kurtarici.js v4 SesKurtarici.disMuzik()) müzik çalmaz, çalıyorsa yumuşakça susar; dış müzik bitince
+ * oyunun istediği müzik kendiliğinden geri gelir. Efektler (cal) her zaman karışarak çalar.
  */
 (function () {
   'use strict';
   var A = { ac: null, sfx: null, muzik: null, kok: 'sesler/', takim: {} };
   var tampon = {}, yukleniyor = {}, sira = {}, sonCal = {}, aktif = 0;
-  var muz = { ad: null, kaynak: null, kazanc: null, istek: null };
+  var muz = { ad: null, kaynak: null, kazanc: null, istek: null, ctx: null, canli: false };
 
+  function dis() { try { return !!(window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()); } catch (e) { return false; } }
   function ctx() { try { return A.ac && A.ac(); } catch (e) { return null; } }
   function yukle(ad) {
     if (tampon[ad] || yukleniyor[ad]) return;
     var c = ctx(); if (!c) return;
     yukleniyor[ad] = true;
-    fetch(A.kok + ad + '.m4a').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    // iOS (Capacitor) ses uzantılı dosyaları HTTP olmayan yanıtla verir: fetch'te r.ok false, status 0 olur ama gövde tamdır.
+    // Bu yüzden r.ok'a değil gelen veriye bakılır (Malazgirt 2.1.0 TestFlight: müzik çalmıyordu).
+    fetch(A.kok + ad + (A.uzanti || '.m4a')).then(function (r) { if (!r.ok && r.status !== 0) throw 0; return r.arrayBuffer(); })
+      .then(function (b) { if (!b || b.byteLength < 64) throw 0; return b; })
       .then(function (b) {
         return new Promise(function (ok, no) { var p = c.decodeAudioData(b, ok, no); if (p && p.then) p.then(ok, no); });
       })
@@ -65,6 +73,7 @@
   }
   function muzikBaslat() {
     var c = ctx(), r = muz.istek; if (!c || !r) return;
+    if (dis()) { if (muz.kaynak) muzikDurdur(0.8); return; }
     if (muz.ad === r.ad && muz.kaynak) { try { muz.kazanc.gain.setTargetAtTime(r.ses, c.currentTime, 0.3); } catch (e) {} return; }
     var t = tampon[r.ad]; if (!t) { yukle(r.ad); return; }
     muzikDurdur(1.2);
@@ -72,8 +81,20 @@
       var s = c.createBufferSource(); s.buffer = t; s.loop = true;
       var g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.setTargetAtTime(r.ses, c.currentTime, 0.5);
       s.connect(g); g.connect((A.muzik && A.muzik()) || c.destination); s.start();
-      muz.kaynak = s; muz.kazanc = g; muz.ad = r.ad;
+      muz.kaynak = s; muz.kazanc = g; muz.ad = r.ad; muz.ctx = c; muz.canli = c.state === 'running';
     } catch (e) {}
+  }
+  /* İlk açılışta iOS ses motorunu askıda (suspended/interrupted) başlatır; o sırada başlatılan müzik
+   * motor açılınca da sessiz kalabiliyordu (Malazgirt 2.1.0: menü müziği ancak ses kapatılıp açılınca geliyordu).
+   * Oyun her karede denetle() çağırır: müzik askıdaki ya da eski bir motorda başladıysa, motor çalışınca yeniden başlatılır. */
+  function denetle() {
+    var c = ctx(); if (!c || !muz.istek || dis()) return;
+    if (c.state !== 'running') return;
+    if (muz.kaynak && muz.ctx === c && muz.canli) return;
+    if (!tampon[muz.istek.ad]) { yukle(muz.istek.ad); return; }
+    var eski = muz.kaynak; muz.kaynak = null; muz.ad = null;
+    try { if (eski) eski.stop(); } catch (e) {}
+    muzikBaslat();
   }
   function muzik(ad, ses) {
     if (!ad) { muz.istek = null; muzikDurdur(); return; }
@@ -81,11 +102,15 @@
     muzikBaslat();
   }
 
+  /* Dış müzik başlayınca oyun müziği susar, bitince istenen müzik geri gelir (istek silinmez) */
+  window.addEventListener('mranduv-dismuzik', function () { if (dis()) muzikDurdur(0.8); else muzikBaslat(); });
+
   window.OrnekSes = {
     kur: function (o) { for (var k in o) A[k] = o[k]; hepsiniYukle(); },
     cal: cal,
     muzik: muzik,
-    durum: function () { return { muzik: muz.ad, istek: muz.istek && muz.istek.ad, aktif: aktif, yuklu: Object.keys(tampon).length }; },
+    denetle: denetle,
+    durum: function () { return { dis: dis(), muzik: muz.ad, istek: muz.istek && muz.istek.ad, aktif: aktif, yuklu: Object.keys(tampon).length }; },
     hazir: function (ad) { var l = A.takim[ad] || [ad]; return l.some(function (d) { return !!tampon[d]; }); },
     /* AudioContext yeniden kurulunca (SesKurtarici) müzik yeni bağlama taşınır; tamponlar bağlamdan bağımsızdır */
     yenile: function () { muz.kaynak = null; muz.ad = null; hepsiniYukle(); muzikBaslat(); }
