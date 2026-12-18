@@ -4,8 +4,11 @@
    ortak/tam-surum.js (birebir kopyalanır). Kurulum, oyunun kendi dosyasında:
      TamSurum.kur({ urun: 'com.anduv.oyun.tamsurum', anahtar: 'oyun-tam', dil: () => 'tr',
                     menuDugmesi: '#bShare', ayarSatiri: '#setHelp', goc: () => eskiOyuncuIlerideMi });
-   Bölüm sınırında (oyunun ortasında değil):
-     if (TamSurum.kilitVar()) { TamSurum.ac(devamEt, vazgec, true); return; }
+   Bölüm sınırında (oyunun ortasında değil); n = açılacak bölüm, h = oyuncunun ulaştığı en yüksek bölüm:
+     if (TamSurum.kilitVar(n, h)) { TamSurum.ac(devamEt, vazgec, TamSurum.sinir(h)); return; }
+   - 23 kuralı (Emre, 19 Aralık 2026; Gelişim Defteri G142): ilk 23 bölüm ücretsiz. 23'ü çoktan geçmiş, Tam Sürüm'ü
+     almamış oyuncunun sınırı bir sonraki 23 katıdır (25. bölümdeki oyuncu 46'da, 50'deki 69'da durur). Sınır ilk
+     hesaplandığında kaydedilir, sonra büyümez. kilitVar() argümansız çağrılırsa eski davranış (yalnız tam mı) sürer.
    - Ana menüde ★ Tam Sürüm, Ayarlar'da ★ Tam Sürüm ve "Satın alımı geri yükle" (Apple 2.1(b) dersi) kendiliğinden eklenir:
      oyunun kendi düğmesi kopyalanır, yanına konur; alınınca gizlenir.
    - Satış yalnız telefon mağaza uygulamasında (iOS / Android). Web, Steam, Quest ve masaüstünde kilit yok.
@@ -22,11 +25,13 @@
     tr: { dugme: '★ Tam Sürüm', baslik: 'Tam Sürüm', al: 'Tam Sürümü al', geri: 'Satın alımı geri yükle', sonra: 'Şimdi değil',
       metin: 'Oyunun tamamı tek seferlik ödemeyle açılır. Reklam yok, abonelik yok.',
       bolumSonu: 'İlk bölümü bitirdin! Devamı Tam Sürüm\'le açılır; ilerlemen kayıtlı, kaldığın yerden sürer.',
+      bolumNo: '{n} bölüm ücretsizdi, hepsini bitirdin! Devamı Tam Sürüm\'le açılır; ilerlemen kayıtlı, kaldığın yerden sürer.',
       tamam: 'Tam Sürüm açıldı. Teşekkürler!', geriTamam: 'Tam Sürüm geri yüklendi.', olmadi: 'Satın alma tamamlanmadı.',
       yok: 'Bu hesapta Tam Sürüm bulunamadı.', baglan: 'Mağazaya bağlanılıyor…', imza: 'Bir Mr. Anduv! yapımıdır.' },
     en: { dugme: '★ Full Version', baslik: 'Full Version', al: 'Get the Full Version', geri: 'Restore purchase', sonra: 'Not now',
       metin: 'Unlock the whole game with a one-time payment. No ads, no subscription.',
       bolumSonu: 'You finished the first chapter! The rest unlocks with the Full Version; your progress is saved.',
+      bolumNo: 'You finished all {n} free chapters! The rest unlocks with the Full Version; your progress is saved.',
       tamam: 'Full Version unlocked. Thank you!', geriTamam: 'Full Version restored.', olmadi: 'The purchase was not completed.',
       yok: 'No Full Version found on this account.', baglan: 'Connecting to the store…', imza: 'A Mr. Anduv! production.' }
   };
@@ -105,7 +110,7 @@
     perde.innerHTML = '<div class="tsKutu" role="dialog" aria-modal="true"><h2></h2><p></p><button class="tsAl" type="button"></button>' +
       '<button class="tsGeri" type="button"></button><button class="tsSonra" type="button"></button><div class="tsMsj"></div><div class="tsImza"></div></div>';
     var q = function (c) { return perde.querySelector(c); };
-    q('h2').textContent = T('baslik'); q('p').textContent = bolumSonu ? T('bolumSonu') : T('metin');
+    q('h2').textContent = T('baslik'); q('p').textContent = typeof bolumSonu === 'number' ? T('bolumNo').replace('{n}', bolumSonu) : bolumSonu ? T('bolumSonu') : T('metin');
     q('.tsAl').textContent = T('al') + ' · ' + fiyat; q('.tsGeri').textContent = T('geri'); q('.tsSonra').textContent = T('sonra'); q('.tsImza').textContent = T('imza');
     var is = function (al) {
       if (mesgul) return; q('.tsMsj').textContent = T('baglan');
@@ -192,11 +197,28 @@
       setInterval(yenile, 1500);
     };
     if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+    if (typeof O.ilerleme === 'function' && !oku().sinir) { try { sinir(O.ilerleme()); } catch (e) { /* */ } }
     if (satisVar() && !tamMi()) setTimeout(function () { geriYukle(true); }, 2500);
     fiyatYenile();
   }
+  var ADIM = 23;
+  // 23 kuralı: h = oyuncunun ulaştığı en yüksek bölüm. İlk çağrıda sınır kaydedilir.
+  function sinir(h) {
+    var t = oku();
+    if (!t.sinir) {
+      var g = Math.max(0, Number(h) || 0);
+      try { if (!g && typeof O.ilerleme === 'function') g = Math.max(0, Number(O.ilerleme()) || 0); } catch (e) { /* */ }
+      t.sinir = ADIM * Math.max(1, Math.ceil(g / ADIM)); yaz(t);
+    }
+    return t.sinir;
+  }
+  function kilitVar(n, h) {
+    if (tamMi()) return false;
+    if (n == null) return true;
+    return Number(n) > sinir(h == null ? n - 1 : h);
+  }
   window.TamSurum = {
-    kur: kur, ac: ac, kapat: kapat, tamMi: tamMi, kilitVar: function () { return !tamMi(); }, satisVar: satisVar,
+    kur: kur, ac: ac, kapat: kapat, tamMi: tamMi, kilitVar: kilitVar, sinir: sinir, ADIM: ADIM, satisVar: satisVar,
     satinAl: satinAl, geriYukle: geriYukle, tamAc: tamAc, acikMi: function () { return !!perde; }, fiyat: function () { return fiyat; }, yazi: T
   };
 })();
