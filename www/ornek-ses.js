@@ -14,6 +14,8 @@
  * v2 (16 Ara 2026, Gelişim Defteri G140 "kendi müziğinle oyna"): oyuncu Spotify/YouTube dinliyorsa
  * (ses-kurtarici.js v4 SesKurtarici.disMuzik()) müzik çalmaz, çalıyorsa yumuşakça susar; dış müzik bitince
  * oyunun istediği müzik kendiliğinden geri gelir. Efektler (cal) her zaman karışarak çalar.
+ * v3 (19 Ara 2026, G150): Ayarlar'da Müzik / Ses efektleri / Konuşmalar ayrı ayrı kapanır (ortak/ses-ayar.js).
+ * Müzik kapalıyken müzik çalmaz; efekt ya da konuşma kapalıyken cal() çalmadan true döner (sentez yedeği çalmaz).
  */
 (function () {
   'use strict';
@@ -21,7 +23,10 @@
   var tampon = {}, yukleniyor = {}, sira = {}, sonCal = {}, aktif = 0;
   var muz = { ad: null, kaynak: null, kazanc: null, istek: null, ctx: null, canli: false };
 
-  function dis() { try { return !!(window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()); } catch (e) { return false; } }
+  // Dış müzik (Spotify…) ya da Ayarlar › Müzik: Kapalı (ses-ayar.js, G150) → oyun müziği çalmaz
+  function dis() { try { return !!((window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()) || (window.SesAyar && !SesAyar.muzik())); } catch (e) { return false; } }
+  // Ayarlar › Ses efektleri / Konuşmalar kapalıysa o ses çalmaz ('vox-' ile başlayanlar ya da o.konusma konuşmadır)
+  function izin(ad, o) { try { if (!window.SesAyar) return true; return (o && o.konusma) || /^vox/.test(ad) ? SesAyar.konusma() : SesAyar.efekt(); } catch (e) { return true; } }
   function ctx() { try { return A.ac && A.ac(); } catch (e) { return null; } }
   function yukle(ad) {
     if (tampon[ad] || yukleniyor[ad]) return;
@@ -45,6 +50,7 @@
 
   function cal(ad, o) {
     o = o || {};
+    if (!o.muzik && !izin(ad, o)) return true;   // kapalı: çalmış say (oyun sentez yedeğine düşmesin)
     var c = ctx(); if (!c) return false;
     var liste = A.takim[ad] || [ad];
     var i = (sira[ad] = ((sira[ad] || 0) + 1) % liste.length);
