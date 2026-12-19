@@ -250,7 +250,8 @@
   }
   function kilitVar(n, h) {
     if (tamMi()) return false;
-    if (n == null) return true;
+    // argümansız eski çağrı (23 kuralına henüz geçmemiş oyun): yalnız mağaza uygulamasında kilitler; web'de açık kalır
+    if (n == null) return satisVar();
     return Number(n) > sinir(h == null ? n - 1 : h);
   }
   window.TamSurum = {
