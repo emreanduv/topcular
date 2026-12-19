@@ -11,7 +11,10 @@
      hesaplandığında kaydedilir, sonra büyümez. kilitVar() argümansız çağrılırsa eski davranış (yalnız tam mı) sürer.
    - Ana menüde ★ Tam Sürüm, Ayarlar'da ★ Tam Sürüm ve "Satın alımı geri yükle" (Apple 2.1(b) dersi) kendiliğinden eklenir:
      oyunun kendi düğmesi kopyalanır, yanına konur; alınınca gizlenir.
-   - Satış yalnız telefon mağaza uygulamasında (iOS / Android). Web, Steam, Quest ve masaüstünde kilit yok.
+   - Satış yalnız telefon mağaza uygulamasında (iOS / Android). Steam, Quest ve masaüstü uygulamasında kilit yok.
+   - Web (Emre'nin kararı, 19 Aralık 2026): başka bilgisayarlardaki web sürümünde de 23 kuralı geçerli; web'de satın
+     alma olmadığı için kilit ekranında App Store, Google Play ve MrAnduvOS bağlantıları çıkar. MrAnduvOS'ta (yerel
+     sunucunun eklediği window.MRANDUVOS işaretiyle) bütün oyunlar tam ve ücretsizdir; kilit yok.
    - goc(): bu sürümden önce ücretsiz kısmı geçmiş oyuncu kilitle karşılaşmaz (bir kez, hediye).
    - Hak kaydı ayrı anahtarda: oyunun "Verilerimi sil"i kendi kaydını siler, bunu silmez; silinse de açılışta mağazadan döner.
    - Açılışta sessiz kontrol yalnız mevcut satın alımlara bakar (Apple kimliği sormaz). Veri gönderilmez. */
@@ -27,13 +30,17 @@
       bolumSonu: 'İlk bölümü bitirdin! Devamı Tam Sürüm\'le açılır; ilerlemen kayıtlı, kaldığın yerden sürer.',
       bolumNo: '{n} bölüm ücretsizdi, hepsini bitirdin! Devamı Tam Sürüm\'le açılır; ilerlemen kayıtlı, kaldığın yerden sürer.',
       tamam: 'Tam Sürüm açıldı. Teşekkürler!', geriTamam: 'Tam Sürüm geri yüklendi.', olmadi: 'Satın alma tamamlanmadı.',
-      yok: 'Bu hesapta Tam Sürüm bulunamadı.', baglan: 'Mağazaya bağlanılıyor…', imza: 'Bir Mr. Anduv! yapımıdır.' },
+      yok: 'Bu hesapta Tam Sürüm bulunamadı.', baglan: 'Mağazaya bağlanılıyor…', imza: 'Bir Mr. Anduv! yapımıdır.',
+      webMetin: '{n} bölüm ücretsizdi, hepsini bitirdin! Devamı için oyunu mağazadan indir; MrAnduvOS\'ta ise hepsi tam ve ücretsiz.',
+      appStore: 'App Store\'da aç', googlePlay: 'Google Play\'de aç', mranduvos: 'MrAnduvOS\'u indir' },
     en: { dugme: '★ Full Version', baslik: 'Full Version', al: 'Get the Full Version', geri: 'Restore purchase', sonra: 'Not now',
       metin: 'Unlock the whole game with a one-time payment. No ads, no subscription.',
       bolumSonu: 'You finished the first chapter! The rest unlocks with the Full Version; your progress is saved.',
       bolumNo: 'You finished all {n} free chapters! The rest unlocks with the Full Version; your progress is saved.',
       tamam: 'Full Version unlocked. Thank you!', geriTamam: 'Full Version restored.', olmadi: 'The purchase was not completed.',
-      yok: 'No Full Version found on this account.', baglan: 'Connecting to the store…', imza: 'A Mr. Anduv! production.' }
+      yok: 'No Full Version found on this account.', baglan: 'Connecting to the store…', imza: 'A Mr. Anduv! production.',
+      webMetin: 'You finished all {n} free chapters! To keep playing, get the game from the store; on MrAnduvOS every game is complete and free.',
+      appStore: 'Open on the App Store', googlePlay: 'Open on Google Play', mranduvos: 'Get MrAnduvOS' }
   };
   var FIYAT = '1,99 $', fiyat = FIYAT, mesgul = false, perde = null, eklenenler = [];
 
@@ -45,7 +52,18 @@
   function platform() { try { return window.Capacitor && Capacitor.getPlatform ? Capacitor.getPlatform() : 'web'; } catch (e) { return 'web'; } }
   var quest = /OculusBrowser|Quest/i.test(navigator.userAgent || '');
   function satisVar() { return !!window.__TAM_TEST || (!quest && (platform() === 'ios' || platform() === 'android') && !!NP()); }
-  function tamMi() { return !satisVar() || !!oku().tam; }
+  // Başka bilgisayardaki web sürümü: 23 kuralı geçerli, satın alma yok (kilit ekranı mağaza ve MrAnduvOS'a yönlendirir)
+  function webKilidi() {
+    return !window.__TAM_TEST && platform() === 'web' && !quest && !window.MRANDUVOS && !window.__STEAM &&
+      !/Electron/i.test(navigator.userAgent || '');
+  }
+  function kilitli() { return satisVar() || webKilidi(); }
+  function tamMi() { return !kilitli() || !!oku().tam; }
+  function urunBilgisi() {
+    var paket = String(O.urun || '').replace(/\.tamsurum$/, ''), k = O.vitrin || paket.split('.').pop(), u = null;
+    try { ((window.Vitrin && Vitrin.URUNLER) || []).forEach(function (x) { if (x.k === k) u = x; }); } catch (e) { /* */ }
+    return { ios: u && u.ios, play: u && u.play };
+  }
   function tamAc(neden) { var t = oku(); t.tam = true; t.neden = t.neden || neden || 'satin'; yaz(t); yenile(); }
 
   function fiyatYenile() {
@@ -125,6 +143,23 @@
     q('.tsSonra').addEventListener('click', function (e) { e.stopPropagation(); kapat(false); });
     perde.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.code === 'Escape' || e.code === 'KeyP') kapat(false); }, true);
     ['keydown', 'keyup'].forEach(function (t) { window.addEventListener(t, function f(e) { if (!perde) { window.removeEventListener(t, f, true); return; } if (e.code === 'Escape') kapat(false); e.stopPropagation(); }, true); });
+    if (!satisVar()) {  // web: satın alma yok, yönlendirme
+      var b = urunBilgisi(), n = typeof bolumSonu === 'number' ? bolumSonu : ADIM;
+      q('p').textContent = T('webMetin').replace('{n}', n);
+      var bag = function (sinif, metin, adres) {
+        var a = document.createElement('button'); a.type = 'button'; a.className = sinif; a.textContent = metin;
+        a.addEventListener('click', function (e) { e.stopPropagation(); window.open(adres, '_blank', 'noopener'); });
+        return a;
+      };
+      var yer = q('.tsSonra');
+      if (b.ios) yer.parentNode.insertBefore(bag('tsAl', T('appStore'), 'https://apps.apple.com/tr/app/id' + b.ios), yer);
+      if (b.play) yer.parentNode.insertBefore(bag('tsGeri', T('googlePlay'), 'https://play.google.com/store/apps/details?id=' + b.play), yer);
+      yer.parentNode.insertBefore(bag(b.ios ? 'tsGeri' : 'tsAl', T('mranduvos'), 'https://github.com/emreanduv/mranduvos/releases/latest'), yer);
+      q('.tsAl').remove(); q('.tsGeri').remove();
+      document.body.appendChild(perde);
+      setTimeout(function () { var f = perde && perde.querySelector('button'); if (f) f.focus(); }, 30);
+      return;
+    }
     document.body.appendChild(perde);
     fiyatYenile().then(function () { if (perde) q('.tsAl').textContent = T('al') + ' · ' + fiyat; });
     setTimeout(function () { if (perde) q('.tsAl').focus(); }, 30);
@@ -138,13 +173,13 @@
   }
   function yenile() {
     eklenenler = eklenenler.filter(function (x) { return (x.kap || x.d).isConnected; });
-    var gizli = !satisVar() || !!oku().tam;
+    var gizli = !kilitli() || !!oku().tam;
     eklenenler.forEach(function (x) {
       var t = x.geri ? T('geri') : T('dugme');
       if (x.d.textContent !== t) x.d.textContent = t;
-      var g = x.kap || x.d;
-      if (g.hidden !== gizli) g.hidden = gizli;
-      g.style.display = gizli ? 'none' : '';
+      var g = x.kap || x.d, gz = gizli || (x.geri && !satisVar());
+      if (g.hidden !== gz) g.hidden = gz;
+      g.style.display = gz ? 'none' : '';
     });
   }
   function ekle(sec, menu) {
@@ -167,6 +202,7 @@
         if (!tek) Array.prototype.forEach.call(kap.querySelectorAll('button,a,[role=button]'), function (x) { if (x !== k) x.remove(); });
         k.addEventListener('click', function (e) {
           e.preventDefault(); e.stopImmediatePropagation();
+          if (geri && !satisVar()) return;
           if (geri) { k.textContent = T('baglan'); geriYukle().then(function (ok) { k.textContent = ok ? T('geriTamam') : T('yok'); setTimeout(yenile, 2200); }); }
           else ac(null, null, false);
         }, true);
@@ -214,11 +250,12 @@
   }
   function kilitVar(n, h) {
     if (tamMi()) return false;
-    if (n == null) return true;
+    // argümansız eski çağrı (23 kuralına henüz geçmemiş oyun): yalnız mağaza uygulamasında kilitler; web'de açık kalır
+    if (n == null) return satisVar();
     return Number(n) > sinir(h == null ? n - 1 : h);
   }
   window.TamSurum = {
-    kur: kur, ac: ac, kapat: kapat, tamMi: tamMi, kilitVar: kilitVar, sinir: sinir, ADIM: ADIM, satisVar: satisVar,
+    kur: kur, ac: ac, kapat: kapat, tamMi: tamMi, kilitVar: kilitVar, sinir: sinir, ADIM: ADIM, satisVar: satisVar, webKilidi: webKilidi,
     satinAl: satinAl, geriYukle: geriYukle, tamAc: tamAc, acikMi: function () { return !!perde; }, fiyat: function () { return fiyat; }, yazi: T
   };
 })();
