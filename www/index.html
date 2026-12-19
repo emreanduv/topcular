@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=5"></script><script src="his.js"></script><script src="ornek-ses.js"></script>
+<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="his.js"></script><script src="ornek-ses.js"></script>
 <script src="titresim.js"></script><script src="paket.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -313,7 +313,7 @@ try{const r=localStorage.getItem(SKEY);if(r)S=Object.assign(S,JSON.parse(r));}ca
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
 
 // ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
-const SURUM='1.5.0';
+const SURUM='1.5.1';
 const IPUCU={
   nisan:['Nişan','Topunun önüne dokun ve hedefe doğru sürükle; ok uzadıkça güç artar. ▲▼ açıyı, −/+ gücü ince ayarlar.'],
   ruzgar:['Rüzgâr','Sağ üstteki çubuk rüzgârı gösterir ve her turda değişir. Rüzgâr hangi yöne eserse gülle o yana kayar: ters rüzgârda biraz daha güç ver.'],
@@ -472,8 +472,10 @@ function initAudio(){
   if(ac&&ac.state==='suspended')ac.resume();
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ac)ac.suspend();if(state!=='menu'&&state!=='map'&&state!=='over'&&state!=='brief')setPause(true);}else if(ac)ac.resume();});
+// müzik ve konuşma yok: Ses düğmesi = efektler; ortak Ayarlar › Ses efektleri de uyar (ses-ayar.js, G150)
+const efAcik=()=>S.sound&&(!window.SesAyar||SesAyar.efekt());
 function noise(dur,freq,type,vol,q,endFreq,delay){
-  if(!ac||!S.sound)return;const t=ac.currentTime+(delay||0);
+  if(!ac||!efAcik())return;const t=ac.currentTime+(delay||0);
   const s=ac.createBufferSource();s.buffer=noiseBuf;
   const f=ac.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(freq,t);f.Q.value=q||1;
   if(endFreq)f.frequency.exponentialRampToValueAtTime(endFreq,t+dur);
@@ -481,7 +483,7 @@ function noise(dur,freq,type,vol,q,endFreq,delay){
   s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t,Math.random());s.stop(t+dur+0.05);
 }
 function tone(f0,f1,dur,vol,type,delay){
-  if(!ac||!S.sound)return;const t=ac.currentTime+(delay||0);
+  if(!ac||!efAcik())return;const t=ac.currentTime+(delay||0);
   const o=ac.createOscillator();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
   const g=ac.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.min(vol,1),t+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+0.05);

@@ -46,6 +46,16 @@ Kısa oturumlar için ideal: bir kuşatma birkaç dakika sürer.
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
 topçu,kuşatma,osmanlı,top,kale,strateji,tarih,yeniçeri,viyana,artillery,siege
 
+**Sürüm 1.5.1 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
+1923 bölüm: önce 20 tarihî kuşatma, sonra aynı kaleler hamle hamle; son bölüm Viyana.
+• Ayarlar'da Müzik ve Ses efektleri ayrı ayrı açılıp kapanır: kendi müziğini dinlerken oyunun müziğini kapatabilirsin
+• İlk 38 bölüm ücretsiz; devamı tek seferlik Tam Sürüm
+
+**Version 1.5.1 notes (English, no emoji)**
+1923 levels: first 20 historic sieges, then the same fortresses move by move; the last level is Vienna.
+• Music and sound effects now switch on and off separately in Settings, so you can play with your own music
+• The first 38 levels are free; the rest with a one-time Full Version
+
 **Sürüm 1.4.0 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
 Yeni: İngilizce!
 • Oyun ilk açılışta dilini soruyor: Türkçe ya da English
