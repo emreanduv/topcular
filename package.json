@@ -1,6 +1,6 @@
 {
   "name": "topcular",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "private": true,
   "description": "Topçular - Osmanlı topçularıyla Rumeli'den Viyana'ya kuşatma oyunu (iOS + Android, Capacitor)",
   "scripts": {
