@@ -17,7 +17,7 @@
 ## Türkçe
 
 **Kısa açıklama (Google Play, en fazla 80 karakter)**
-Osmanlı topçu oyunu: 20 kale kuşatması, rüzgâr hesabı ve sıra tabanlı atış!
+Osmanlı topçu oyunu: 20 tarihî kale, 1923 bölüm, rüzgâr hesabı ve sıra tabanlı atış!
 
 **Alt başlık (App Store, en fazla 30 karakter)**
 Rumeli'den Viyana'ya kuşatma
@@ -32,7 +32,8 @@ Topunun önüne dokun, hedefe doğru sürükle, açını ve gücünü ince ayarl
 
 Kale de boş durmaz. Okçular, tüfekçiler, kale topları ve havanlar karşılık verir. Her seferde nişanları biraz daha iyileşir.
 
-• 4 sefer, 20 bölüm: Rumeli, Macaristan, Adalar ve Orta Avrupa
+• 1923 bölüm: önce 20 tarihî kuşatma (Rumeli, Macaristan, Adalar, Orta Avrupa), sonra aynı kaleler hamle hamle, son bölüm Viyana
+• İlk 38 bölüm ücretsiz; devamı tek seferlik Tam Sürüm (1,99 $)
 • Güvercinlik, Semendire, Belgrad, Budin, Eğri, Rodos, Magosa, Kandiye, Zigetvar, Uyvar, Kamaniçe ve Viyana…
 • Dört mühimmat: gülle, saçma, humbara ve surları delen balyemez
 • Tamamen yıkılabilen kaleler ve arazi
