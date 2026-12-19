@@ -6,13 +6,13 @@
                     menuDugmesi: '#bShare', ayarSatiri: '#setHelp', goc: () => eskiOyuncuIlerideMi });
    Bölüm sınırında (oyunun ortasında değil); n = açılacak bölüm, h = oyuncunun ulaştığı en yüksek bölüm:
      if (TamSurum.kilitVar(n, h)) { TamSurum.ac(devamEt, vazgec, TamSurum.sinir(h)); return; }
-   - 23 kuralı (Emre, 19 Aralık 2026; Gelişim Defteri G142): ilk 23 bölüm ücretsiz. 23'ü çoktan geçmiş, Tam Sürüm'ü
-     almamış oyuncunun sınırı bir sonraki 23 katıdır (25. bölümdeki oyuncu 46'da, 50'deki 69'da durur). Sınır ilk
+   - 38 kuralı (Emre, 19 Aralık 2026; Gelişim Defteri G142): ilk 38 bölüm ücretsiz. 38'i çoktan geçmiş, Tam Sürüm'ü
+     almamış oyuncunun sınırı bir sonraki 38 katıdır (40. bölümdeki oyuncu 76'da, 80'deki 114'te durur). Sınır ilk
      hesaplandığında kaydedilir, sonra büyümez. kilitVar() argümansız çağrılırsa eski davranış (yalnız tam mı) sürer.
    - Ana menüde ★ Tam Sürüm, Ayarlar'da ★ Tam Sürüm ve "Satın alımı geri yükle" (Apple 2.1(b) dersi) kendiliğinden eklenir:
      oyunun kendi düğmesi kopyalanır, yanına konur; alınınca gizlenir.
    - Satış yalnız telefon mağaza uygulamasında (iOS / Android). Steam, Quest ve masaüstü uygulamasında kilit yok.
-   - Web (Emre'nin kararı, 19 Aralık 2026): başka bilgisayarlardaki web sürümünde de 23 kuralı geçerli; web'de satın
+   - Web (Emre'nin kararı, 19 Aralık 2026): başka bilgisayarlardaki web sürümünde de 38 kuralı geçerli; web'de satın
      alma olmadığı için kilit ekranında App Store, Google Play ve MrAnduvOS bağlantıları çıkar. MrAnduvOS'ta (yerel
      sunucunun eklediği window.MRANDUVOS işaretiyle) bütün oyunlar tam ve ücretsizdir; kilit yok.
    - goc(): bu sürümden önce ücretsiz kısmı geçmiş oyuncu kilitle karşılaşmaz (bir kez, hediye).
@@ -52,7 +52,7 @@
   function platform() { try { return window.Capacitor && Capacitor.getPlatform ? Capacitor.getPlatform() : 'web'; } catch (e) { return 'web'; } }
   var quest = /OculusBrowser|Quest/i.test(navigator.userAgent || '');
   function satisVar() { return !!window.__TAM_TEST || (!quest && (platform() === 'ios' || platform() === 'android') && !!NP()); }
-  // Başka bilgisayardaki web sürümü: 23 kuralı geçerli, satın alma yok (kilit ekranı mağaza ve MrAnduvOS'a yönlendirir)
+  // Başka bilgisayardaki web sürümü: 38 kuralı geçerli, satın alma yok (kilit ekranı mağaza ve MrAnduvOS'a yönlendirir)
   function webKilidi() {
     return !window.__TAM_TEST && platform() === 'web' && !quest && !window.MRANDUVOS && !window.__STEAM &&
       !/Electron/i.test(navigator.userAgent || '');
@@ -233,24 +233,24 @@
       setInterval(yenile, 1500);
     };
     if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
-    if (typeof O.ilerleme === 'function' && !oku().sinir) { try { sinir(O.ilerleme()); } catch (e) { /* */ } }
+    if (typeof O.ilerleme === 'function' && !oku().sinir38) { try { sinir(O.ilerleme()); } catch (e) { /* */ } }
     if (satisVar() && !tamMi()) setTimeout(function () { geriYukle(true); }, 2500);
     fiyatYenile();
   }
-  var ADIM = 23;
-  // 23 kuralı: h = oyuncunun ulaştığı en yüksek bölüm. İlk çağrıda sınır kaydedilir.
+  var ADIM = 38;
+  // 38 kuralı: h = oyuncunun ulaştığı en yüksek bölüm. İlk çağrıda sınır kaydedilir.
   function sinir(h) {
     var t = oku();
-    if (!t.sinir) {
+    if (!t.sinir38) {
       var g = Math.max(0, Number(h) || 0);
       try { if (!g && typeof O.ilerleme === 'function') g = Math.max(0, Number(O.ilerleme()) || 0); } catch (e) { /* */ }
-      t.sinir = ADIM * Math.max(1, Math.ceil(g / ADIM)); yaz(t);
+      t.sinir38 = ADIM * Math.max(1, Math.ceil(g / ADIM)); yaz(t);
     }
-    return t.sinir;
+    return t.sinir38;
   }
   function kilitVar(n, h) {
     if (tamMi()) return false;
-    // argümansız eski çağrı (23 kuralına henüz geçmemiş oyun): yalnız mağaza uygulamasında kilitler; web'de açık kalır
+    // argümansız eski çağrı (38 kuralına henüz geçmemiş oyun): yalnız mağaza uygulamasında kilitler; web'de açık kalır
     if (n == null) return satisVar();
     return Number(n) > sinir(h == null ? n - 1 : h);
   }
