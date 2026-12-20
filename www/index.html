@@ -598,7 +598,7 @@ function endGame(win){
        ${sor?`<div class="help" id="puanKutu"><b>Kuşatma güzel gidiyor!</b> Topçular'ı beğendiysen mağazada bir puan verir misin? Bir önerin varsa onu da duymak isteriz.
         <div class="row" style="margin-top:6px"><button class="btn2 mini" id="qP">★ Puan ver</button><button class="btn2 mini" id="qO">Önerim var</button><button class="btn2 ghost mini" id="qS">Sonra</button></div></div>`:''}
        <div class="row"><button class="btn2" id="bMap">Harita</button><button class="btn2" id="bAgain">Tekrar</button><button class="btn2" id="bShare">Zaferi paylaş</button>${last?'':'<button class="bigbtn" id="bNext">SONRAKİ ›</button>'}</div>`);
-      if(!last)$('bNext').onclick=()=>{sndClick();hideCard();startLevel(LI+1);};
+      if(!last)$('bNext').onclick=()=>{sndClick();startLevel(LI+1);};
       $('bShare').onclick=()=>{sndClick();PK.paylas(`Topçular'da ${LV.name} kalesini ${shots} atışta aldım: ${'★'.repeat(stars)}${viyana?' Kızıl Elma düştü!':''} Sen kaç atışta alırsın?`);};
       if(sor){PK.puanSoruldu(esik);const kapa=()=>{const k=$('puanKutu');if(k)k.remove();};
         $('qP').onclick=()=>{sndClick();kapa();PK.puanVer();};
