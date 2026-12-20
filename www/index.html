@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="his.js"></script><script src="ornek-ses.js"></script>
+<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="his.js"></script><script src="ornek-ses.js"></script>
 <script src="titresim.js"></script><script src="paket.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -1252,6 +1252,7 @@ function ayarCard(back){
   back=back||hideCard;
   showCard(`<h1>AYARLAR</h1><div class="sub">Topçular · v${SURUM}</div>
   <div class="row"><button class="btn2" id="aDil">🌐 Dil: Türkçe</button></div>
+  ${window.GrafikAyar?`<div class="row"><button class="btn2" id="aGrf">🖼 ${GrafikAyar.etiket()}</button></div>`:''}
   <div class="row"><button class="btn2" id="aKum">🎮 Klasik kumanda: ${window.__tpKumanda&&__tpKumanda.acik()?'Açık':'Kapalı'}</button></div>
   <div class="row"><button class="btn2" id="aSnd">Ses: ${S.sound?'Açık':'Kapalı'}</button><button class="btn2" id="aHow">Nasıl Oynanır</button>${PK.mobil()?'<button class="btn2" id="aPuan">★ Puan ver</button>':''}<button class="btn2" id="aPay">Arkadaşına öner</button></div>
   <div class="help"><b>Görüş ve öneri</b><br>Bir hata mı buldun, bir fikrin mi var? Bize yaz: e-posta sürüm bilgisiyle hazır açılır, sen gönderirsin.
@@ -1263,6 +1264,7 @@ function ayarCard(back){
   $('aDil').onclick=()=>{sndClick();window.DIL&&DIL.degistir();};
   $('aKum').onclick=()=>{sndClick();const a=window.__tpKumanda&&__tpKumanda.degistir();$('aKum').textContent='🎮 Klasik kumanda: '+(a?'Açık':'Kapalı');};
   $('aSnd').onclick=()=>{S.sound=!S.sound;save();syncSnd();initAudio();sndClick();$('aSnd').textContent='Ses: '+(S.sound?'Açık':'Kapalı');};
+  if($('aGrf'))$('aGrf').onclick=()=>{sndClick();$('aGrf').textContent='🖼 '+GrafikAyar.dongu();};   // G152: Otomatik / Düşük / Orta / Yüksek
   $('aHow').onclick=()=>{sndClick();howCard(()=>ayarCard(back));};
   if($('aPuan'))$('aPuan').onclick=()=>{sndClick();PK.puanVer();};
   $('aPay').onclick=()=>{sndClick();PK.paylas();};
@@ -1275,7 +1277,7 @@ function silCard(back){
   <p>Açılan bölümler, yıldızlar, ses ayarı ve rehber ilerlemen bu cihazdan silinecek. Bu işlem geri alınamaz.</p>
   <div class="row"><button class="btn2" id="sNo">Vazgeç</button><button class="bigbtn" id="sYes">EVET, SİL</button></div>`);
   $('sNo').onclick=()=>{sndClick();ayarCard(back);};
-  $('sYes').onclick=async()=>{sndClick();await PK.verileriSil();S={open:1,stars:[],sound:true};setup(0);paused=false;goMenu();toast('Verilerin bu cihazdan silindi.');};
+  $('sYes').onclick=async()=>{sndClick();await PK.verileriSil();try{window.GrafikAyar&&GrafikAyar.ayarla('oto');}catch(e){}S={open:1,stars:[],sound:true};setup(0);paused=false;goMenu();toast('Verilerin bu cihazdan silindi.');};
 }
 $('howBtn').onclick=()=>{sndClick();howCard();};
 $('setBtn').onclick=()=>{sndClick();ayarCard();};
