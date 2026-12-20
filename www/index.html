@@ -598,7 +598,7 @@ function endGame(win){
        ${sor?`<div class="help" id="puanKutu"><b>Kuşatma güzel gidiyor!</b> Topçular'ı beğendiysen mağazada bir puan verir misin? Bir önerin varsa onu da duymak isteriz.
         <div class="row" style="margin-top:6px"><button class="btn2 mini" id="qP">★ Puan ver</button><button class="btn2 mini" id="qO">Önerim var</button><button class="btn2 ghost mini" id="qS">Sonra</button></div></div>`:''}
        <div class="row"><button class="btn2" id="bMap">Harita</button><button class="btn2" id="bAgain">Tekrar</button><button class="btn2" id="bShare">Zaferi paylaş</button>${last?'':'<button class="bigbtn" id="bNext">SONRAKİ ›</button>'}</div>`);
-      if(!last)$('bNext').onclick=()=>{sndClick();hideCard();startLevel(LI+1);};
+      if(!last)$('bNext').onclick=()=>{sndClick();startLevel(LI+1);};
       $('bShare').onclick=()=>{sndClick();PK.paylas(`Topçular'da ${LV.name} kalesini ${shots} atışta aldım: ${'★'.repeat(stars)}${viyana?' Kızıl Elma düştü!':''} Sen kaç atışta alırsın?`);};
       if(sor){PK.puanSoruldu(esik);const kapa=()=>{const k=$('puanKutu');if(k)k.remove();};
         $('qP').onclick=()=>{sndClick();kapa();PK.puanVer();};
@@ -860,9 +860,9 @@ function updateUnits(dt){
 // ================= GÜNCELLEME =================
 const keys={},hold={ang:0,pow:0,mv:0};
 function update(dt){
+  if(paused)return;
   time+=dt;
   for(const c of clouds){c.x+=(wind*0.35+8)*dt;if(c.x>W+400)c.x=-400;if(c.x<-400)c.x=W+400;}
-  if(paused){updateCam(dt);return;}
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vy+=(p.g||0)*dt;if(p.type==='smoke')p.vx+=wind*0.25*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.type==='smoke')p.size+=dt*8;if(p.type==='water'&&p.y>WATER+4&&p.vy>0)p.life=0;if(p.life<=0)parts.splice(i,1);}
   for(let i=texts.length-1;i>=0;i--){const t=texts[i];t.y-=28*dt;t.life-=dt;if(t.life<=0)texts.splice(i,1);}
   for(let i=arrows.length-1;i>=0;i--){const a=arrows[i];if(!solid(a.x+Math.cos(a.a)*2,a.y+Math.sin(a.a)*2))arrows.splice(i,1);}
@@ -1200,7 +1200,7 @@ function renderMap(){
   for(let k=0;k<14;k++){const x=(hash(k,mapSef*7+1)*92+4).toFixed(1),y=(hash(k,mapSef*7+2)*80+10).toFixed(1);
     svg+=sea?`<path d="M${x-3} ${y} q1.5 -1.4 3 0 t3 0" stroke="#4a6e86" stroke-width=".35" fill="none" opacity=".6"/>`:`<path d="M${x-2.4} ${+y+1.6} L${x} ${y-1.8} L${+x+2.4} ${+y+1.6}" fill="#8a6a3c" opacity=".35"/>`;}
   if(!sea)svg+=`<path d="M0 ${80-mapSef*6} C 25 70, 40 92, 60 78 S 90 70, 100 ${86-mapSef*3}" stroke="#4a7a96" stroke-width="1.2" fill="none" opacity=".5"/>`;
-  const P=NODEPOS;
+  const P=NODEPOS.slice(0,TOPLAM-mapSef*5);
   svg+=`<path d="M${P[0][0]} ${P[0][1]} `+P.slice(1).map((p,k)=>`Q ${(P[k][0]+p[0])/2} ${(k%2?Math.max(P[k][1],p[1])+12:Math.min(P[k][1],p[1])-10)} ${p[0]} ${p[1]}`).join(' ')+`" stroke="#9e1b1b" stroke-width=".7" stroke-dasharray="1.6 1.4" fill="none" opacity=".75" vector-effect="non-scaling-stroke" style="stroke-width:3px"/>`;
   svg+=`<g transform="translate(92 14)" opacity=".55"><circle r="5" fill="none" stroke="#5a3a10" stroke-width=".4"/><path d="M0 -6 L1 0 L0 6 L-1 0Z M-6 0 L0 1 L6 0 L0 -1Z" fill="#5a3a10"/></g>`;
   $('mapSvg').innerHTML=svg;
