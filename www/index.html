@@ -860,9 +860,9 @@ function updateUnits(dt){
 // ================= GÜNCELLEME =================
 const keys={},hold={ang:0,pow:0,mv:0};
 function update(dt){
+  if(paused)return;
   time+=dt;
   for(const c of clouds){c.x+=(wind*0.35+8)*dt;if(c.x>W+400)c.x=-400;if(c.x<-400)c.x=W+400;}
-  if(paused){updateCam(dt);return;}
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vy+=(p.g||0)*dt;if(p.type==='smoke')p.vx+=wind*0.25*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.type==='smoke')p.size+=dt*8;if(p.type==='water'&&p.y>WATER+4&&p.vy>0)p.life=0;if(p.life<=0)parts.splice(i,1);}
   for(let i=texts.length-1;i>=0;i--){const t=texts[i];t.y-=28*dt;t.life-=dt;if(t.life<=0)texts.splice(i,1);}
   for(let i=arrows.length-1;i>=0;i--){const a=arrows[i];if(!solid(a.x+Math.cos(a.a)*2,a.y+Math.sin(a.a)*2))arrows.splice(i,1);}
