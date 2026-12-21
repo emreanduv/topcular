@@ -81,7 +81,8 @@
   function yazAcKap() { return durum.acik === 1 ? T('ac') : T('kap'); }
   function satirYenile() {
     satirlar = satirlar.filter(function (x) { return x.d.isConnected; });
-    satirlar.forEach(function (x) { if (x.tek) x.d.textContent = T('satir') + ': ' + yazAcKap(); else { x.d.textContent = yazAcKap(); if (x.y) x.y.textContent = T('satir'); } });
+    var yaz = function (el, v) { if (el && el.textContent !== v) el.textContent = v; };   // G155: değişmediyse dokunma (gözcü döngüsü)
+    satirlar.forEach(function (x) { if (x.tek) yaz(x.d, T('satir') + ': ' + yazAcKap()); else { yaz(x.d, yazAcKap()); yaz(x.y, T('satir')); } });
   }
   async function degistir() { oku(); if (durum.acik === 1) { durum.acik = 0; yaz(); iptal(); satirYenile(); } else { durum.soruldu = 1; await izinIste(); } }
   function temizle(el) {
