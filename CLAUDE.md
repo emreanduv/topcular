@@ -245,3 +245,8 @@ ChatGPT ve Claude, Mr. Anduv! Studio'nun ortak geliştirme ekibidir; GitHub orta
 - Öbür ajanın kodu sessizce ezilmez; hata bulunursa düzeltme ayrı commit olarak eklenir ve PR'a yazılır. İnceleme bu dosyadaki denetimlerle yapılır, çıktısı PR'a yazılır.
 - `main`'e birleştirme, mağaza gönderimi ve PR kapatma Emre'nin açık onayıyla. Oturum biterken Issue/PR'a durum yazılır (dal, commit, test, kalan iş, sonraki adım).
 - Bu `CLAUDE.md`'deki bütün kurallar ChatGPT için de bağlayıcıdır.
+
+### Başka oyun ve marka adı yok, "X hissi" de yok (Emre'nin kuralı, 24 Aralık 2026; bütün oyun, uygulama ve projeler, mevcut ve yeni)
+Emre: "Bir daha böyle fm2010 hissi gibi şeyler yazma, başka marka ismi; bu bir kere kuralımıza aykırı, ayrıca kendi kendimizi ihbar ve ifşa etmiş oluyoruz." Ders: CBM 4.29.10'un Google Play sürüm notuna "FM2010 hissi" yazıldı. HUKUK 6. madde, Gelişim Defteri G162.
+- Oyun içi metin, mağaza metni ve anahtar kelime, sürüm notu (Yenilikler / What's New), bildirim, vitrin ve tanıtımda başka bir oyunun, markanın, spor kurumunun ya da lisanslı turnuvanın adı geçmez; "X hissi", "X gibi", "X'in Türk versiyonu" biçiminde de geçmez. Kurgu ad kullanılır (Yıldızlar Ligi, Kıta Ligi, Köprü Ligi, Kıta Federasyonu, Milletler Kupaları). İç notlarda ve kod yorumlarında referans olarak anılabilir; oyuncuya ve mağazaya sızmaz.
+- **Denetim:** emreanduv/emreanduv-tamga-yolu `ortak/marka-denetimi.py <repo>` (liste `evren/YASAK-ADLAR.txt`); bulgu varsa çıkış 1, yayın öncesi kontrol bunu çalıştırır. Mağazaya yazılacak her sürüm notu önce `python3 ortak/marka-denetimi.py --metin "<not>"` ile sınanır. Gerçek veri (şirket rehberi, kanun metni, şehir adı) ve iç notlar repo kökündeki `.marka-izinli` dosyasında gerekçesiyle durur.
