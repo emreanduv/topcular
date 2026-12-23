@@ -1,0 +1,359 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti-en",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#7a3b1d 0%,#3d1c0e 55%,#170904 100%)",
+  "baslik": "#fff1d6",
+  "metin": "#f2cfa0",
+  "imza": "#cfa66e",
+  "cerceve": "#d9a441",
+  "golge": "#120602",
+  "baslikYazi": "Barlow Condensed",
+  "metinYazi": "Barlow Condensed",
+  "baslikKalin": 800
+ },
+ "yazi": [
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-500-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-500-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "e00",
+   "tr": [
+    "Besiege the fortress with cannon",
+    "You set the angle and the powder"
+   ],
+   "en": [
+    "Besiege the fortress with cannon",
+    "You set the angle and the powder"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-01-kusatma.png"
+    }
+   }
+  },
+  {
+   "ad": "e01",
+   "tr": [
+    "Range and wind on every shot",
+    "Bring the walls down one by one"
+   ],
+   "en": [
+    "Range and wind on every shot",
+    "Bring the walls down one by one"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-02-atis.png"
+    }
+   }
+  },
+  {
+   "ad": "e02",
+   "tr": [
+    "From the Balkans to Vienna",
+    "A campaign map of 20 sieges"
+   ],
+   "en": [
+    "From the Balkans to Vienna",
+    "A campaign map of 20 sieges"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "e03",
+   "tr": [
+    "Before the walls of Vienna",
+    "The last siege of the campaign"
+   ],
+   "en": [
+    "Before the walls of Vienna",
+    "The last siege of the campaign"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-04-viyana.png"
+    }
+   }
+  },
+  {
+   "ad": "e04",
+   "tr": [
+    "Topçular",
+    "Start the campaign, 1923 levels await"
+   ],
+   "en": [
+    "Topçular",
+    "Start the campaign, 1923 levels await"
+   ],
+   "ham": {
+    "play-yatay": {
+     "en": "store/tanitim/ham-en/android-05-menu.png"
+    }
+   }
+  },
+  {
+   "ad": "e05",
+   "tr": [
+    "Besiege the fortress with cannon",
+    "You set the angle and the powder"
+   ],
+   "en": [
+    "Besiege the fortress with cannon",
+    "You set the angle and the powder"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-01-kusatma.png"
+    }
+   }
+  },
+  {
+   "ad": "e06",
+   "tr": [
+    "Range and wind on every shot",
+    "Bring the walls down one by one"
+   ],
+   "en": [
+    "Range and wind on every shot",
+    "Bring the walls down one by one"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-02-atis.png"
+    }
+   }
+  },
+  {
+   "ad": "e07",
+   "tr": [
+    "From the Balkans to Vienna",
+    "A campaign map of 20 sieges"
+   ],
+   "en": [
+    "From the Balkans to Vienna",
+    "A campaign map of 20 sieges"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "e08",
+   "tr": [
+    "Before the walls of Vienna",
+    "The last siege of the campaign"
+   ],
+   "en": [
+    "Before the walls of Vienna",
+    "The last siege of the campaign"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-04-viyana.png"
+    }
+   }
+  },
+  {
+   "ad": "e09",
+   "tr": [
+    "Topçular",
+    "Start the campaign, 1923 levels await"
+   ],
+   "en": [
+    "Topçular",
+    "Start the campaign, 1923 levels await"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "en": "store/tanitim/ham-en/ipad-05-menu.png"
+    }
+   }
+  },
+  {
+   "ad": "e10",
+   "tr": [
+    "Besiege the fortress with cannon",
+    "You set the angle and the powder"
+   ],
+   "en": [
+    "Besiege the fortress with cannon",
+    "You set the angle and the powder"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-01-kusatma.png"
+    }
+   }
+  },
+  {
+   "ad": "e11",
+   "tr": [
+    "Range and wind on every shot",
+    "Bring the walls down one by one"
+   ],
+   "en": [
+    "Range and wind on every shot",
+    "Bring the walls down one by one"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-02-atis.png"
+    }
+   }
+  },
+  {
+   "ad": "e12",
+   "tr": [
+    "From the Balkans to Vienna",
+    "A campaign map of 20 sieges"
+   ],
+   "en": [
+    "From the Balkans to Vienna",
+    "A campaign map of 20 sieges"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "e13",
+   "tr": [
+    "Before the walls of Vienna",
+    "The last siege of the campaign"
+   ],
+   "en": [
+    "Before the walls of Vienna",
+    "The last siege of the campaign"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-04-viyana.png"
+    }
+   }
+  },
+  {
+   "ad": "e14",
+   "tr": [
+    "Topçular",
+    "Start the campaign, 1923 levels await"
+   ],
+   "en": [
+    "Topçular",
+    "Start the campaign, 1923 levels await"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone-05-menu.png"
+    }
+   }
+  },
+  {
+   "ad": "e15",
+   "tr": [
+    "Besiege the fortress with cannon",
+    "You set the angle and the powder"
+   ],
+   "en": [
+    "Besiege the fortress with cannon",
+    "You set the angle and the powder"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-01-kusatma.png"
+    }
+   }
+  },
+  {
+   "ad": "e16",
+   "tr": [
+    "Range and wind on every shot",
+    "Bring the walls down one by one"
+   ],
+   "en": [
+    "Range and wind on every shot",
+    "Bring the walls down one by one"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-02-atis.png"
+    }
+   }
+  },
+  {
+   "ad": "e17",
+   "tr": [
+    "From the Balkans to Vienna",
+    "A campaign map of 20 sieges"
+   ],
+   "en": [
+    "From the Balkans to Vienna",
+    "A campaign map of 20 sieges"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "e18",
+   "tr": [
+    "Before the walls of Vienna",
+    "The last siege of the campaign"
+   ],
+   "en": [
+    "Before the walls of Vienna",
+    "The last siege of the campaign"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-04-viyana.png"
+    }
+   }
+  },
+  {
+   "ad": "e19",
+   "tr": [
+    "Topçular",
+    "Start the campaign, 1923 levels await"
+   ],
+   "en": [
+    "Topçular",
+    "Start the campaign, 1923 levels await"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham-en/iphone63-05-menu.png"
+    }
+   }
+  }
+ ]
+}
