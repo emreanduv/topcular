@@ -1,0 +1,66 @@
+{
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#7a3b1d 0%,#3d1c0e 55%,#170904 100%)",
+  "baslik": "#fff1d6",
+  "metin": "#f2cfa0",
+  "imza": "#cfa66e",
+  "cerceve": "#d9a441",
+  "golge": "#120602"
+ },
+ "gruplar": [
+  "store/screenshots-ios/*.png",
+  "store/screenshots/*.png"
+ ],
+ "basliklar": {
+  "kusatma": {
+   "tr": [
+    "Kaleyi topla kuşat",
+    "Açıyı ve barutu sen ayarla"
+   ],
+   "en": [
+    "Besiege the fortress with cannon",
+    "You set the angle and the powder"
+   ]
+  },
+  "atis": {
+   "tr": [
+    "Her atışta mesafe ve rüzgâr",
+    "Surları birer birer yık"
+   ],
+   "en": [
+    "Range and wind on every shot",
+    "Bring the walls down one by one"
+   ]
+  },
+  "harita": {
+   "tr": [
+    "Rumeli'den Viyana'ya",
+    "20 kuşatmalık sefer haritası"
+   ],
+   "en": [
+    "From the Balkans to Vienna",
+    "A campaign map of 20 sieges"
+   ]
+  },
+  "viyana": {
+   "tr": [
+    "Viyana surları önünde",
+    "Seferin son kuşatması"
+   ],
+   "en": [
+    "Before the walls of Vienna",
+    "The last siege of the campaign"
+   ]
+  },
+  "menu": {
+   "tr": [
+    "Topçular",
+    "Sefere başla, 1923 bölüm seni bekliyor"
+   ],
+   "en": [
+    "Topçular",
+    "Start the campaign, 1923 levels await"
+   ]
+  }
+ }
+}
