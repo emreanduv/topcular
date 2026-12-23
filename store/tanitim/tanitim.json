@@ -1,0 +1,359 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#7a3b1d 0%,#3d1c0e 55%,#170904 100%)",
+  "baslik": "#fff1d6",
+  "metin": "#f2cfa0",
+  "imza": "#cfa66e",
+  "cerceve": "#d9a441",
+  "golge": "#120602",
+  "baslikYazi": "Barlow Condensed",
+  "metinYazi": "Barlow Condensed",
+  "baslikKalin": 800
+ },
+ "yazi": [
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-500-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-500-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "k00",
+   "tr": [
+    "Kaleyi topla kuşat",
+    "Açıyı ve barutu sen ayarla"
+   ],
+   "en": [
+    "Kaleyi topla kuşat",
+    "Açıyı ve barutu sen ayarla"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-01-kusatma.png"
+    }
+   }
+  },
+  {
+   "ad": "k01",
+   "tr": [
+    "Her atışta mesafe ve rüzgâr",
+    "Surları birer birer yık"
+   ],
+   "en": [
+    "Her atışta mesafe ve rüzgâr",
+    "Surları birer birer yık"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-02-atis.png"
+    }
+   }
+  },
+  {
+   "ad": "k02",
+   "tr": [
+    "Rumeli'den Viyana'ya",
+    "20 kuşatmalık sefer haritası"
+   ],
+   "en": [
+    "Rumeli'den Viyana'ya",
+    "20 kuşatmalık sefer haritası"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k03",
+   "tr": [
+    "Viyana surları önünde",
+    "Seferin son kuşatması"
+   ],
+   "en": [
+    "Viyana surları önünde",
+    "Seferin son kuşatması"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-04-viyana.png"
+    }
+   }
+  },
+  {
+   "ad": "k04",
+   "tr": [
+    "Topçular",
+    "Sefere başla, 1923 bölüm seni bekliyor"
+   ],
+   "en": [
+    "Topçular",
+    "Sefere başla, 1923 bölüm seni bekliyor"
+   ],
+   "ham": {
+    "ipad-13-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__ipad-05-menu.png"
+    }
+   }
+  },
+  {
+   "ad": "k05",
+   "tr": [
+    "Kaleyi topla kuşat",
+    "Açıyı ve barutu sen ayarla"
+   ],
+   "en": [
+    "Kaleyi topla kuşat",
+    "Açıyı ve barutu sen ayarla"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-01-kusatma.png"
+    }
+   }
+  },
+  {
+   "ad": "k06",
+   "tr": [
+    "Her atışta mesafe ve rüzgâr",
+    "Surları birer birer yık"
+   ],
+   "en": [
+    "Her atışta mesafe ve rüzgâr",
+    "Surları birer birer yık"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-02-atis.png"
+    }
+   }
+  },
+  {
+   "ad": "k07",
+   "tr": [
+    "Rumeli'den Viyana'ya",
+    "20 kuşatmalık sefer haritası"
+   ],
+   "en": [
+    "Rumeli'den Viyana'ya",
+    "20 kuşatmalık sefer haritası"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k08",
+   "tr": [
+    "Viyana surları önünde",
+    "Seferin son kuşatması"
+   ],
+   "en": [
+    "Viyana surları önünde",
+    "Seferin son kuşatması"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-04-viyana.png"
+    }
+   }
+  },
+  {
+   "ad": "k09",
+   "tr": [
+    "Topçular",
+    "Sefere başla, 1923 bölüm seni bekliyor"
+   ],
+   "en": [
+    "Topçular",
+    "Sefere başla, 1923 bölüm seni bekliyor"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone-05-menu.png"
+    }
+   }
+  },
+  {
+   "ad": "k10",
+   "tr": [
+    "Kaleyi topla kuşat",
+    "Açıyı ve barutu sen ayarla"
+   ],
+   "en": [
+    "Kaleyi topla kuşat",
+    "Açıyı ve barutu sen ayarla"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone63-01-kusatma.png"
+    }
+   }
+  },
+  {
+   "ad": "k11",
+   "tr": [
+    "Her atışta mesafe ve rüzgâr",
+    "Surları birer birer yık"
+   ],
+   "en": [
+    "Her atışta mesafe ve rüzgâr",
+    "Surları birer birer yık"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone63-02-atis.png"
+    }
+   }
+  },
+  {
+   "ad": "k12",
+   "tr": [
+    "Rumeli'den Viyana'ya",
+    "20 kuşatmalık sefer haritası"
+   ],
+   "en": [
+    "Rumeli'den Viyana'ya",
+    "20 kuşatmalık sefer haritası"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone63-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k13",
+   "tr": [
+    "Viyana surları önünde",
+    "Seferin son kuşatması"
+   ],
+   "en": [
+    "Viyana surları önünde",
+    "Seferin son kuşatması"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone63-04-viyana.png"
+    }
+   }
+  },
+  {
+   "ad": "k14",
+   "tr": [
+    "Topçular",
+    "Sefere başla, 1923 bölüm seni bekliyor"
+   ],
+   "en": [
+    "Topçular",
+    "Sefere başla, 1923 bölüm seni bekliyor"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__iphone63-05-menu.png"
+    }
+   }
+  },
+  {
+   "ad": "k15",
+   "tr": [
+    "Kaleyi topla kuşat",
+    "Açıyı ve barutu sen ayarla"
+   ],
+   "en": [
+    "Kaleyi topla kuşat",
+    "Açıyı ve barutu sen ayarla"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__android-01-kusatma.png"
+    }
+   }
+  },
+  {
+   "ad": "k16",
+   "tr": [
+    "Her atışta mesafe ve rüzgâr",
+    "Surları birer birer yık"
+   ],
+   "en": [
+    "Her atışta mesafe ve rüzgâr",
+    "Surları birer birer yık"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__android-02-atis.png"
+    }
+   }
+  },
+  {
+   "ad": "k17",
+   "tr": [
+    "Rumeli'den Viyana'ya",
+    "20 kuşatmalık sefer haritası"
+   ],
+   "en": [
+    "Rumeli'den Viyana'ya",
+    "20 kuşatmalık sefer haritası"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__android-03-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k18",
+   "tr": [
+    "Viyana surları önünde",
+    "Seferin son kuşatması"
+   ],
+   "en": [
+    "Viyana surları önünde",
+    "Seferin son kuşatması"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__android-04-viyana.png"
+    }
+   }
+  },
+  {
+   "ad": "k19",
+   "tr": [
+    "Topçular",
+    "Sefere başla, 1923 bölüm seni bekliyor"
+   ],
+   "en": [
+    "Topçular",
+    "Sefere başla, 1923 bölüm seni bekliyor"
+   ],
+   "ham": {
+    "play-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots__android-05-menu.png"
+    }
+   }
+  }
+ ]
+}
