@@ -13,7 +13,7 @@ Osmanlı topçularıyla Tuna kıyısından Viyana'ya 20 tarihî kale kuşatması
 | Audience | Her yaş, gündelik oyuncu; Türkçe + İngilizce |
 | Platforms and input | iOS, Android, (Steam, Quest uygun olanlarda) · Dokunmatik sürükle-nişan; klasik kumanda; WASD/oklar |
 | Session | Kuşatma birkaç dakika; 1923 bölüm (20 tarihî kuşatma + 1903 hamle, 38 kuralı) |
-| Engine | Web (tuval) tek dosya + Capacitor; ayrıca `unity/` ve `unreal/` iskeleti (G115) |
+| Engine | Web (tuval) tek dosya + Capacitor |
 | Scope | Yayında / yayına hazırlanıyor; 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm) |
 | References | Topçu oyunları (açı, güç, rüzgâr); gerçek kuşatma tarihi |
 
