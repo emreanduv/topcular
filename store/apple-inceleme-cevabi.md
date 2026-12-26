@@ -20,7 +20,7 @@
 
 1. Screen recording: attached (recorded on a physical iPhone running the latest iOS). It starts with launching the app and shows the main menu, choosing a legend, a match from kick-off to final whistle, and the result screen.
 
-2. Purpose and audience: Legend Heads is an offline, one-on-one arcade "head soccer" game. The player controls Keloğlan, a big-headed Turkish folk hero, against original cartoon versions of mythological figures (Zeus, Hercules, Poseidon, Anubis, Ra, Thor, Gilgamesh and Tepegöz) and tries to score more goals than the opponent within the match time. It is intended for casual players aged 13+. It offers quick, fun matches with 40 levels (8 legends × 5 matches).
+2. Purpose and audience: Legend Heads is an offline, one-on-one arcade big-head football game. The player controls Keloğlan, a big-headed Turkish folk hero, against original cartoon versions of mythological figures (Zeus, Hercules, Poseidon, Anubis, Ra, Thor, Gilgamesh and Tepegöz) and tries to score more goals than the opponent within the match time. It is intended for casual players aged 13+. It offers quick, fun matches with 40 levels (8 legends × 5 matches).
 
 3. Instructions: No account, login or setup is needed. Tap "Oyna" on the main screen, pick the next match on the map, then use the on-screen buttons: ◀ ▶ to move, "ZIPLA" to jump, "VUR" to kick and "SÜPER" for the super shot when its bar is full. Score more goals than the opponent before time runs out to win and unlock the next match. The game is played in landscape.
 
