@@ -92,13 +92,13 @@ def geri(b):
     KOL = "() => { const g = { connected: true, id: 'deneme', index: 0, mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) }; window.__kol = g; navigator.getGamepads = () => [g] }"
     for dil in ("tr", "en"):
         ctx, pg = sayfa(b, {"mranduv.dil": dil}); pg.evaluate(KOL); pg.wait_for_timeout(300); acik = lambda: pg.evaluate("document.getElementById('overlay').classList.contains('show')")
-        def esc(): pg.keyboard.press("Escape")
-        def kol(): pg.evaluate("() => { __kol.buttons[1] = { pressed: true, value: 1 } }"); pg.wait_for_timeout(250); pg.evaluate("() => { __kol.buttons[1] = { pressed: false, value: 0 } }")
+        def esc(): pg.keyboard.press("Escape", delay=350)   # tuş kare başına okunur: yavaş makinede kısa basış kaçmasın
+        def kol(): pg.evaluate("() => { __kol.buttons[1] = { pressed: true, value: 1 } }"); pg.wait_for_timeout(350); pg.evaluate("() => { __kol.buttons[1] = { pressed: false, value: 0 } }")
         for tus, bas in (("Esc", esc), ("B", kol)):
             for ad, ac in (("Nasıl Oynanır", "goMenu(); howCard()"), ("Ayarlar", "goMenu(); ayarCard()")):
-                pg.evaluate("() => { " + ac + " }"); pg.wait_for_timeout(250); once = acik(); bas(); pg.wait_for_timeout(350); bak(once and not acik(), f"{dil}: {tus} {ad} kartını kapatır")
-            pg.evaluate("silCard()"); pg.wait_for_timeout(250); bas(); pg.wait_for_timeout(350); bak(pg.locator("#aSil").count() == 1 and acik(), f"{dil}: {tus} silme onayından Ayarlar'a döner, silmez"); pg.evaluate("hideCard()")
-            pg.evaluate("() => { PK.kapat(); startLevel(0); $('bGo').click(); setPause(true) }"); pg.wait_for_timeout(300); bas(); pg.wait_for_timeout(350); bak(not acik() and not pg.evaluate("paused"), f"{dil}: {tus} moladan oyuna döner")
+                pg.evaluate("() => { " + ac + " }"); pg.wait_for_timeout(250); once = acik(); bas(); pg.wait_for_timeout(500); bak(once and not acik(), f"{dil}: {tus} {ad} kartını kapatır")
+            pg.evaluate("silCard()"); pg.wait_for_timeout(250); bas(); pg.wait_for_timeout(500); bak(pg.locator("#aSil").count() == 1 and acik(), f"{dil}: {tus} silme onayından Ayarlar'a döner, silmez"); pg.evaluate("hideCard()")
+            pg.evaluate("() => { PK.kapat(); startLevel(0); $('bGo').click(); setPause(true) }"); pg.wait_for_timeout(300); bas(); pg.wait_for_timeout(500); bak(not acik() and not pg.evaluate("paused"), f"{dil}: {tus} moladan oyuna döner")
         ctx.close()
 
 
