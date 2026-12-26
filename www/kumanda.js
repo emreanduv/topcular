@@ -29,7 +29,7 @@
     return null;                                  // savaş
   }
   const dugmeler = (kap) => [...kap.querySelectorAll('button:not([disabled])')].filter((b) => gorunur(b) && !b.closest('.hidden'));
-  const VARSAYILAN = '[data-rh=ok],#playBtn,.node.next,.bigbtn,#aOk,button:not(#mapBack)';
+  const VARSAYILAN = '#sNo,[data-rh=ok],#playBtn,.node.next,.bigbtn,#aOk,button:not(#mapBack)';
   function varsayilan(kap) {
     const l = dugmeler(kap);
     for (const s of VARSAYILAN.split(',')) { const b = l.find((x) => x.matches(s)); if (b) return b; }

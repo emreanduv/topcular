@@ -23,6 +23,7 @@ def turkce(x, sozluk):
     x = AD.sub("", x); return bool(TR_HARF.search(x)) or any(w.lower() in sozluk for w in KELIME.findall(x))
 
 
+KOL = "() => { const g = { connected: true, id: 'deneme', index: 0, mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) }; window.__kol = g; navigator.getGamepads = () => [g] }"
 hatalar = []
 
 
@@ -89,7 +90,6 @@ SATIR = "() => [...document.querySelectorAll('#card .sesAyarSatir')].map(e => e.
 
 # Esc ve oyun kolunun B düğmesi kartı kapatır: düğmenin yazısı hangi dilde olursa olsun
 def geri(b):
-    KOL = "() => { const g = { connected: true, id: 'deneme', index: 0, mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) }; window.__kol = g; navigator.getGamepads = () => [g] }"
     for dil in ("tr", "en"):
         ctx, pg = sayfa(b, {"mranduv.dil": dil}); pg.evaluate(KOL); pg.wait_for_timeout(300); acik = lambda: pg.evaluate("document.getElementById('overlay').classList.contains('show')")
         def esc(): pg.keyboard.press("Escape", delay=350)   # tuş kare başına okunur: yavaş makinede kısa basış kaçmasın
@@ -100,6 +100,24 @@ def geri(b):
             pg.evaluate("silCard()"); pg.wait_for_timeout(250); bas(); pg.wait_for_timeout(500); bak(pg.locator("#aSil").count() == 1 and acik(), f"{dil}: {tus} silme onayından Ayarlar'a döner, silmez"); pg.evaluate("hideCard()")
             pg.evaluate("() => { PK.kapat(); startLevel(0); $('bGo').click(); setPause(true) }"); pg.wait_for_timeout(300); bas(); pg.wait_for_timeout(500); bak(not acik() and not pg.evaluate("paused"), f"{dil}: {tus} moladan oyuna döner")
         ctx.close()
+
+
+# Silme sorusu: kolda öne seçili düğme Vazgeç; silince ayarlar da gider, satın alma kalır; açık ikinci sekme eski kaydı geri yazmaz
+def silme(b):
+    AYAR = {"mranduv_ses_ayar": '{"efekt":false}', "mranduv_grafik": "dusuk", "mrAnduvTitresim": "0", "mranduv_yazi": "buyuk"}
+    ctx, pg = sayfa(b, {"mranduv.dil": "en", "topcular_v1": '{"open":9,"stars":[3,2]}', "topcular-tam": '{"tam":1}', **AYAR}); pg.evaluate(KOL)
+    ikinci = ctx.new_page(); ikinci.goto(ADRES + "/index.html"); ikinci.wait_for_timeout(500); ikinci.evaluate("window.__eski = 1"); pg.bring_to_front()
+    def a(): pg.evaluate("() => { __kol.buttons[0] = { pressed: true, value: 1 } }"); pg.wait_for_timeout(350); pg.evaluate("() => { __kol.buttons[0] = { pressed: false, value: 0 } }"); pg.wait_for_timeout(350)
+    pg.evaluate("ayarCard()"); pg.wait_for_timeout(300); pg.evaluate("$('aSil').click()"); pg.wait_for_timeout(300); a(); a()
+    bak(pg.evaluate("S.open === 9 && !!localStorage.topcular_v1"), "silme sorusunda A, A hiçbir şey silmez")
+    pg.evaluate("() => { PK.kapat(); hideCard(); startLevel(0); $('bGo').click(); setPause(true) }"); pg.wait_for_timeout(300); pg.evaluate("document.querySelectorAll('.tp-odak').forEach(x => x.classList.remove('tp-odak'))"); a()
+    if pg.evaluate("paused"): bak(pg.evaluate("document.querySelector('.tp-odak')?.id") == "pRes", "molada öne seçili düğme DEVAM ET"); a()
+    bak(pg.evaluate("!paused && state !== 'map' && state !== 'brief'"), "molada A oyuna döndürür, kuşatmayı bırakmaz")
+    pg.evaluate("silCard()"); pg.evaluate("$('sYes').click()"); pg.wait_for_timeout(500)
+    kalan = pg.evaluate("k => k.filter(x => localStorage.getItem(x) !== null)", list(AYAR)); bak(not kalan, f"silince ayarlar da gider (kalan: {kalan})")
+    bak(pg.evaluate("!!JSON.parse(localStorage.getItem('topcular-tam') || '{}').tam"), "silince satın alma kalır")
+    ikinci.wait_for_timeout(1500); bak(ikinci.evaluate("!window.__eski && S.open === 1"), "ikinci sekme baştan açıldı"); ikinci.evaluate("save()")
+    bak('"open":9' not in (pg.evaluate("localStorage.getItem('topcular_v1')") or ""), "ikinci sekme eski kaydı geri yazmaz"); ctx.close()
 
 
 def ses(b):
@@ -130,5 +148,5 @@ if __name__ == "__main__":
     ADRES = f"http://127.0.0.1:{srv.server_port}"
     with sync_playwright() as p:
         yol = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"); b = p.chromium.launch(**({"executable_path": yol} if os.path.isfile(yol) else {}), timeout=180000)
-        ingilizce(b); ses(b); geri(b); b.close()
+        ingilizce(b); ses(b); geri(b); silme(b); b.close()
     print("dil-ses:", f"{len(hatalar)} hata" if hatalar else "sorun yok"); sys.exit(1 if hatalar else 0)

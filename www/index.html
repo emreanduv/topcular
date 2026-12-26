@@ -318,7 +318,10 @@ function sstep(a,b,x){const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
 const SKEY='topcular_v1';
 let S={open:1,stars:[]};
 try{const r=localStorage.getItem(SKEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
-function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
+let kayitSilindi=false;
+function save(){if(kayitSilindi)return;try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
+// Kayıt başka sekmede silindiyse bu sekme eski kaydı geri yazmaz, baştan açılır
+addEventListener('storage',e=>{if((e.key===SKEY&&e.newValue===null)||e.key===null){kayitSilindi=true;location.reload();}});
 /* Ses ayarı ortak çekirdekte (SesAyar, G150). Oyunda müzik ve konuşma yok: yalnız "Ses efektleri" satırı çıkar. Eski kayıttaki kapalı ses bir kez taşınır. */
 if(window.GrafikAyar)GrafikAyar.kur({kendiliginden:false});   // Grafik satırı aşağıda elle konur
 SesAyar.kur({muzik:false,konusma:false,efekt:true,dil:()=>window.DIL?DIL.kod:'tr'});
@@ -1340,7 +1343,7 @@ function silCard(back){
   <p>Açılan bölümler, yıldızlar, ses ayarı ve rehber ilerlemen bu cihazdan silinecek. Bu işlem geri alınamaz.</p>
   <div class="row"><button class="btn2" id="sNo" data-geri>Vazgeç</button><button class="bigbtn" id="sYes">EVET, SİL</button></div>`);
   $('sNo').onclick=()=>{sndClick();ayarCard(back);};
-  $('sYes').onclick=async()=>{sndClick();await PK.verileriSil();try{window.GrafikAyar&&GrafikAyar.ayarla('oto');}catch(e){}localStorage.removeItem('mranduv_ses_ayar');S={open:1,stars:[]};setup(0);paused=false;goMenu();toast('Verilerin bu cihazdan silindi.');};
+  $('sYes').onclick=async()=>{sndClick();await PK.verileriSil();try{window.GrafikAyar&&GrafikAyar.ayarla('oto');}catch(e){}for(const k of ['mranduv_ses_ayar','mranduv_grafik','mrAnduvTitresim','mranduv_yazi'])localStorage.removeItem(k);S={open:1,stars:[]};setup(0);paused=false;goMenu();toast('Verilerin bu cihazdan silindi.');};
 }
 $('howBtn').onclick=()=>{sndClick();howCard();};
 $('setBtn').onclick=()=>{sndClick();ayarCard();};
