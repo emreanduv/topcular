@@ -39,7 +39,7 @@
     const l = dugmeler(kap);
     if (kap.id === 'map') return l.find((x) => x.id === 'mapBack') || null;
     if (kap.id === 'rh') return l.find((x) => x.matches('[data-rh=ok]')) || null;
-    if (kap.id === 'overlay') return l.find((x) => /^(DEVAM|TAMAM|Vazgeç|Kapat|Geri)/i.test(x.textContent.trim())) || null;
+    if (kap.id === 'overlay') return l.find((x) => x.hasAttribute('data-geri')) || null;   // yazıya bakılmaz: İngilizcede düğmenin adı değişir
     return null;
   }
 
