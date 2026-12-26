@@ -169,7 +169,7 @@ body.portrait.touch #rotate{display:flex}
     <div class="tag">Rumeli'den Viyana'ya · 1923 bölüm</div>
     <button class="bigbtn" id="playBtn">SEFERE BAŞLA</button>
     <div class="row"><button class="btn2" id="howBtn">Nasıl Oynanır</button><button class="btn2" id="sndBtn">Ses: Açık</button><button class="btn2" id="setBtn">Ayarlar</button><button class="btn2" id="shareBtn">Arkadaşına öner</button></div>
-    <div class="credit">Bir Mr. Anduv! yapımıdır. · v1.4</div>
+    <div class="credit">Bir Mr. Anduv! yapımıdır.</div>
   </div>
 </div>
 
@@ -314,8 +314,10 @@ function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
 
 // ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
 const SURUM='1.5.3';
+document.querySelector('.credit').textContent=`Bir Mr. Anduv! yapımıdır. · v${SURUM}`;
 const IPUCU={
   nisan:['Nişan','Topunun önüne dokun ve hedefe doğru sürükle; ok uzadıkça güç artar. ▲▼ açıyı, −/+ gücü ince ayarlar.'],
+  kol:['Oyun kolu','Sol çubuk ya da yön tuşları: ▲▼ açı, ◄ ► güç. A ateş, X ya da Y cephane, LB ve RB topu yürütür, sağ çubuk savaş alanını kaydırır, Start mola.'],
   ruzgar:['Rüzgâr','Sağ üstteki çubuk rüzgârı gösterir ve her turda değişir. Rüzgâr hangi yöne eserse gülle o yana kayar: ters rüzgârda biraz daha güç ver.'],
   kaydir:['Savaş alanını kaydır','Boş alanı parmağınla sürükleyerek kaleyi ve topçularını görebilirsin. Silik noktalar önceki atışının izidir.'],
   dusman:['Düşman sırası','Kale de karşılık verir. Önce en çok can yakanı, kale topunu sustur. Altı oyulan asker surdan düşer.'],
@@ -332,7 +334,7 @@ const IPUCU={
   sandik:['İkmal sandığı','Ordudan paraşütle sandık iner. Topunu üstüne sür: içinden mühimmat ya da şifa çıkar. Gülle değerse sandık patlar!'],
   anioolum:['Sular yükseliyor','Kuşatma uzadı! Her turda su biraz yükselir, alçakta kalan top boğulur. Topunu yükseğe sür, kaleyi çabuk düşür.']
 };
-const RH_SIRA=['nisan','yuru','sure','sandik','anioolum','ruzgar','kaydir','dusman','mola','yildiz','harita','m_sacma','m_humbara','m_balyemez','d_tufek','d_havan'];
+const RH_SIRA=['nisan','kol','yuru','sure','sandik','anioolum','ruzgar','kaydir','dusman','mola','yildiz','harita','m_sacma','m_humbara','m_balyemez','d_tufek','d_havan'];
 const RH_BOLUM={m_sacma:3,m_humbara:5,m_balyemez:11,d_tufek:4,d_havan:9}; // ilk göründüğü bölüm
 const PK=MrAnduvPaket({ad:'Topçular',surum:SURUM,onek:'topcular_',androidId:'com.anduv.topcular',iosId:'',ipuclari:IPUCU,
   eskiMi:S.open>1||S.stars.some(x=>x),
@@ -567,7 +569,7 @@ function nextTurn(){
     active=list[pIdx];aimPow=active.lastPow;state='aim';
     if(ammo[weapon]<=0)weapon='gulle';
     banner('SENİN SIRAN',active.name);
-    if(LV.n===1&&shots===0)setHint(window.__tpKumanda&&__tpKumanda.acik()?'<b>▲︎▼︎</b> açı · <b>◀︎▶︎</b> güç<br>Hazırsan <b>A</b> ile ateşle.':'Topunun önüne dokun ve hedefe doğru <b>sürükle</b>.<br>Sonra <b>ATEŞ!</b> düğmesine bas.');
+    if(LV.n===1&&shots===0)setHint(window.__tpKumanda&&(__tpKumanda.acik()||__tpKumanda.kol())?'<b>▲︎▼︎</b> açı · <b>◀︎▶︎</b> güç<br>Hazırsan <b>A</b> ile ateşle.':'Topunun önüne dokun ve hedefe doğru <b>sürükle</b>.<br>Sonra <b>ATEŞ!</b> düğmesine bas.');
     setTimeout(rhTur,1500);
   }else{
     const list=units.filter(u=>u.team===1);
