@@ -325,8 +325,11 @@ addEventListener('storage',e=>{if((e.key===SKEY&&e.newValue===null)||e.key===nul
 /* Ses ayarı ortak çekirdekte (SesAyar, G150). Oyunda müzik ve konuşma yok: yalnız "Ses efektleri" satırı çıkar. Eski kayıttaki kapalı ses bir kez taşınır. */
 if(window.GrafikAyar)GrafikAyar.kur({kendiliginden:false});   // Grafik satırı aşağıda elle konur
 SesAyar.kur({muzik:false,konusma:false,efekt:true,dil:()=>window.DIL?DIL.kod:'tr'});
-if('sound' in S){if(S.sound===false)SesAyar.ayarla('efekt',false);delete S.sound;save();}
-const sesYaz=()=>'Ses: '+(SesAyar.efekt()?'Açık':'Kapalı'),sesDegis=()=>SesAyar.ayarla('efekt',!SesAyar.efekt());
+// Açılışta kayıt yazılmaz: iCloud karşılaştırmasından (esitle.js) önce yazılan eski kayıt buluttaki yenisini ezerdi. Yalnız ses ayarı, karşılaştırma bitince (yanıt gelmezse 4 sn sonra) taşınır; o ana dek oyun sessizdir.
+let sesBekle=S.sound===false&&localStorage.getItem('mranduv_ses_ayar')===null;if(!sesBekle)delete S.sound;
+const sesTasi=()=>{if(!sesBekle)return;sesBekle=false;delete S.sound;if(!kayitSilindi&&localStorage.getItem('mranduv_ses_ayar')===null)SesAyar.ayarla('efekt',false);};
+if(sesBekle){const t0=Date.now(),bak=()=>{if(window.ESITLE&&ESITLE.durum==='bekliyor'&&Date.now()-t0<4000)setTimeout(bak,100);else sesTasi();};setTimeout(bak,0);}
+const sesYaz=()=>'Ses: '+(efAcik()?'Açık':'Kapalı'),sesDegis=()=>{sesTasi();SesAyar.ayarla('efekt',!SesAyar.efekt());};
 addEventListener('mranduv-sesayar',e=>{syncSnd();if(e.detail.anahtar==='efekt'){initAudio();sndClick();}});
 
 // ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
@@ -493,7 +496,7 @@ function initAudio(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ac)ac.suspend();if(state!=='menu'&&state!=='map'&&state!=='over'&&state!=='brief')setPause(true);}else if(ac)ac.resume();});
 // müzik ve konuşma yok: Ses düğmesi = efektler; ortak Ayarlar › Ses efektleri de uyar (ses-ayar.js, G150)
-const efAcik=()=>SesAyar.efekt();
+const efAcik=()=>!sesBekle&&SesAyar.efekt();
 function noise(dur,freq,type,vol,q,endFreq,delay){
   if(!ac||!efAcik())return;const t=ac.currentTime+(delay||0);
   const s=ac.createBufferSource();s.buffer=noiseBuf;
@@ -1353,7 +1356,7 @@ function ayarCard(back){
   <div class="credit">Bir Mr. Anduv! yapımıdır.</div>`);
   $('aDil').onclick=()=>{sndClick();window.DIL&&DIL.degistir();};
   $('aKum').onclick=()=>{sndClick();const a=window.__tpKumanda&&__tpKumanda.degistir();$('aKum').textContent='🎮 Klasik kumanda: '+(a?'Açık':'Kapalı');};
-  SesAyar.satirlar($('aSes'));$('aSes').querySelectorAll('.sesAyarDugme').forEach(b=>b.classList.add('btn2'));
+  sesTasi();SesAyar.satirlar($('aSes'));$('aSes').querySelectorAll('.sesAyarDugme').forEach(b=>b.classList.add('btn2'));
   if($('aGrf'))$('aGrf').onclick=()=>{sndClick();$('aGrf').textContent='🖼 '+GrafikAyar.dongu();};   // G152: Otomatik / Düşük / Orta / Yüksek
   $('aHow').onclick=()=>{sndClick();howCard(()=>ayarCard(back));};
   if($('aPuan'))$('aPuan').onclick=()=>{sndClick();PK.puanVer();};

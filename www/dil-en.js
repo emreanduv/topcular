@@ -245,6 +245,7 @@ window.DIL_EN = {
 "Topçular'ı beğendiysen mağazada bir puan verir misin? Bir önerin varsa onu da duymak isteriz.": "If you enjoy Topçular, would you rate it in the store? If you have a suggestion, we'd love to hear it too.",
 "Tekrar": "Again",
 "Zaferi paylaş": "Share the win",
+"Bağlantı kopyalandı, istediğin yere yapıştır.": "Link copied. Paste it anywhere you like.",
 "SONRAKİ ›": "NEXT ›",
 "BOZGUN": "DEFEAT",
 "Topçularımız düştü": "Our gunners have fallen",
