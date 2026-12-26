@@ -33,7 +33,7 @@ button{font-family:inherit}
 #weapons{display:flex;gap:5px;padding:5px}
 .wbtn{font-size:13px;background:#3a2516;color:var(--p);border:1px solid #e0b04a66;border-radius:6px;padding:6px 9px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .wbtn.sel{background:var(--k);border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
-.wbtn:disabled{opacity:.35;cursor:default}
+.wbtn:disabled{opacity:.55;cursor:default}
 .wbtn i{display:inline-block;border-radius:50%;background:#151515;box-shadow:inset -2px -2px 0 #000,inset 1px 1px 0 #777;flex:none}
 .wbtn small{opacity:.85}
 #aimInfo{font-size:14px;white-space:nowrap;display:flex;gap:12px;padding:5px 8px}
@@ -47,12 +47,14 @@ button{font-family:inherit}
 #fireBtn:disabled{filter:grayscale(.8);opacity:.55;cursor:default}
 .btn2{font:15px Georgia,serif;color:#2b1a0e;background:linear-gradient(#f3e3bd,#d8bb83);border:2px solid #7d1210;border-radius:9px;padding:8px 18px;cursor:pointer;box-shadow:0 3px 0 #5a3a1a}
 .btn2:active{transform:translateY(2px);box-shadow:0 1px 0 #5a3a1a}
-#banner{position:fixed;left:0;right:0;top:24%;text-align:center;pointer-events:none;opacity:0;color:var(--p);text-shadow:0 3px 0 #000,0 0 20px #000}
+/* sıra yazısının kendi koyu şeridi: altında gök, bulut, güneş ya da sur olabilir */
+#banner{position:fixed;left:0;right:0;top:24%;width:fit-content;margin:0 auto;padding:6px 28px 10px;text-align:center;pointer-events:none;opacity:0;color:var(--p);text-shadow:0 3px 0 #000,0 0 20px #000;background:linear-gradient(90deg,#1e140c00,#1e140cc8 24px,#1e140cc8 calc(100% - 24px),#1e140c00)}
 #banner.show{animation:ban 1.9s ease forwards}
 #bannerBig{font-size:clamp(26px,6vw,54px);letter-spacing:6px;color:var(--a);font-weight:bold}
 #bannerSmall{font-size:clamp(14px,2.4vw,20px);margin-top:4px}
 @keyframes ban{0%{opacity:0;transform:scale(1.15)}12%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
-#toastWrap{position:fixed;left:0;right:0;top:76px;display:flex;justify-content:center;pointer-events:none}
+/* bildirim menünün, haritanın ve kartın (5) üstünde, rehber kartının (8) altındadır */
+#toastWrap{position:fixed;z-index:7;left:0;right:0;top:76px;display:flex;justify-content:center;pointer-events:none}
 #toast{opacity:0;font-size:15px}
 #toast.show{animation:tst 2.6s ease forwards}
 @keyframes tst{0%{opacity:0;transform:translateY(-6px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
@@ -71,18 +73,20 @@ button{font-family:inherit}
 .foes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 .foes span{font-size:13px;background:#7d121014;border:1px solid #7d121044;border-radius:20px;padding:3px 10px}
 .new{display:inline-block;background:#7d1210;color:#ffe9b8;border-radius:5px;padding:4px 10px;font-size:13px;margin-top:4px}
-.stars{font-size:44px;color:#c48a12;letter-spacing:6px;text-shadow:0 2px 0 #7d1210;line-height:1.1}
-.stars .off{color:#0003;text-shadow:none}
+/* yıldızlar altın ve soluk altın: ikisi de ancak koyu zeminde seçilir */
+.stars{display:inline-block;padding:2px 14px 6px 20px;border-radius:40px;background:#2b1a0e;font-size:44px;color:#f0bd45;letter-spacing:6px;text-shadow:0 2px 0 #7d1210;line-height:1.1}
+.stars .off{color:#a08e6a;text-shadow:none}
 /* ana menü */
 .screen{position:fixed;inset:0;z-index:4;display:none}
 .screen.show{display:flex}
-#menu{align-items:center;justify-content:flex-start;padding-left:calc(6vw + var(--sl));background:linear-gradient(90deg,#1e140cee 0%,#1e140caa 38%,#1e140c00 65%)}
+/* koyu örtü oyunun adının bittiği yere kadar sürer (ad ≈ 6,6 harf boyu), sonra sahneye açılır */
+#menu{--ad:clamp(40px,9vw,76px);align-items:center;justify-content:flex-start;padding-left:calc(6vw + var(--sl));background:linear-gradient(90deg,#1e140cee 0,#1e140cb8 calc(6vw + var(--sl) + var(--ad)*6.6),#1e140c00 calc(6vw + var(--sl) + var(--ad)*9))}
 .menuBox{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:420px}
-.menuBox h1{margin:0;font-size:clamp(40px,9vw,76px);letter-spacing:10px;color:var(--a);text-shadow:0 4px 0 #7d1210,0 0 30px #000}
+.menuBox h1{margin:0;font-size:var(--ad);letter-spacing:10px;color:var(--a);text-shadow:0 4px 0 #7d1210,0 0 30px #000}
 .menuBox .tag{color:var(--p);font-style:italic;font-size:clamp(14px,2.2vw,19px);margin:-4px 0 12px;opacity:.9}
 .menuBox .bigbtn{font-size:18px;padding:12px 30px}
 .menuBox .row{display:flex;gap:8px;flex-wrap:wrap}
-.credit{color:var(--p);opacity:.6;font-size:12px;margin-top:10px;letter-spacing:1px}
+.credit{color:var(--p);opacity:.9;font-size:12px;margin-top:10px;letter-spacing:1px}
 .crest{width:84px;height:54px}
 /* harita */
 #map{flex-direction:column;background:#24170d;padding:max(10px,env(safe-area-inset-top)) calc(12px + var(--sr)) max(10px,env(safe-area-inset-bottom)) calc(12px + var(--sl))}
@@ -98,14 +102,17 @@ button{font-family:inherit}
 .parch{flex:1;position:relative;border-radius:12px;border:3px solid #7d1210;outline:2px solid var(--a);outline-offset:-9px;background:radial-gradient(ellipse at 50% 40%,#f4e4bd 0%,#e6cc95 70%,#cfae6e 100%);overflow:hidden;box-shadow:inset 0 0 60px #7a4a1a66}
 .parch svg{position:absolute;inset:0;width:100%;height:100%}
 .node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:#2b1a0e;padding:0}
-.seal{width:clamp(44px,7vw,62px);height:clamp(44px,7vw,62px);border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold clamp(18px,3vw,26px) Georgia;color:#ffe9b8;background:radial-gradient(circle at 35% 30%,#d2402f,#8a1612 60%,#5c0c09);border:3px solid #e0b04a;box-shadow:0 4px 10px #0007}
-.node .nm{font-weight:bold;font-size:clamp(12px,1.8vw,15px);margin-top:4px;text-shadow:0 1px 0 #fff8}
-.node .yr{font-size:11px;font-style:italic;opacity:.8}
-.node .st{color:#b57c0e;font-size:15px;letter-spacing:1px;text-shadow:0 1px 0 #5a3a10}
-.node .st .off{color:#0002;text-shadow:none}
+.seal{width:clamp(44px,7vw,62px);height:clamp(44px,7vw,62px);border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold clamp(18px,3vw,26px) Georgia;color:#ffe9b8;background:radial-gradient(circle at 35% 30%,#b93224,#8a1612 60%,#5c0c09);border:3px solid #e0b04a;box-shadow:0 4px 10px #0007}
+/* ad ve yıl kendi parşömen etiketinde: altından yol, ırmak ve dağ çizgileri geçer */
+.node .nm,.node .yr{background:#f1ddb0;border-radius:4px;padding:0 5px}
+.node .nm{font-weight:bold;font-size:clamp(12px,1.8vw,15px);margin-top:4px}
+.node .yr{font-size:11px;font-style:italic;color:#4a3322}
+.node .st{color:#f0bd45;background:#2b1a0e;border-radius:9px;padding:0 6px 1px 7px;margin-top:2px;font-size:15px;line-height:17px;letter-spacing:1px}
+.node .st .off{color:#a08e6a}
 .node.locked{cursor:default}
 .node.locked .seal{background:radial-gradient(circle at 35% 30%,#9a9488,#6f6a60 60%,#4d4943);border-color:#8d7f62;color:#e8e1cf}
-.node.locked .nm,.node.locked .yr{opacity:.55}
+.node.locked .nm,.node.locked .yr{color:#5f4a32}
+.node.locked .st{visibility:hidden}
 .node.next .seal{animation:glow 1.4s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 0 6px #e0b04a88,0 4px 10px #0007}}
 /* rehber (ilk karşılaşmada kısa ipucu) ve Nasıl Oynanır listesi */
@@ -1042,12 +1049,25 @@ function drawUnit(u){
   else drawSoldier(u.team,u.dead,u.type==='okcu'?'bow':'gun',u.aim);
   if(u.flash>0){ctx.globalAlpha=u.flash*2;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-14,18,0,7);ctx.fill();ctx.globalAlpha=1;}
   ctx.restore();
+}
+// Savaş alanındaki yazı: altı gök, bulut, sur ya da duman olabilir; koyu dolu kontur yazının kendi zeminidir
+// küçük kutuda (yan telefonda klasik kumanda) yazı ekranda 11 noktanın altına inmez
+const sahneBoy=b=>Math.max(b,11*DPR/scale);
+// dolu: bu karede yazılmış adlar; üst üste gelecek yazı boş satıra kadar yukarı çıkar
+function sahneYazi(t,x,y,boy,renk,dolu){
+  boy=sahneBoy(boy);ctx.font=`bold ${boy}px Georgia`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=boy*0.4;ctx.strokeStyle='#160d06';
+  const w=ctx.measureText(t).width/2+boy*0.2;
+  for(let k=0;k<dolu.length;k++)if(Math.abs(dolu[k].x-x)<dolu[k].w+w&&Math.abs(dolu[k].y-y)<boy*1.2-0.01){y=dolu[k].y-boy*1.2;k=-1;}
+  ctx.strokeText(t,x,y);ctx.fillStyle=renk;ctx.fillText(t,x,y);ctx.lineJoin='miter';
+  return{x,y,w};
+}
+// can çubuğu ve sıra işareti: dumanın, patlamanın ve nişan okunun üstüne çizilir
+function drawUnitCan(u){
+  if(u.gone)return;
   if(!u.dead){
     const r=u.hp/u.max,hy=u.y-50*US;
     ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(u.x-27,hy,54,9);
     ctx.fillStyle=r>0.6?'#6fbf4a':r>0.3?'#e0b04a':'#d2412f';ctx.fillRect(u.x-26,hy+1,52*r,7);
-    ctx.font='bold 20px Georgia';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,0.75)';
-    ctx.strokeText(u.name,u.x,hy-6);ctx.fillStyle=u.team===0?'#ffe7b8':'#d8e6f5';ctx.fillText(u.name,u.x,hy-6);
   }
   if(u===active&&u.team===0&&state==='aim'&&walkLeft<WALK){const hy=u.y+8;ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(u.x-27,hy,54,6);ctx.fillStyle='#7fc3e8';ctx.fillRect(u.x-26,hy+1,52*walkLeft/WALK,4);}
   if(u===active&&(state==='aim'||state==='think')){
@@ -1117,8 +1137,11 @@ function draw(){
   if(WATER<WATER0-1){const yy=WATER;ctx.fillStyle='rgba(47,110,140,0.55)';ctx.fillRect(camX-60,yy,viewW+120,H-yy+10);
     ctx.strokeStyle='rgba(220,240,255,0.7)';ctx.lineWidth=3;ctx.beginPath();for(let x=camX-20;x<=camX+viewW+20;x+=10){const y=yy+Math.sin(x*0.03+time*2)*2;x===camX-20?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();}
   drawProjs();drawParts();drawAimGuide();
-  ctx.font='bold 22px Georgia';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,0.8)';
-  for(const t of texts){ctx.globalAlpha=clamp(t.life,0,1);ctx.strokeText(t.t,t.x,t.y);ctx.fillStyle=t.c;ctx.fillText(t.t,t.x,t.y);}
+  if(state!=='menu'&&state!=='map'){
+    const adlar=[];for(const u of units)drawUnitCan(u);
+    for(const u of units)if(!u.gone&&!u.dead)adlar.push(sahneYazi(u.name,u.x,u.y-50*US-6,20,u.team===0?'#ffe7b8':'#d8e6f5',adlar));
+    for(const t of texts){ctx.globalAlpha=clamp(t.life,0,1);sahneYazi(t.t,t.x,t.y,22,t.c,adlar);}
+  }
   ctx.globalAlpha=1;
   // ekranın üstüne çıkan gülle için işaret
   ctx.setTransform(1,0,0,1,0,0);
