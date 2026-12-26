@@ -185,6 +185,7 @@
     body.tp-gb #tpEkran #c,body.tp-gb #tpEkran #banner,body.tp-gb #tpEkran #top,body.tp-gb #tpEkran #bottom,body.tp-gb #tpEkran #hint{position:absolute}
     body.tp-gb:not(.portrait) #bannerBig{font-size:clamp(26px,3.9vw,54px)}
     body.tp-gb.portrait #toastWrap{top:calc(env(safe-area-inset-top) + 114px)}
+    @media(max-height:380px){body.tp-gb:not(.portrait) #toastWrap{top:170px}body.tp-gb:not(.portrait) #bannerBig{font-size:20px;letter-spacing:2px}} /* küçük yan telefon: bildirim göstergeleri ve tur yazısını örtmez */
     body.tp-gb #tpEkran #top{top:6px;left:6px;right:6px}
     body.tp-gb #tpEkran #bottom{bottom:6px;left:6px;right:6px;flex-wrap:wrap;gap:6px}
     body.tp-gb #tpEkran #hint{bottom:56px}

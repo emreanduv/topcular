@@ -1057,16 +1057,40 @@ const sahneBoy=b=>Math.max(b,11*DPR/scale);
 // Yazı bunlardan birine değecekse en yakın boş yere (yukarı ya da yana) kayar.
 const YAZI_YER=[];for(let y=0;y<=220;y+=4)for(let x=0;x<=200;x+=8){YAZI_YER.push([x,-y]);if(x)YAZI_YER.push([-x,-y]);}
 YAZI_YER.sort((a,b)=>Math.hypot(a[0],a[1])-Math.hypot(b[0],b[1]));
-function sahneYazi(t,x,y,boy,renk,dolu,engel){
+// u verilirse yazı o topçunun adıdır: sahibine yakın kalır (adYeri), yer yoksa çizilmez
+function sahneYazi(t,x,y,boy,renk,dolu,engel,u){
   boy=sahneBoy(boy);ctx.font=`bold ${boy}px Georgia`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=boy*0.4;ctx.strokeStyle='#160d06';
-  const w=ctx.measureText(t).width/2+boy*0.2,ust=boy*0.95,alt=boy*0.42;   // yazı çizgisinin üstü ve altı, kontur içinde
+  const o=ctx.measureText(t),w=o.width/2+boy*0.2,ust=boy*0.95,alt=boy*0.42;   // yazı çizgisinin üstü ve altı, kontur içinde
   const icte=x-w>=camX&&x+w<=camX+viewW&&y-ust>=camY;   // ekranda bütün duran yazı kayınca da bütün kalır
   const bos=(X,Y)=>(!icte||(X-w>=camX&&X+w<=camX+viewW&&Y-ust>=camY))
     &&!dolu.some(k=>Math.abs(k.x-X)<k.w+w&&Y-ust<k.y+k.alt&&Y+alt>k.y-k.ust)
     &&!engel.some(([ex,ey,r])=>{const dx=Math.max(X-w-ex,0,ex-X-w),dy=Math.max(Y-ust-ey,0,ey-Y-alt);return dx*dx+dy*dy<r*r;});
-  const yer=YAZI_YER.find(k=>bos(x+k[0],y+k[1]));if(yer){x+=yer[0];y+=yer[1];}
+  const yer=u?adYeri(u,([dx,dy])=>bos(x+dx,y+dy)&&adSahibi(u,x+dx,y+dy,w,o.actualBoundingBoxAscent+boy*0.2,o.actualBoundingBoxDescent+boy*0.2)):YAZI_YER.find(k=>bos(x+k[0],y+k[1]));
+  if(yer){x+=yer[0];y+=yer[1];}else if(u)return;
   ctx.strokeText(t,x,y);ctx.fillStyle=renk;ctx.fillText(t,x,y);ctx.lineJoin='miter';
   dolu.push({x,y,w,ust,alt});
+}
+// Adın yeri: en çok AD_PAY kadar kayar ki kimin adı olduğu belli kalsın, yoksa bir süre gizlenir.
+// Nişan oynarken sıçramasın diye son yerinde durur; kendi yeri biraz boş kalınca oraya döner.
+const AD_PAY=40,AD_YER=[[0,0]];for(let y=0;y<=AD_PAY;y+=4)for(let x=-AD_PAY;x<=AD_PAY;x+=4)if((x||y)&&Math.hypot(x,y)<=AD_PAY)AD_YER.push([x,-y]);
+function adYeri(u,uygun){
+  const a=u.adYer||(u.adYer={yer:AD_YER[0],dolu:-9,gizli:-9});
+  if(time<a.dolu||time<a.gizli)a.dolu=a.gizli=-9;   // saat başa sardıysa
+  const ev=uygun(AD_YER[0]);if(!ev)a.dolu=time;
+  if(!a.yer){if(time-a.gizli<0.5)return null;}
+  else if(a.yer!==AD_YER[0]?!(ev&&time-a.dolu>0.5)&&uygun(a.yer):ev)return a.yer;
+  const son=a.yer||AD_YER[0];let en=null,enU=AD_PAY+0.1;
+  if(ev&&a.yer)return a.yer=AD_YER[0];
+  for(const k of AD_YER){const m=Math.hypot(k[0]-son[0],k[1]-son[1]);if(m<enU&&uygun(k)){en=k;enU=m;}}
+  if(!en)a.gizli=time;
+  return a.yer=en;
+}
+// Ad kimin? Başka bir topçunun can çubuğunu örtmez, sahibine herkesten yakındır.
+const canYer=u=>({x:u.x,y:u.y-50*US+4.5});
+function adSahibi(u,x,y,w,ust,alt){
+  const uz=k=>{const c=canYer(k);return[Math.hypot(c.x-x,c.y-(y+(alt-ust)/2)),Math.hypot(Math.max(0,Math.abs(c.x-x)-w-27),Math.max(0,y-ust-c.y-4.5,c.y-4.5-y-alt))];};
+  const [m,a]=uz(u);
+  return units.every(k=>{if(k===u||k.gone||k.dead)return true;const [m2,a2]=uz(k);return m+4<m2&&a+2<a2;});
 }
 // can çubuğu: dumanın ve patlamanın üstüne çizilir
 function drawUnitCan(u){
@@ -1166,7 +1190,7 @@ function draw(){
   drawProjs();drawParts();drawIz();
   if(state!=='menu'&&state!=='map'){
     const adlar=[],yol=nisanYolu(),engel=yaziEngel(yol);for(const u of units)drawUnitCan(u);
-    for(const u of units)if(!u.gone&&!u.dead)sahneYazi(u.name,u.x,u.y-50*US-6,20,u.team===0?'#ffe7b8':'#d8e6f5',adlar,engel);
+    for(const u of [...units].sort((a,b)=>(b===active)-(a===active)))if(!u.gone&&!u.dead)sahneYazi(u.name,u.x,u.y-50*US-6,20,u.team===0?'#ffe7b8':'#d8e6f5',adlar,engel,u);   // sıradakinin adı önce yer bulur
     for(const t of texts){ctx.globalAlpha=clamp(t.life,0,1);sahneYazi(t.t,t.x,t.y,22,t.c,adlar,engel);}
     ctx.globalAlpha=1;drawIsaret();drawAimGuide(yol);   // nişan ve sıra işareti her zaman en üstte
   }
