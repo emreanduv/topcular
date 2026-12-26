@@ -86,6 +86,8 @@ window.DIL_EN = {
 "▲▼ açı · −/+ güç. Klavyede W S ya da ↑↓ açı, Q E ya da ←→ güç, Shift ile hassas.": "▲▼ angle · −/+ power. On a keyboard W S or ↑↓ for angle, Q E or ←→ for power, hold Shift for precision.",
 "Ateş:": "Fire:",
 "ATEŞ! düğmesi ya da Boşluk. Silik noktalar önceki atışının izidir.": "The FIRE! button or Space. Faint dots trace your previous shot.",
+"Oyun kolu": "Controller",
+"Sol çubuk ya da yön tuşları: ▲▼ açı, ◄ ► güç. A ateş, X ya da Y cephane, LB ve RB topu yürütür, sağ çubuk savaş alanını kaydırır, Start mola.": "Left stick or D-pad: ▲▼ angle, ◄ ► power. A fires, X or Y changes ammo, LB and RB move your cannon, the right stick scrolls the battlefield, Start pauses.",
 "Yürü:": "Move:",
 "◄ ► (klavye A/D) ile topunu her sırada biraz sürebilirsin. Uçurumdan düşen top hasar alır.": "Use ◄ ► (keyboard A/D) to roll your cannon a little each turn. A cannon that falls off a cliff takes damage.",
 "Süre:": "Time:",

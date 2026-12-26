@@ -44,12 +44,23 @@
   }
 
   /* ---------- odak ---------- */
-  function odakla(b) {
+  function odakla(b, yerinde) {
     document.querySelectorAll('.tp-odak').forEach((x) => x.classList.remove('tp-odak'));
     odak = b;
-    if (b && kumandaIzi) { b.classList.add('tp-odak'); try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* */ } }
+    if (b && kumandaIzi) { b.classList.add('tp-odak'); if (!yerinde) try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* */ } }
+  }
+  // uzun yazı (Nasıl Oynanır, Ayarlar): gidilecek düğme yoksa ya da odak ekran dışındaysa yukarı/aşağı sayfayı kaydırır
+  function kaydir(kap, yon) {
+    if (yon !== 'yukari' && yon !== 'asagi') return false;
+    const asagi = yon === 'asagi', el = [kap, ...kap.querySelectorAll('*')].find((x) => (asagi ? x.scrollHeight - x.clientHeight - x.scrollTop : x.scrollTop) > 4 && x.scrollHeight > x.clientHeight + 8 && /auto|scroll/.test(getComputedStyle(x).overflowY));
+    if (!el) return false;
+    const k = el.getBoundingClientRect(), o = odak && odak.isConnected ? odak.getBoundingClientRect() : null, on = el.scrollTop;
+    if (o && (yon === 'asagi' ? o.top < k.bottom - 8 : o.bottom > k.top + 8) && !kaydir.zorla) return false;
+    el.scrollTop += (yon === 'asagi' ? 1 : -1) * el.clientHeight * 0.45;
+    return el.scrollTop !== on;
   }
   function odakTasi(kap, yon) {
+    kaydir.zorla = false; if (kaydir(kap, yon)) return;
     const l = dugmeler(kap);
     if (!odak || !l.includes(odak)) return odakla(varsayilan(kap));
     const r0 = odak.getBoundingClientRect(), x0 = r0.left + r0.width / 2, y0 = r0.top + r0.height / 2;
@@ -63,7 +74,7 @@
       const p = ana + yan * 2.2;
       if (p < enP) { enP = p; en = b; }
     }
-    if (en) odakla(en);
+    if (en) odakla(en); else { kaydir.zorla = true; kaydir(kap, yon); }
   }
 
   /* ---------- savaş tuşları ---------- */
@@ -150,11 +161,13 @@
         hold.pow = bBasili ? 0 : yatay;
         hold.mv = (bBasili ? yatay : 0) + (h('r') ? 1 : 0) - (h('l') ? 1 : 0);
         sonHold = true;
+        const g = navigator.getGamepads ? [...navigator.getGamepads()].find(Boolean) : null, rx = g ? g.axes[2] || 0 : 0;   // sağ çubuk: savaş alanını kaydır
+        if (Math.abs(rx) > 0.25) { camX = clampCam(camX + rx * 14 / scale); manualCam = true; }
       } catch (e) { /* */ }
     } else if (sonHold) { try { hold.ang = hold.pow = hold.mv = 0; } catch (e) { /* */ } sonHold = false; }
     if (gbAcik) kumandaIzi = true;
     const kap = aktifKap();
-    if (kap && kumandaIzi) { if (!odak || !odak.isConnected || !dugmeler(kap).includes(odak)) odakla(varsayilan(kap)); else if (!odak.classList.contains('tp-odak')) odakla(odak); }
+    if (kap && kumandaIzi) { if (!odak || !odak.isConnected || !dugmeler(kap).includes(odak)) odakla(varsayilan(kap), !!kap.querySelector('.rhListe')); else if (!odak.classList.contains('tp-odak')) odakla(odak); }
     else if (!kap && odak) odakla(null);
     const durum = (gbAcik ? 1 : 0) + (savasta() ? 2 : 0) + (innerHeight > innerWidth ? 4 : 0);
     if (durum !== sonDurum) { sonDurum = durum; kabukUygula(); }
@@ -322,6 +335,7 @@
   addEventListener('orientationchange', () => kabukUygula());
 
   window.__tpKumanda = {
+    kol: () => !!(navigator.getGamepads && [...navigator.getGamepads()].some(Boolean)),
     acik: () => gbAcik,
     degistir() {
       gbAcik = !gbAcik;
