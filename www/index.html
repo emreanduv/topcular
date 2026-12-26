@@ -1053,15 +1053,22 @@ function drawUnit(u){
 // Savaş alanındaki yazı: altı gök, bulut, sur ya da duman olabilir; koyu dolu kontur yazının kendi zeminidir
 // küçük kutuda (yan telefonda klasik kumanda) yazı ekranda 11 noktanın altına inmez
 const sahneBoy=b=>Math.max(b,11*DPR/scale);
-// dolu: bu karede yazılmış adlar; üst üste gelecek yazı boş satıra kadar yukarı çıkar
-function sahneYazi(t,x,y,boy,renk,dolu){
+// dolu: bu karede yazılmış adların kutuları; engel: nişan oku, atış yolu ve sıra işaretinin noktaları [x, y, yarıçap].
+// Yazı bunlardan birine değecekse en yakın boş yere (yukarı ya da yana) kayar.
+const YAZI_YER=[];for(let y=0;y<=220;y+=4)for(let x=0;x<=200;x+=8){YAZI_YER.push([x,-y]);if(x)YAZI_YER.push([-x,-y]);}
+YAZI_YER.sort((a,b)=>Math.hypot(a[0],a[1])-Math.hypot(b[0],b[1]));
+function sahneYazi(t,x,y,boy,renk,dolu,engel){
   boy=sahneBoy(boy);ctx.font=`bold ${boy}px Georgia`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=boy*0.4;ctx.strokeStyle='#160d06';
-  const w=ctx.measureText(t).width/2+boy*0.2;
-  for(let k=0;k<dolu.length;k++)if(Math.abs(dolu[k].x-x)<dolu[k].w+w&&Math.abs(dolu[k].y-y)<boy*1.2-0.01){y=dolu[k].y-boy*1.2;k=-1;}
+  const w=ctx.measureText(t).width/2+boy*0.2,ust=boy*0.95,alt=boy*0.42;   // yazı çizgisinin üstü ve altı, kontur içinde
+  const icte=x-w>=camX&&x+w<=camX+viewW&&y-ust>=camY;   // ekranda bütün duran yazı kayınca da bütün kalır
+  const bos=(X,Y)=>(!icte||(X-w>=camX&&X+w<=camX+viewW&&Y-ust>=camY))
+    &&!dolu.some(k=>Math.abs(k.x-X)<k.w+w&&Y-ust<k.y+k.alt&&Y+alt>k.y-k.ust)
+    &&!engel.some(([ex,ey,r])=>{const dx=Math.max(X-w-ex,0,ex-X-w),dy=Math.max(Y-ust-ey,0,ey-Y-alt);return dx*dx+dy*dy<r*r;});
+  const yer=YAZI_YER.find(k=>bos(x+k[0],y+k[1]));if(yer){x+=yer[0];y+=yer[1];}
   ctx.strokeText(t,x,y);ctx.fillStyle=renk;ctx.fillText(t,x,y);ctx.lineJoin='miter';
-  return{x,y,w};
+  dolu.push({x,y,w,ust,alt});
 }
-// can çubuğu ve sıra işareti: dumanın, patlamanın ve nişan okunun üstüne çizilir
+// can çubuğu: dumanın ve patlamanın üstüne çizilir
 function drawUnitCan(u){
   if(u.gone)return;
   if(!u.dead){
@@ -1070,11 +1077,14 @@ function drawUnitCan(u){
     ctx.fillStyle=r>0.6?'#6fbf4a':r>0.3?'#e0b04a':'#d2412f';ctx.fillRect(u.x-26,hy+1,52*r,7);
   }
   if(u===active&&u.team===0&&state==='aim'&&walkLeft<WALK){const hy=u.y+8;ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(u.x-27,hy,54,6);ctx.fillStyle='#7fc3e8';ctx.fillRect(u.x-26,hy+1,52*walkLeft/WALK,4);}
-  if(u===active&&(state==='aim'||state==='think')){
-    const by=u.y-50*US-30+Math.sin(time*5)*4;
-    ctx.fillStyle='#e0b04a';ctx.strokeStyle='#5a3a10';ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.moveTo(u.x-12,by-14);ctx.lineTo(u.x+12,by-14);ctx.lineTo(u.x,by);ctx.closePath();ctx.fill();ctx.stroke();
-  }
+}
+// sıra işareti: sıradaki askerin adının üstünde durur (ad büyüyünce o da yükselir)
+const isaretY=u=>u.y-50*US-17-sahneBoy(20)*0.95;
+function drawIsaret(){
+  const u=active;if(!u||u.gone||(state!=='aim'&&state!=='think'))return;
+  const by=isaretY(u)+Math.sin(time*5)*4;
+  ctx.fillStyle='#e0b04a';ctx.strokeStyle='#5a3a10';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(u.x-12,by-14);ctx.lineTo(u.x+12,by-14);ctx.lineTo(u.x,by);ctx.closePath();ctx.fill();ctx.stroke();
 }
 function drawArrowShape(x,y,a,len){
   ctx.save();ctx.translate(x,y);ctx.rotate(a);
@@ -1104,18 +1114,35 @@ function drawParts(){
     else if(p.type==='water'){ctx.fillStyle=`rgba(200,230,250,${a*0.9})`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,7);ctx.fill();}
   }
 }
-function drawAimGuide(){
-  if(state!=='aim'||!active||paused)return;
-  const a=active.aim*Math.PI/180,v=PV*aimPow;
-  if(active.lastPath&&active.lastPath.length>1){
-    ctx.fillStyle='rgba(255,255,255,0.38)';
-    for(let i=0;i<active.lastPath.length;i+=4){const q=active.lastPath[i];ctx.beginPath();ctx.arc(q.x,q.y,2.6,0,7);ctx.fill();}
-  }
+// Nişan okunun ve atış yolunun yeri: hem çizim hem adların kaçacağı noktalar buradan gelir
+function nisanYolu(){
+  if(state!=='aim'||!active||paused)return null;
+  const a=active.aim*Math.PI/180,v=PV*aimPow,nokta=[];
   let x=active.x+Math.cos(a)*24*US,y=active.y-16*US-Math.sin(a)*24*US,vx=Math.cos(a)*v,vy=-Math.sin(a)*v;const dt=1/60,N=75;
+  for(let i=1;i<=N;i++){vy+=G*dt;x+=vx*dt;y+=vy*dt;if(solid(x,y))break;if(i%3===0)nokta.push([x,y,(1-i/N)*0.95]);}
+  const px=active.x,py=active.y-14*US,L=40+aimPow*(AIM_LEN-40);
+  return{a,nokta,px,py,L,ex:px+Math.cos(a)*L,ey:py-Math.sin(a)*L};
+}
+function yaziEngel(yol){
+  const e=[];
+  if(yol){for(let d=0;d<yol.L;d+=6)e.push([yol.px+Math.cos(yol.a)*d,yol.py-Math.sin(yol.a)*d,8]);
+    e.push([yol.ex,yol.ey,13],[yol.ex+Math.cos(yol.a)*14,yol.ey-Math.sin(yol.a)*14,6]);
+    for(const [x,y] of yol.nokta)e.push([x,y,6]);}
+  if(active&&!active.gone&&(state==='aim'||state==='think'))for(let y=-20;y<=4;y+=6)for(const x of [-9,0,9])e.push([active.x+x,isaretY(active)+y,5]);   // sallanma payıyla
+  return e;
+}
+// önceki atışın izi: adların altında kalır
+function drawIz(){
+  if(state!=='aim'||!active||paused||!active.lastPath||active.lastPath.length<2)return;
+  ctx.fillStyle='rgba(255,255,255,0.38)';
+  for(let i=0;i<active.lastPath.length;i+=4){const q=active.lastPath[i];ctx.beginPath();ctx.arc(q.x,q.y,2.6,0,7);ctx.fill();}
+}
+function drawAimGuide(yol){
+  if(!yol)return;
+  const {a,px,py,ex,ey}=yol;
   ctx.fillStyle='#fff8e6';
-  for(let i=1;i<=N;i++){vy+=G*dt;x+=vx*dt;y+=vy*dt;if(solid(x,y))break;if(i%3===0){ctx.globalAlpha=(1-i/N)*0.95;ctx.beginPath();ctx.arc(x,y,3.6,0,7);ctx.fill();}}
+  for(const [x,y,s] of yol.nokta){ctx.globalAlpha=s;ctx.beginPath();ctx.arc(x,y,3.6,0,7);ctx.fill();}
   ctx.globalAlpha=1;
-  const px=active.x,py=active.y-14*US,L=40+aimPow*(AIM_LEN-40),ex=px+Math.cos(a)*L,ey=py-Math.sin(a)*L;
   ctx.strokeStyle='rgba(0,0,0,0.45)';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(ex,ey);ctx.stroke();
   const pc=aimPow<0.5?'#e0b04a':aimPow<0.8?'#f08a2a':'#e0442a';
   ctx.strokeStyle=pc;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(ex,ey);ctx.stroke();
@@ -1136,11 +1163,12 @@ function draw(){
   if(state!=='menu'&&state!=='map'){drawCrates();for(const u of units)drawUnit(u);}
   if(WATER<WATER0-1){const yy=WATER;ctx.fillStyle='rgba(47,110,140,0.55)';ctx.fillRect(camX-60,yy,viewW+120,H-yy+10);
     ctx.strokeStyle='rgba(220,240,255,0.7)';ctx.lineWidth=3;ctx.beginPath();for(let x=camX-20;x<=camX+viewW+20;x+=10){const y=yy+Math.sin(x*0.03+time*2)*2;x===camX-20?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();}
-  drawProjs();drawParts();drawAimGuide();
+  drawProjs();drawParts();drawIz();
   if(state!=='menu'&&state!=='map'){
-    const adlar=[];for(const u of units)drawUnitCan(u);
-    for(const u of units)if(!u.gone&&!u.dead)adlar.push(sahneYazi(u.name,u.x,u.y-50*US-6,20,u.team===0?'#ffe7b8':'#d8e6f5',adlar));
-    for(const t of texts){ctx.globalAlpha=clamp(t.life,0,1);sahneYazi(t.t,t.x,t.y,22,t.c,adlar);}
+    const adlar=[],yol=nisanYolu(),engel=yaziEngel(yol);for(const u of units)drawUnitCan(u);
+    for(const u of units)if(!u.gone&&!u.dead)sahneYazi(u.name,u.x,u.y-50*US-6,20,u.team===0?'#ffe7b8':'#d8e6f5',adlar,engel);
+    for(const t of texts){ctx.globalAlpha=clamp(t.life,0,1);sahneYazi(t.t,t.x,t.y,22,t.c,adlar,engel);}
+    ctx.globalAlpha=1;drawIsaret();drawAimGuide(yol);   // nişan ve sıra işareti her zaman en üstte
   }
   ctx.globalAlpha=1;
   // ekranın üstüne çıkan gülle için işaret

@@ -146,6 +146,29 @@ TUVAL = "(() => {" + ENKOTU + r"""
     F.apply(c, arguments);
     O.push({ yazi: String(s), renk: c.fillStyle, px, esik: px >= 24 || (kalin && px >= 18.66) ? 3 : 4.5, soluk: c.globalAlpha < .97, X, Y, w, h, r, dilim: Math.max(8, Math.round(boy)), maske: mt.getImageData(0, 0, w, h).data, c });
   };
+  // Nişan denemesi: her açı ve güçte bir kare çizilir; adların kutuları (kontur içinde) oka, ok ucuna, atış yoluna ve sıra işaretine değmemeli, birbirine de binmemeli.
+  // Şekiller oyunun gerçek çizim çağrılarından okunur, oyunun kendi yer hesabına güvenilmez.
+  window.__nisan = () => {
+    const ad = [], sekil = [], asil = {}, kaydet = {}; let yol = [];
+    const nok = (c, x, y) => { const m = c.getTransform(); return [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f] };
+    kaydet.beginPath = () => { yol = [] }; kaydet.moveTo = kaydet.lineTo = (c, x, y) => yol.push([x, y]); kaydet.arc = (c, x, y, r) => yol.push([x, y, r]);
+    const ara = (c, tur, p) => { for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; for (let k = 0; k <= 12; k++) sekil.push([tur, ...nok(c, a[0] + (b[0] - a[0]) * k / 12, a[1] + (b[1] - a[1]) * k / 12)]) } };
+    kaydet.fill = c => { if (yol.length === 1 && yol[0][2] === 3.6) sekil.push(['yol', ...nok(c, yol[0][0], yol[0][1])]); else if (yol.length === 3 && c.lineWidth === 6 && c.lineCap === 'round') ara(c, 'uç', yol); else if (yol.length === 3 && c.fillStyle === '#e0b04a' && c.strokeStyle === '#5a3a10') ara(c, 'işaret', yol) };
+    kaydet.stroke = c => { if (yol.length === 2 && c.lineWidth === 6 && c.lineCap === 'round') ara(c, 'ok', yol) };
+    kaydet.strokeText = (c, t, x, y) => { const o = c.measureText(t), k = c.lineWidth / 2, A = nok(c, x - o.actualBoundingBoxLeft - k, y - o.actualBoundingBoxAscent - k), B = nok(c, x + o.actualBoundingBoxRight + k, y + o.actualBoundingBoxDescent + k); ad.push([t, ...A, ...B]) };
+    for (const k in kaydet) { asil[k] = P[k]; P[k] = function () { if (this.canvas.isConnected) kaydet[k](this, ...arguments); return asil[k].apply(this, arguments) } }
+    const G = {}; for (const k of ['drawSky', 'drawWater', 'drawUnit', 'drawParts', 'drawCrates', 'drawTent', 'drawFlag']) { G[k] = window[k]; window[k] = () => {} } asil.drawImage = P.drawImage; P.drawImage = () => {};   // sahnenin kendisi bu ölçümde gerekmez, yalnız hız için
+    const kotu = [], gor = { ok: 0, uç: 0, yol: 0, işaret: 0 }; let adim = 0;
+    try {
+      for (let g = 5; g <= 100; g += 5) for (let a = -5; a <= 85; a += 5) {
+        active.aim = a; aimPow = g / 100; time = adim++ * .37; ad.length = sekil.length = 0; draw();
+        const deg = new Set(); for (const [tur, x, y] of sekil) { gor[tur]++; for (const [t, x0, y0, x1, y1] of ad) if (x > x0 && x < x1 && y > y0 && y < y1) deg.add(`${t} ${tur} üstünde`) }
+        for (let i = 0; i < ad.length; i++) for (let j = 0; j < i; j++) { const p = ad[i], q = ad[j]; if (p[1] < q[3] && q[1] < p[3] && p[2] < q[4] && q[2] < p[4]) deg.add(`${p[0]} ${q[0]} üstünde`) }
+        if (deg.size) kotu.push(`${a}°/%${g}: ${[...deg].join(', ')}`);
+      }
+    } finally { for (const k in asil) P[k] = asil[k]; Object.assign(window, G); draw() }
+    return { adim, kotu, eksik: Object.keys(gor).filter(k => !gor[k]) };
+  };
   window.__olcKare = () => {   // bir kare çizilir; yazılar, üstlerine çizilen duman/patlama/su bittikten sonraki gerçek noktalarla ölçülür
     O = []; __kare(1); const l = O; O = null;
     return l.map(b => { const d = b.c.getImageData(b.X, b.Y, b.w, b.h).data, o = b.soluk ? null : enKotu(d, d, b.maske, b.w, b.h, b.r, b.dilim) ?? enKotu(d, d, b.maske, b.w, b.h, b.r, b.dilim, 100); return { yazi: b.yazi, renk: b.renk, px: +b.px.toFixed(1), esik: b.esik, soluk: b.soluk, oran: o === null ? null : +o.toFixed(2), yer: `${b.X},${b.Y} ${enKotu.yer}` } });
@@ -170,6 +193,10 @@ PIKSEL = "async ([cekim, kutular, liste, olcek]) => {" + ENKOTU + r"""
 }"""
 
 
+# Savaş alanı gerçekten çizili mi: gök bütün tuvali kaplar, saydam nokta kalmışsa kare boştur
+BOS = "() => { const c = document.querySelector('#c'), x = c.getContext('2d'); return [.1, .5, .9].some(f => x.getImageData(c.width * f | 0, c.height * .3 | 0, 1, 1).data[3] < 255) }"
+
+
 class Olcum:
     def __init__(self, dil, duzen):
         self.dil, (self.duzen, en, by, self.dokun, self.gb) = dil, duzen
@@ -189,6 +216,7 @@ class Olcum:
             if s_ and not pg.locator(s_).first.is_visible(): return self.hata(ekran, "EKRAN AÇILMADI", zemin=s_)
         if kare: self.kare(pg, ekran)
         s = pg.evaluate(JS, kok); sorun = s["sorun"]
+        if pg.evaluate(BOS): return self.hata(ekran, "SAHNE BOŞ: savaş alanı çizilmeden ölçülüyor", zemin="#c")
         if s["kapali"]: return self.hata(ekran, "ÜSTÜ KAPALI: pencere başka bir ekranın arkasında", zemin=kok)
         if s["piksel"]:
             stil = pg.add_style_tag(content=GIZLE); renk = lambda c: pg.evaluate("c => document.documentElement.style.setProperty('--okz', c)", c)
@@ -211,6 +239,7 @@ class Olcum:
                 kalan = [i for i, r in zip(kalan, sonuc) if not r]
                 if not kalan: break
             for i in kalan: self.hata(ekran, "GÖRÜNMÜYOR: " + s["piksel"][i]["yazi"], sinif=s["piksel"][i]["sinif"])
+            if pg.evaluate(BOS): self.hata(ekran, "SAHNE BOŞ: savaş alanı ölçüm sırasında silindi", zemin="#c")
             stil.evaluate("e => { e.remove(); document.documentElement.style.removeProperty('--okz') }")
         self.say[ekran] += s["olculen"]
         if s["olculen"] < en_az: self.hata(ekran, "EKRAN ÖLÇÜLEMEDİ", esik=en_az, zemin=f"{s['olculen']} yazı")
@@ -239,6 +268,8 @@ def sayfa(o, b, kabuk=False, dil=True):
     pg = ctx.new_page(); pg.on("pageerror", lambda e: o.hata("sayfa hatası", str(e)[:200]))
     pg.goto(ADRES + "/index.html"); pg.add_style_tag(content=DURGUN); pg.evaluate("GrafikAyar.ayarla('yuksek')")
     js = lambda s, n=2, ms=60: (pg.evaluate("n => { " + s + "; __kare(n) }", n), pg.wait_for_timeout(ms))
+    # yeniden boyutlanan tuval silinir; oyunda bir sonraki kare 16 ms sonra gelir, burada saat elle ilerlediği için hemen çizilir
+    pg.evaluate("() => { const R = resize; resize = () => { R(); draw() }; addEventListener('resize', () => draw()) }")
     js(""); return ctx, pg, js
 
 
@@ -301,6 +332,13 @@ def savas(o, b):
             js(f"const u = units[{u}]; u.hp = u.max; camX = clampCam(u.x - viewW / 2); manualCam = true; explode(u.x + 25, u.y - 90, 60, 7, .1)", 1, 0)
             for _ in range(4): o.tuval(pg, "patlama, " + g); js("", 7, 0)
             if u % 4 == 0: o.kare(pg, f"patlama {g} {u}")
+    for i in (0, 7, 10):   # iki ve üç topçu, düz ve dik arazi: her topçu sırayla nişan alır
+        basla(i); js("rhGizle(); setHint(null)")
+        for u in pg.evaluate("units.filter(u => u.team === 0).map(u => units.indexOf(u))"):
+            js(f"active = units[{u}]; state = 'aim'; turnT = 60; manualCam = false; wind = 0", 40, 0); r = pg.evaluate("__nisan()"); g = f"nişan, bölüm {i + 1}, topçu {u + 1}"; o.say[g] += r["adim"]
+            if r["eksik"]: o.hata(g, "ÇİZİLMEDİ: " + ", ".join(r["eksik"]))
+            if r["kotu"]: o.hata(g, f"AD NİŞANI ÖRTÜYOR: {len(r['kotu'])}/{r['adim']} adım; {'; '.join(r['kotu'][:4])}")
+            js("active.aim = 35; aimPow = .6"); o.kare(pg, g)
     js("setPause(true)", ms=120); m("mola", 8, "#card", "#pRes"); kart(o, js, m, "paused = false")
     js("setup(3); show('game'); PK.bastan(); shots = 5; endGame(true)", 3, 1700); m("bölüm sonu: zafer", 10, "#card", "#rhIc.rhKart"); js("document.querySelector('#rhIc [data-rh=kapat]').click()"); m("bildirim, bölüm sonunda", 1, "#toast")
     js("setup(1922); LI = 1922; shots = 500; endGame(true)", 3, 1700); m("bölüm sonu: son zafer", 8, "#card", "#bShare"); js("startLevel(2); endGame(false)", 3, 1700); m("bölüm sonu: bozgun", 5, "#card", "#bAgain")
