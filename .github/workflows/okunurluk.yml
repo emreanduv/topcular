@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        duzen: ['tr 844x390', 'en 844x390', 'tr 1280x800', 'en 1280x800', 'tr 390x844 kumanda', 'en 390x844 kumanda', 'tr 844x390 kumanda', 'en 844x390 kumanda']
+        duzen: ['tr 844x390', 'en 844x390', 'tr 1280x800', 'en 1280x800', 'tr 390x844 kumanda', 'en 390x844 kumanda', 'tr 844x390 kumanda', 'en 844x390 kumanda', 'tr 667x375 kumanda', 'en 667x375 kumanda']
     steps:
       - uses: actions/checkout@v5
         with: { persist-credentials: false }

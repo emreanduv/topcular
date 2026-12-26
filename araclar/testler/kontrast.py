@@ -3,16 +3,16 @@
 İki ölçüm vardır. SAYFA (gövde Denge ile ortak): düğme, gösterge ve pencere yazıları; gradyanda renk durakları tek tek denenir, en kötüsü sayılır; altı savaş alanı olan
 yazıda ekran görüntüsünden gerçek noktalar okunur. TUVAL (gövde Yel Kanadı ile ortak): savaş alanına çizilen asker adları ve hasar sayıları; yazı rengi, harfin hemen çevresindeki
 (en çok 3 CSS noktası) gerçek noktalarla karşılaştırılır, duman ya da patlama yazının üstüne çizildiyse o hali ölçülür. Gölge ve kontur ancak o çevreyi gerçekten değiştiriyorsa sayılır.
-- Topçular'ın tek görünümü var (aydınlık/koyu ayrımı yok). Türkçe ve İngilizce; yan telefon 844x390, bilgisayar 1280x800, dik telefon 390x844 ve yan telefon klasik kumandayla.
+- Topçular'ın tek görünümü var (aydınlık/koyu ayrımı yok). Türkçe ve İngilizce; yan telefon 844x390, bilgisayar 1280x800, dik telefon 390x844, yan telefon 844x390 ve küçük yan telefon 667x375 klasik kumandayla.
 - Her ekran ve pencere kendi seçicisiyle görünür ve en üstte olmalı, yalnız onun yazıları sayılır; açılmazsa ya da üstü kapalıysa hatadır. Kapalı (disabled) düğme sayılmaz.
 - Oyunun saati ve rastgelesi sabittir: her koşu aynı savaşı ölçer. Beliren/sönen yazı tam göründüğü anda ölçülür.
-Kullanım: python3 araclar/testler/kontrast.py   (KARE=klasör ekran görüntüsü bırakır, YALNIZ="tr 844x390" tek düzen ölçer). Sorun varsa çıkış 1."""
+Kullanım: python3 araclar/testler/kontrast.py   (KARE=klasör ekran görüntüsü bırakır, YALNIZ="tr 844x390" tek düzen, BOLUM=nisan yalnız nişandaki adları ölçer, AYRINTI=1 sayıları döker). Sorun varsa çıkış 1."""
 import base64, collections, os, sys, threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 WWW = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "www")
-DUZEN = [("844x390", 844, 390, True, False), ("1280x800", 1280, 800, False, False), ("390x844 kumanda", 390, 844, True, True), ("844x390 kumanda", 844, 390, True, True)]   # ad, en, boy, dokunmatik, klasik kumanda
+DUZEN = [("844x390", 844, 390, True, False), ("1280x800", 1280, 800, False, False), ("390x844 kumanda", 390, 844, True, True), ("844x390 kumanda", 844, 390, True, True), ("667x375 kumanda", 667, 375, True, True)]   # ad, en, boy, dokunmatik, klasik kumanda
 ADRES = ""
 JS = r"""(kok) => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2]); };
@@ -149,25 +149,41 @@ TUVAL = "(() => {" + ENKOTU + r"""
   // Nişan denemesi: her açı ve güçte bir kare çizilir; adların kutuları (kontur içinde) oka, ok ucuna, atış yoluna ve sıra işaretine değmemeli, birbirine de binmemeli.
   // Şekiller oyunun gerçek çizim çağrılarından okunur, oyunun kendi yer hesabına güvenilmez.
   window.__nisan = () => {
-    const ad = [], sekil = [], asil = {}, kaydet = {}; let yol = [];
+    const ad = [], sekil = [], asil = {}, kaydet = {}; let yol = [], M, sahibi;
     const nok = (c, x, y) => { const m = c.getTransform(); return [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f] };
     kaydet.beginPath = () => { yol = [] }; kaydet.moveTo = kaydet.lineTo = (c, x, y) => yol.push([x, y]); kaydet.arc = (c, x, y, r) => yol.push([x, y, r]);
     const ara = (c, tur, p) => { for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; for (let k = 0; k <= 12; k++) sekil.push([tur, ...nok(c, a[0] + (b[0] - a[0]) * k / 12, a[1] + (b[1] - a[1]) * k / 12)]) } };
     kaydet.fill = c => { if (yol.length === 1 && yol[0][2] === 3.6) sekil.push(['yol', ...nok(c, yol[0][0], yol[0][1])]); else if (yol.length === 3 && c.lineWidth === 6 && c.lineCap === 'round') ara(c, 'uç', yol); else if (yol.length === 3 && c.fillStyle === '#e0b04a' && c.strokeStyle === '#5a3a10') ara(c, 'işaret', yol) };
     kaydet.stroke = c => { if (yol.length === 2 && c.lineWidth === 6 && c.lineCap === 'round') ara(c, 'ok', yol) };
-    kaydet.strokeText = (c, t, x, y) => { const o = c.measureText(t), k = c.lineWidth / 2, A = nok(c, x - o.actualBoundingBoxLeft - k, y - o.actualBoundingBoxAscent - k), B = nok(c, x + o.actualBoundingBoxRight + k, y + o.actualBoundingBoxDescent + k); ad.push([t, ...A, ...B]) };
+    kaydet.strokeText = (c, t, x, y) => { M = c.getTransform(); const o = c.measureText(t), k = c.lineWidth / 2, A = nok(c, x - o.actualBoundingBoxLeft - k, y - o.actualBoundingBoxAscent - k), B = nok(c, x + o.actualBoundingBoxRight + k, y + o.actualBoundingBoxDescent + k); ad.push([t, ...A, ...B, x, y, nok(c, x, y), sahibi]) };
     for (const k in kaydet) { asil[k] = P[k]; P[k] = function () { if (this.canvas.isConnected) kaydet[k](this, ...arguments); return asil[k].apply(this, arguments) } }
-    const G = {}; for (const k of ['drawSky', 'drawWater', 'drawUnit', 'drawParts', 'drawCrates', 'drawTent', 'drawFlag']) { G[k] = window[k]; window[k] = () => {} } asil.drawImage = P.drawImage; P.drawImage = () => {};   // sahnenin kendisi bu ölçümde gerekmez, yalnız hız için
+    const G = {}; for (const k of ['drawSky', 'drawWater', 'drawUnit', 'drawParts', 'drawCrates', 'drawTent', 'drawFlag']) { G[k] = window[k]; window[k] = () => {} } G.sahneYazi = sahneYazi; window.sahneYazi = (...a) => { sahibi = a[7]; try { return G.sahneYazi(...a) } finally { sahibi = null } }; asil.drawImage = P.drawImage; P.drawImage = () => {};   // sahnenin kendisi bu ölçümde gerekmez, yalnız hız için
     const kotu = [], gor = { ok: 0, uç: 0, yol: 0, işaret: 0 }; let adim = 0;
+    // Ad kimin: sahibinden başkasına daha yakın değil, başkasının can çubuğunu örtmüyor, yerinden en çok 40 birim uzakta
+    const sahip = { karisik: [], gorunen: 0, ad: 0, sicrama: 0, yer: '', gizlenme: 0 }, can = u => [M.a * u.x + M.e, M.d * (u.y - 50 * US + 4.5) + M.f], r = () => scale * 27, by = () => scale * 4.5;
+    const kimin = (etiket) => {
+      const canli = units.filter(u => !u.gone && !u.dead); sahip.ad += canli.length;
+      for (const [t, x0, y0, x1, y1, X, Y, , s] of ad) {
+        const u = s || canli.filter(k => k.name === t).sort((a, b) => Math.hypot(a.x - X, a.y - 50 * US - 6 - Y) - Math.hypot(b.x - X, b.y - 50 * US - 6 - Y))[0]; if (!u) continue; sahip.gorunen++;
+        const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, uz = k => { const [a, b] = can(k); return [Math.hypot(a - mx, b - my), Math.hypot(Math.max(0, x0 - a - r(), a - r() - x1), Math.max(0, y0 - b - by(), b - by() - y1))] }, ben = uz(u);
+        if (Math.hypot(X - u.x, Y - (u.y - 50 * US - 6)) > 41) sahip.karisik.push(`${etiket}: ${t} yerinden ${Math.hypot(X - u.x, Y - (u.y - 50 * US - 6)) | 0} birim uzakta`);
+        for (const k of canli) if (k !== u) { const o = uz(k), [a, b] = can(k); if (o[0] < ben[0] || o[1] < ben[1]) sahip.karisik.push(`${etiket}: ${t}, ${k.name} topçusuna daha yakın`); if (x0 < a + r() && x1 > a - r() && y0 < b + by() && y1 > b - by()) sahip.karisik.push(`${etiket}: ${t}, ${k.name} can çubuğunu örtüyor`) }
+      }
+    };
     try {
       for (let g = 5; g <= 100; g += 5) for (let a = -5; a <= 85; a += 5) {
-        active.aim = a; aimPow = g / 100; time = adim++ * .37; ad.length = sekil.length = 0; draw();
+        active.aim = a; aimPow = g / 100; time = adim++ * .37; ad.length = sekil.length = 0; draw(); kimin(`${a}°/%${g}`);
         const deg = new Set(); for (const [tur, x, y] of sekil) { gor[tur]++; for (const [t, x0, y0, x1, y1] of ad) if (x > x0 && x < x1 && y > y0 && y < y1) deg.add(`${t} ${tur} üstünde`) }
         for (let i = 0; i < ad.length; i++) for (let j = 0; j < i; j++) { const p = ad[i], q = ad[j]; if (p[1] < q[3] && q[1] < p[3] && p[2] < q[4] && q[2] < p[4]) deg.add(`${p[0]} ${q[0]} üstünde`) }
         if (deg.size) kotu.push(`${a}°/%${g}: ${[...deg].join(', ')}`);
       }
+      // yarımşar derece gezerken (saniyede 30 kare) ad sıçramaz, yanıp sönmez
+      for (const g of [50, 100]) for (const yon of [1, -1]) { let once = null; for (let n = 0; n <= 180; n++) {
+        const a = yon > 0 ? -5 + n / 2 : 85 - n / 2; active.aim = a; aimPow = g / 100; time += 1 / 30; adim++; ad.length = sekil.length = 0; draw(); kimin(`${a}°/%${g}`);
+        const simdi = new Map(); for (const x of ad) { const u = x[8] || units.filter(k => k.name === x[0]).sort((p, q) => Math.abs(p.x - x[5]) - Math.abs(q.x - x[5]))[0]; if (u) simdi.set(u, x[7]) }
+        if (once) { for (const [u, p] of simdi) { const e = once.get(u); if (!e) { sahip.gizlenme++; continue } const s = Math.hypot(p[0] - e[0], p[1] - e[1]) / DPR; if (s > sahip.sicrama) { sahip.sicrama = s; sahip.yer = `${u.name} ${a}°/%${g}` } } } once = simdi } }
     } finally { for (const k in asil) P[k] = asil[k]; Object.assign(window, G); draw() }
-    return { adim, kotu, eksik: Object.keys(gor).filter(k => !gor[k]) };
+    return { sahip: { ...sahip, karisik: sahip.karisik.slice(0, 4), n: sahip.karisik.length }, birim: scale / DPR, adim, kotu, eksik: Object.keys(gor).filter(k => !gor[k]) };
   };
   window.__olcKare = () => {   // bir kare çizilir; yazılar, üstlerine çizilen duman/patlama/su bittikten sonraki gerçek noktalarla ölçülür
     O = []; __kare(1); const l = O; O = null;
@@ -300,6 +316,24 @@ def kart(o, js, m, kapa):
     js("ayarCard()", ms=300); m("Ayarlar", 14, "#card", "#aSil"); js("silCard()", ms=120); m("silme onayı", 4, "#card", "#sYes"); js("hideCard(); " + kapa)
 
 
+def nisan(o, b):
+    ctx, pg, js = sayfa(o, b)
+    basla = lambda i: js(f"hideCard(); S.open = 1923; TamSurum.tamAc('deneme'); PK.kapat(); startLevel({i}); document.querySelector('#bGo').click()", 75, 120)   # 1. sıra
+    for i in (0, 7, 10):   # iki ve üç topçu, düz ve dik arazi: her topçu sırayla nişan alır
+        basla(i); js("rhGizle(); setHint(null)")
+        for u in pg.evaluate("units.filter(u => u.team === 0).map(u => units.indexOf(u))"):
+            js(f"active = units[{u}]; state = 'aim'; turnT = 60; manualCam = false; wind = 0", 40, 0); r = pg.evaluate("__nisan()"); g = f"nişan, bölüm {i + 1}, topçu {u + 1}"; o.say[g] += r["adim"]
+            if r["eksik"]: o.hata(g, "ÇİZİLMEDİ: " + ", ".join(r["eksik"]))
+            if r["kotu"]: o.hata(g, f"AD NİŞANI ÖRTÜYOR: {len(r['kotu'])}/{r['adim']} adım; {'; '.join(r['kotu'][:4])}")
+            h = r["sahip"]
+            if os.environ.get("AYRINTI"): print(f"   {o.ad} {g}: {r['adim']} adım, karışık {h['n']}, görünen ad %{100 * h['gorunen'] // max(1, h['ad'])}, en büyük sıçrama {h['sicrama']:.0f} px ({h['yer']}), yeniden belirme {h['gizlenme']}", flush=True)
+            if h["n"]: o.hata(g, f"AD KİMİN BELLİ DEĞİL: {h['n']} kez; {'; '.join(h['karisik'])}")
+            if h["sicrama"] > 41 * r["birim"]: o.hata(g, f"AD SIÇRIYOR: {h['sicrama']:.0f} px, {h['yer']}")
+            if h["gorunen"] < h["ad"] * .35: o.hata(g, f"ADLAR GÖRÜNMÜYOR: {h['gorunen']}/{h['ad']}")
+            js("active.aim = 35; aimPow = .6"); o.kare(pg, g)
+    ctx.close()
+
+
 def savas(o, b):
     ctx, pg, js = sayfa(o, b); m = lambda *a, **k: o.olc(pg, *a, **k)
     hud = lambda ad: (m(ad + ", üst", 5, "#top"), m(ad + ", alt", 3 if o.gb else 9, "#bottom", kare=False))
@@ -332,13 +366,6 @@ def savas(o, b):
             js(f"const u = units[{u}]; u.hp = u.max; camX = clampCam(u.x - viewW / 2); manualCam = true; explode(u.x + 25, u.y - 90, 60, 7, .1)", 1, 0)
             for _ in range(4): o.tuval(pg, "patlama, " + g); js("", 7, 0)
             if u % 4 == 0: o.kare(pg, f"patlama {g} {u}")
-    for i in (0, 7, 10):   # iki ve üç topçu, düz ve dik arazi: her topçu sırayla nişan alır
-        basla(i); js("rhGizle(); setHint(null)")
-        for u in pg.evaluate("units.filter(u => u.team === 0).map(u => units.indexOf(u))"):
-            js(f"active = units[{u}]; state = 'aim'; turnT = 60; manualCam = false; wind = 0", 40, 0); r = pg.evaluate("__nisan()"); g = f"nişan, bölüm {i + 1}, topçu {u + 1}"; o.say[g] += r["adim"]
-            if r["eksik"]: o.hata(g, "ÇİZİLMEDİ: " + ", ".join(r["eksik"]))
-            if r["kotu"]: o.hata(g, f"AD NİŞANI ÖRTÜYOR: {len(r['kotu'])}/{r['adim']} adım; {'; '.join(r['kotu'][:4])}")
-            js("active.aim = 35; aimPow = .6"); o.kare(pg, g)
     js("setPause(true)", ms=120); m("mola", 8, "#card", "#pRes"); kart(o, js, m, "paused = false")
     js("setup(3); show('game'); PK.bastan(); shots = 5; endGame(true)", 3, 1700); m("bölüm sonu: zafer", 10, "#card", "#rhIc.rhKart"); js("document.querySelector('#rhIc [data-rh=kapat]').click()"); m("bildirim, bölüm sonunda", 1, "#toast")
     js("setup(1922); LI = 1922; shots = 500; endGame(true)", 3, 1700); m("bölüm sonu: son zafer", 8, "#card", "#bShare"); js("startLevel(2); endGame(false)", 3, 1700); m("bölüm sonu: bozgun", 5, "#card", "#bAgain")
@@ -367,7 +394,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         yol = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"); b = p.chromium.launch(**({"executable_path": yol} if os.path.isfile(yol) else {}), timeout=180000)
         for o in [Olcum(*i) for i in isler]:
-            for bolum in (menuler, savas, magaza): bolum(o, b)
+            for bolum in (nisan,) if os.environ.get("BOLUM") == "nisan" else (menuler, savas, nisan, magaza): bolum(o, b)
             toplam += len(o.sorun); print(f"== {o.ad}: {len(o.say)} ekranda {sum(o.say.values())} yazı ölçüldü (tuvalde {o.tuvalde['ad']} ad, {o.tuvalde['hasar']} hasar sayısı), {len(o.sorun)} bulgu", flush=True)
             for ekran, x in o.sorun:
                 a = (o.duzen, x["yazi"] if x["oran"] else ekran + x["yazi"], x["sinif"].split(" ")[0], x["renk"])
