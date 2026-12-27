@@ -46,6 +46,24 @@ Kısa oturumlar için ideal: bir kuşatma birkaç dakika sürer.
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
 topçu,kuşatma,osmanlı,top,kale,strateji,tarih,yeniçeri,viyana,artillery,siege
 
+**Sürüm 1.5.4 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
+• Yazılar daha okunur: topçu adları, hasar sayıları ve harita yazıları dumanın, göğün ve yolun üstünde de seçilir
+• Ayarlar'da Ses efektleri satırı: tek dokunuşla açılır, kapanır; seçimin saklanır
+• Pencereler Esc tuşuyla ve oyun kolunun B düğmesiyle kapanır
+• İngilizcede Türkçe kalan yazılar çevrildi
+
+App Store'da ayrıca şu satır eklenir (Google Play'e konmaz):
+• iPhone, iPad ve Mac'te ayrı ayrı oynadıysan oyun hangi kayıtla süreceğini sorar; seçmediğin kayıt yedek olarak saklanır
+
+**Version 1.5.4 notes (English, no emoji)**
+• Easier to read: gunner names, damage numbers and map labels now stand out against smoke, sky and roads
+• New Sound effects row in Settings: turn it on or off with one tap, and your choice is kept
+• Windows close with the Esc key and the B button on a game controller
+• Text that was still in Turkish in the English version is now translated
+
+App Store only (not on Google Play):
+• If you played separately on iPhone, iPad and Mac, the game asks which save to continue with and keeps the other as a backup
+
 **Sürüm 1.5.1 notları (Google Play "Yenilikler" / App Store "Bu Sürümdeki Yenilikler", emojisiz)**
 1923 bölüm: önce 20 tarihî kuşatma, sonra aynı kaleler hamle hamle; son bölüm Viyana.
 • Ayarlar'da Müzik ve Ses efektleri ayrı ayrı açılıp kapanır: kendi müziğini dinlerken oyunun müziğini kapatabilirsin
