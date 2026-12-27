@@ -1,5 +1,7 @@
 # App Review cevapları (Guideline 2.1 – Information Needed)
 
+> **Eski kayıt (18 Ekim 2026, 1.0.0 için).** Olduğu gibi yeniden kullanılmaz: o günden beri 1923 bölüm (ilk 38'i ücretsiz), İngilizce ve uygulama içi satın alma (Tam Sürüm) eklendi. Güncel inceleme notu: `form-cevaplari.md`.
+
 ## Topçular
 
 1. Screen recording: attached (recorded on a physical iPhone running the latest iOS). It starts with launching the app and shows the main menu, the campaign map, a level briefing, aiming and firing, the enemy's turn, winning a level and the result screen.
