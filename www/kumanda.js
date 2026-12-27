@@ -133,6 +133,9 @@
   addEventListener('blur', () => { for (const k in kaynak) for (const t in kaynak[k]) kaynak[k][t] = false; });
 
   /* ---------- gerçek oyun kolu (Gamepad API, standart düzen) ---------- */
+  /* Kol savaşta koparsa (oyun-kolu.js bildirir) basılı kalan yön bırakılır, mola açılır. Dönen kolu uyandıran basış molada seçim yapmaz: bütün düğmeler bırakılana kadar kol okunmaz. */
+  let kolBekle = false;
+  window.kolKoptu = () => { kaynak.kol = {}; kolBekle = true; if (!aktifKap()) try { setPause(true); } catch (e) { /* */ } };
   function kolOku() {
     const kollar = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
     if (!kollar.length) return;
@@ -141,6 +144,7 @@
       yukari: b(12) || ay < -0.5, asagi: b(13) || ay > 0.5, sol: b(14) || ax < -0.5, sag: b(15) || ax > 0.5,
       a: b(0), b: b(1), y: b(3) || b(2), l: b(4) || b(6), r: b(5) || b(7), menu: b(9) || b(8),
     };
+    if (kolBekle) { if (Object.values(d).some(Boolean)) return; kolBekle = false; }
     for (const [t, v] of Object.entries(d)) bas('kol', t, v);
   }
 
