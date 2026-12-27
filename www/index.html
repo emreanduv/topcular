@@ -2,7 +2,11 @@
 <html lang="tr">
 <head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="his.js"></script><script src="ornek-ses.js"></script>
 <script src="titresim.js"></script><script src="paket.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
-<meta charset="utf-8"><script src="esitle.js"></script>
+<meta charset="utf-8"><script src="esitle.js?v=2"></script>
+<script>/* Kayıt eşitleme penceresi (G84): oyunun dili ve ilerleme satırı. Açılamayan kayıt en düşük sayılır, öne seçilmez. */
+window.ESITLE_DIL=()=>localStorage.getItem('mranduv.dil');window.ESITLE_SORULAN=/^topcular_v1$/;
+window.ESITLE_OZET=(k,d)=>{const e=d==='en';let s;try{s=JSON.parse(k['topcular_v1'])}catch(h){}if(!s||typeof s!=='object')return{metin:k['topcular_v1']?(e?'Unreadable save':'Açılamayan kayıt'):'',puan:-1};
+const y=(Array.isArray(s.stars)?s.stars:[]).reduce((a,b)=>a+(+b||0),0),n=+s.open||1;return{metin:(e?'Level ':'Bölüm ')+n+' · '+y+(e?' stars':' yıldız'),puan:n*1e5+y}};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e140c">
 <title>Topçular</title>
@@ -333,7 +337,7 @@ const sesYaz=()=>'Ses: '+(efAcik()?'Açık':'Kapalı'),sesDegis=()=>{sesTasi();S
 addEventListener('mranduv-sesayar',e=>{syncSnd();if(e.detail.anahtar==='efekt'){initAudio();sndClick();}});
 
 // ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
-const SURUM='1.5.3';
+const SURUM='1.5.4';
 document.querySelector('.credit').textContent=`Bir Mr. Anduv! yapımıdır. · v${SURUM}`;
 const IPUCU={
   nisan:['Nişan','Topunun önüne dokun ve hedefe doğru sürükle; ok uzadıkça güç artar. ▲▼ açıyı, −/+ gücü ince ayarlar.'],
