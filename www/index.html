@@ -46,6 +46,7 @@ button{font-family:inherit}
 #fireBtn:active,.bigbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #4a0a08}
 #fireBtn:disabled{filter:grayscale(.8);opacity:.55;cursor:default}
 .btn2{font:15px Georgia,serif;color:#2b1a0e;background:linear-gradient(#f3e3bd,#d8bb83);border:2px solid #7d1210;border-radius:9px;padding:8px 18px;cursor:pointer;box-shadow:0 3px 0 #5a3a1a}
+.sesAyarSatir{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:10px}
 .btn2:active{transform:translateY(2px);box-shadow:0 1px 0 #5a3a1a}
 /* sıra yazısının kendi koyu şeridi: altında gök, bulut, güneş ya da sur olabilir */
 #banner{position:fixed;left:0;right:0;top:24%;width:fit-content;margin:0 auto;padding:6px 28px 10px;text-align:center;pointer-events:none;opacity:0;color:var(--p);text-shadow:0 3px 0 #000,0 0 20px #000;background:linear-gradient(90deg,#1e140c00,#1e140cc8 24px,#1e140cc8 calc(100% - 24px),#1e140c00)}
@@ -315,9 +316,21 @@ function sstep(a,b,x){const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
 
 // ================= KAYIT =================
 const SKEY='topcular_v1';
-let S={open:1,stars:[],sound:true};
+let S={open:1,stars:[]};
 try{const r=localStorage.getItem(SKEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
-function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
+let kayitSilindi=false;
+function save(){if(kayitSilindi)return;try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
+// Kayıt başka sekmede silindiyse bu sekme eski kaydı geri yazmaz, baştan açılır
+addEventListener('storage',e=>{if((e.key===SKEY&&e.newValue===null)||e.key===null){kayitSilindi=true;location.reload();}});
+/* Ses ayarı ortak çekirdekte (SesAyar, G150). Oyunda müzik ve konuşma yok: yalnız "Ses efektleri" satırı çıkar. Eski kayıttaki kapalı ses bir kez taşınır. */
+if(window.GrafikAyar)GrafikAyar.kur({kendiliginden:false});   // Grafik satırı aşağıda elle konur
+SesAyar.kur({muzik:false,konusma:false,efekt:true,dil:()=>window.DIL?DIL.kod:'tr'});
+// Açılışta kayıt yazılmaz: iCloud karşılaştırmasından (esitle.js) önce yazılan eski kayıt buluttaki yenisini ezerdi. Yalnız ses ayarı, karşılaştırma bitince (yanıt gelmezse 4 sn sonra) taşınır; o ana dek oyun sessizdir.
+let sesBekle=S.sound===false&&localStorage.getItem('mranduv_ses_ayar')===null;if(!sesBekle)delete S.sound;
+const sesTasi=()=>{if(!sesBekle)return;sesBekle=false;delete S.sound;if(!kayitSilindi&&localStorage.getItem('mranduv_ses_ayar')===null)SesAyar.ayarla('efekt',false);};
+if(sesBekle){const t0=Date.now(),bak=()=>{if(window.ESITLE&&ESITLE.durum==='bekliyor'&&Date.now()-t0<4000)setTimeout(bak,100);else sesTasi();};setTimeout(bak,0);}
+const sesYaz=()=>'Ses: '+(efAcik()?'Açık':'Kapalı'),sesDegis=()=>{sesTasi();SesAyar.ayarla('efekt',!SesAyar.efekt());};
+addEventListener('mranduv-sesayar',e=>{syncSnd();if(e.detail.anahtar==='efekt'){initAudio();sndClick();}});
 
 // ================= REHBER · PUAN · PAYLAŞ · BİZE YAZ · VERİLERİMİ SİL =================
 const SURUM='1.5.3';
@@ -341,12 +354,13 @@ const IPUCU={
   sandik:['İkmal sandığı','Ordudan paraşütle sandık iner. Topunu üstüne sür: içinden mühimmat ya da şifa çıkar. Gülle değerse sandık patlar!'],
   anioolum:['Sular yükseliyor','Kuşatma uzadı! Her turda su biraz yükselir, alçakta kalan top boğulur. Topunu yükseğe sür, kaleyi çabuk düşür.']
 };
+const ceviri=m=>window.DIL?DIL.t(m):m;   // paylaşılan metin sayfadan geçmez, elle çevrilir
 const RH_SIRA=['nisan','kol','yuru','sure','sandik','anioolum','ruzgar','kaydir','dusman','mola','yildiz','harita','m_sacma','m_humbara','m_balyemez','d_tufek','d_havan'];
 const RH_BOLUM={m_sacma:3,m_humbara:5,m_balyemez:11,d_tufek:4,d_havan:9}; // ilk göründüğü bölüm
 const PK=MrAnduvPaket({ad:'Topçular',surum:SURUM,onek:'topcular_',androidId:'com.anduv.topcular',iosId:'',ipuclari:IPUCU,
   eskiMi:S.open>1||S.stars.some(x=>x),
   temel:['nisan','ruzgar','kaydir','dusman','mola','yildiz','harita'].concat(Object.keys(RH_BOLUM).filter(k=>RH_BOLUM[k]<S.open)),
-  paylasMetni:'Topçular: Osmanlı topçularıyla Rumeli\'den Viyana\'ya 20 kale, 1923 bölüm. Rüzgârı oku, açıyı ayarla, ateşle! Reklamsız, internetsiz.',
+  get paylasMetni(){return ceviri('Topçular: Osmanlı topçularıyla Rumeli\'den Viyana\'ya 20 kale, 1923 bölüm. Rüzgârı oku, açıyı ayarla, ateşle! Reklamsız, internetsiz.');},
   ilerleme:()=>`${S.open}/${TOPLAM} bölüm açık · ★ ${S.stars.reduce((a,b)=>a+(b||0),0)}/${TOPLAM*3}`,
   tost:m=>toast(m)});
 let rhAktif=null;
@@ -482,7 +496,7 @@ function initAudio(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ac)ac.suspend();if(state!=='menu'&&state!=='map'&&state!=='over'&&state!=='brief')setPause(true);}else if(ac)ac.resume();});
 // müzik ve konuşma yok: Ses düğmesi = efektler; ortak Ayarlar › Ses efektleri de uyar (ses-ayar.js, G150)
-const efAcik=()=>S.sound&&(!window.SesAyar||SesAyar.efekt());
+const efAcik=()=>!sesBekle&&SesAyar.efekt();
 function noise(dur,freq,type,vol,q,endFreq,delay){
   if(!ac||!efAcik())return;const t=ac.currentTime+(delay||0);
   const s=ac.createBufferSource();s.buffer=noiseBuf;
@@ -498,7 +512,7 @@ function tone(f0,f1,dur,vol,type,delay){
   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+0.05);
 }
 // Gerçek CC0 kayıtlar (www/sesler, ornek-ses.js; kaynaklar sesler/LISANSLAR-SES.md); yüklenmezse sentez yedek çalar
-const ornek=(ad,o)=>!!(ac&&S.sound&&window.OrnekSes&&OrnekSes.cal(ad,o));
+const ornek=(ad,o)=>!!(ac&&efAcik()&&window.OrnekSes&&OrnekSes.cal(ad,o));
 const sndBoom=s=>{if(ornek('patlama',{ses:0.55+s*0.4,hiz:1.05-s*0.25})){tone(90,28,0.7,0.35*s);return;}noise(0.5+s*0.5,700,'lowpass',0.55+s*0.3,0.8,60);tone(90,28,0.7,0.5*s);};
 const sndFire=()=>{if(ornek('top',{ses:0.8,hiz:0.8})){tone(150,40,0.3,0.3);return;}noise(0.4,1400,'lowpass',0.7,0.7,120);tone(150,40,0.3,0.45);};
 const sndBow=()=>{ornek('savur',{ses:0.4});noise(0.2,2600,'bandpass',0.3,2,900);tone(260,190,0.12,0.12,'triangle');};
@@ -601,14 +615,14 @@ function endGame(win){
       const won=S.stars.filter(x=>x>0).length,esik=last?'son':won,sor=PK.puanSorulsunMu(esik,[3,10,'son']);
       showCard(`<h1>${viyana?'KIZIL ELMA!':'ZAFER!'}</h1><div class="sub">${LV.name} düştü</div>
        <div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?'':'off'}">★</span>`).join('')}</div>
-       <p><b>${shots}</b> atışta kaleyi aldın. ${stars<3?`Üç yıldız için en fazla <b>${par}</b> atış.`:'Topçubaşı seni kutluyor!'}</p>
+       <p><b>${shots}</b> <span>atışta kaleyi aldın.</span> ${stars<3?`<span>Üç yıldız için en fazla</span> <b>${par}</b> atış.`:'<span>Topçubaşı seni kutluyor!</span>'}</p>
        ${last?'<p>1923 bölümün hepsini tamamladın.</p>':''}${LI===LEVELS.length-1?'<p>Rumeli\'den Viyana\'ya bütün seferleri tamamladın. Topların en güzel sesi daha gelmedi: 29 Ekim 1923, Ankara, 101 pare.</p>':''}
        <div id="rhIc"></div>
        ${sor?`<div class="help" id="puanKutu"><b>Kuşatma güzel gidiyor!</b> Topçular'ı beğendiysen mağazada bir puan verir misin? Bir önerin varsa onu da duymak isteriz.
         <div class="row" style="margin-top:6px"><button class="btn2 mini" id="qP">★ Puan ver</button><button class="btn2 mini" id="qO">Önerim var</button><button class="btn2 ghost mini" id="qS">Sonra</button></div></div>`:''}
        <div class="row"><button class="btn2" id="bMap">Harita</button><button class="btn2" id="bAgain">Tekrar</button><button class="btn2" id="bShare">Zaferi paylaş</button>${last?'':'<button class="bigbtn" id="bNext">SONRAKİ ›</button>'}</div>`);
       if(!last)$('bNext').onclick=()=>{sndClick();startLevel(LI+1);};
-      $('bShare').onclick=()=>{sndClick();PK.paylas(`Topçular'da ${LV.name} kalesini ${shots} atışta aldım: ${'★'.repeat(stars)}${viyana?' Kızıl Elma düştü!':''} Sen kaç atışta alırsın?`);};
+      $('bShare').onclick=()=>{sndClick();PK.paylas(ceviri(`Topçular'da ${LV.name} kalesini ${shots} atışta aldım: ${'★'.repeat(stars)}${viyana?' Kızıl Elma düştü!':''} Sen kaç atışta alırsın?`));};
       if(sor){PK.puanSoruldu(esik);const kapa=()=>{const k=$('puanKutu');if(k)k.remove();};
         $('qP').onclick=()=>{sndClick();kapa();PK.puanVer();};
         $('qO').onclick=()=>{sndClick();kapa();PK.bizeYaz();};
@@ -1239,13 +1253,13 @@ function setPause(p){
 }
 function pauseCard(){
   showCard(`<h1>MOLA</h1><div class="sub">${LV.n}. ${LV.name} · ${LV.year}</div>
-    <div class="row" style="flex-direction:column;align-items:center"><button class="bigbtn" id="pRes">DEVAM ET</button>
-    <div class="row"><button class="btn2" id="pRe">Yeniden Başla</button><button class="btn2" id="pMap">Harita</button><button class="btn2" id="pSnd">Ses: ${S.sound?'Açık':'Kapalı'}</button></div>
+    <div class="row" style="flex-direction:column;align-items:center"><button class="bigbtn" id="pRes" data-geri>DEVAM ET</button>
+    <div class="row"><button class="btn2" id="pRe">Yeniden Başla</button><button class="btn2" id="pMap">Harita</button><button class="btn2" id="pSnd">${sesYaz()}</button></div>
     <div class="row" style="margin-top:0"><button class="btn2" id="pHow">Nasıl Oynanır</button><button class="btn2" id="pSet">Ayarlar</button></div></div>`);
   $('pRes').onclick=()=>{sndClick();setPause(false);};
   $('pRe').onclick=()=>{paused=false;startLevel(LI);};
   $('pMap').onclick=()=>{paused=false;openMap(LV.sefer);};
-  $('pSnd').onclick=()=>{S.sound=!S.sound;save();$('pSnd').textContent='Ses: '+(S.sound?'Açık':'Kapalı');syncSnd();};
+  $('pSnd').onclick=sesDegis;
   $('pHow').onclick=()=>{sndClick();howCard(pauseCard);};
   $('pSet').onclick=()=>{sndClick();ayarCard(pauseCard);};
 }
@@ -1298,10 +1312,10 @@ $('sfNext').onclick=()=>{if(mapSef<SAYFA-1&&S.open>(mapSef+1)*5){mapSef++;sndCli
 $('mapBack').onclick=()=>{sndClick();goMenu();};
 
 // ---- menü ----
-function syncSnd(){$('sndBtn').textContent='Ses: '+(S.sound?'Açık':'Kapalı');}
+function syncSnd(){for(const k of ['sndBtn','pSnd'])if($(k))$(k).textContent=sesYaz();}
 function goMenu(){state='menu';paused=false;show('menu');$('playBtn').textContent=S.open>1||S.stars[0]?'DEVAM ET':'SEFERE BAŞLA';syncSnd();}
 $('playBtn').onclick=()=>{initAudio();sndClick();if(!S.stars[0]&&S.open===1)startLevel(0);else openMap();};
-$('sndBtn').onclick=()=>{S.sound=!S.sound;save();syncSnd();initAudio();sndClick();};
+$('sndBtn').onclick=sesDegis;
 // Nasıl Oynanır: temel öğüt + bütün rehber ipuçları (görülmeyenler altın çerçeveli) + "Rehberi baştan göster"
 function howCard(back){
   const d=PK.durum();
@@ -1321,7 +1335,7 @@ function howCard(back){
   <div class="sub" style="margin:4px 0 0">Rehber${d.kapali?' (kapalı)':''} · altın çerçeveliler henüz görmediğin ipuçları</div>
   <div class="rhListe">${RH_SIRA.map(k=>`<div class="${d.gor[k]?'':'yeni'}"><b>${IPUCU[k][0]}:</b> ${IPUCU[k][1]}</div>`).join('')}</div>
   <div class="sub" style="margin:6px 0 0"><b>Lisanslar ve kaynaklar:</b> çizimler, müzik ve hikâye Mr. Anduv!; top, tüfek ve patlama sesleri OpenGameArt CC0 (rubberduck, artisticdude); Capacitor (MIT Lisansı, Ionic).</div>
-  <div class="row"><button class="btn2" id="hBas">↺ Rehberi baştan göster</button><button class="bigbtn" id="bOk">TAMAM</button></div>`);
+  <div class="row"><button class="btn2" id="hBas">↺ Rehberi baştan göster</button><button class="bigbtn" id="bOk" data-geri>TAMAM</button></div>`);
   $('hBas').onclick=()=>{sndClick();PK.bastan();toast('Rehber açıldı, ipuçları yeniden gösterilecek.');howCard(back);};
   $('bOk').onclick=()=>{sndClick();(back||hideCard)();};
 }
@@ -1330,18 +1344,19 @@ function ayarCard(back){
   back=back||hideCard;
   showCard(`<h1>AYARLAR</h1><div class="sub">Topçular · v${SURUM}</div>
   <div class="row"><button class="btn2" id="aDil">🌐 Dil: Türkçe</button></div>
+  <div id="aSes"></div>
   ${window.GrafikAyar?`<div class="row"><button class="btn2" id="aGrf">🖼 ${GrafikAyar.etiket()}</button></div>`:''}
   <div class="row"><button class="btn2" id="aKum">🎮 Klasik kumanda: ${window.__tpKumanda&&__tpKumanda.acik()?'Açık':'Kapalı'}</button></div>
-  <div class="row"><button class="btn2" id="aSnd">Ses: ${S.sound?'Açık':'Kapalı'}</button><button class="btn2" id="aHow">Nasıl Oynanır</button>${PK.mobil()?'<button class="btn2" id="aPuan">★ Puan ver</button>':''}<button class="btn2" id="aPay">Arkadaşına öner</button></div>
+  <div class="row"><button class="btn2" id="aHow">Nasıl Oynanır</button>${PK.mobil()?'<button class="btn2" id="aPuan">★ Puan ver</button>':''}<button class="btn2" id="aPay">Arkadaşına öner</button></div>
   <div class="help"><b>Görüş ve öneri</b><br>Bir hata mı buldun, bir fikrin mi var? Bize yaz: e-posta sürüm bilgisiyle hazır açılır, sen gönderirsin.
    <div class="row" style="margin-top:6px"><button class="btn2 mini" id="aYaz">Bize yaz</button></div></div>
   <div class="help"><b>Verilerim</b><br>İlerlemen yalnız bu cihazda saklanır, hiçbir yere gönderilmez. İstersen hepsini buradan silebilirsin.
    <div class="row" style="margin-top:6px"><button class="btn2 mini" id="aSil">Verilerimi sil</button></div></div>
-  <div class="row"><button class="bigbtn" id="aOk">TAMAM</button></div>
+  <div class="row"><button class="bigbtn" id="aOk" data-geri>TAMAM</button></div>
   <div class="credit">Bir Mr. Anduv! yapımıdır.</div>`);
   $('aDil').onclick=()=>{sndClick();window.DIL&&DIL.degistir();};
   $('aKum').onclick=()=>{sndClick();const a=window.__tpKumanda&&__tpKumanda.degistir();$('aKum').textContent='🎮 Klasik kumanda: '+(a?'Açık':'Kapalı');};
-  $('aSnd').onclick=()=>{S.sound=!S.sound;save();syncSnd();initAudio();sndClick();$('aSnd').textContent='Ses: '+(S.sound?'Açık':'Kapalı');};
+  sesTasi();SesAyar.satirlar($('aSes'));$('aSes').querySelectorAll('.sesAyarDugme').forEach(b=>b.classList.add('btn2'));
   if($('aGrf'))$('aGrf').onclick=()=>{sndClick();$('aGrf').textContent='🖼 '+GrafikAyar.dongu();};   // G152: Otomatik / Düşük / Orta / Yüksek
   $('aHow').onclick=()=>{sndClick();howCard(()=>ayarCard(back));};
   if($('aPuan'))$('aPuan').onclick=()=>{sndClick();PK.puanVer();};
@@ -1353,9 +1368,9 @@ function ayarCard(back){
 function silCard(back){
   showCard(`<h1>EMİN MİSİN?</h1><div class="sub">Verilerimi sil</div>
   <p>Açılan bölümler, yıldızlar, ses ayarı ve rehber ilerlemen bu cihazdan silinecek. Bu işlem geri alınamaz.</p>
-  <div class="row"><button class="btn2" id="sNo">Vazgeç</button><button class="bigbtn" id="sYes">EVET, SİL</button></div>`);
+  <div class="row"><button class="btn2" id="sNo" data-geri>Vazgeç</button><button class="bigbtn" id="sYes">EVET, SİL</button></div>`);
   $('sNo').onclick=()=>{sndClick();ayarCard(back);};
-  $('sYes').onclick=async()=>{sndClick();await PK.verileriSil();try{window.GrafikAyar&&GrafikAyar.ayarla('oto');}catch(e){}S={open:1,stars:[],sound:true};setup(0);paused=false;goMenu();toast('Verilerin bu cihazdan silindi.');};
+  $('sYes').onclick=async()=>{sndClick();await PK.verileriSil();try{window.GrafikAyar&&GrafikAyar.ayarla('oto');}catch(e){}for(const k of ['mranduv_ses_ayar','mranduv_grafik','mrAnduvTitresim','mranduv_yazi'])localStorage.removeItem(k);S={open:1,stars:[]};setup(0);paused=false;goMenu();toast('Verilerin bu cihazdan silindi.');};
 }
 $('howBtn').onclick=()=>{sndClick();howCard();};
 $('setBtn').onclick=()=>{sndClick();ayarCard();};

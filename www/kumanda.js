@@ -22,6 +22,7 @@
   const gorunur = (el) => !!el && el.getClientRects().length > 0 && el.getBoundingClientRect().width > 0 && getComputedStyle(el).visibility !== 'hidden';
   const savasta = () => { const h = $('#hud'); return !!h && !h.classList.contains('hidden'); };
   function aktifKap() {
+    const pn = [...document.querySelectorAll('.tsPerde,.vtPerde,#bilOrtak')].pop(); if (pn && gorunur(pn)) return pn;   // ortak pencereler (Tam Sürüm, Diğer oyunlarımız, bildirim sorusu) her şeyin üstünde
     const rh = $('#rh'); if (rh && !rh.classList.contains('hidden') && rh.querySelector('button')) return rh;
     if ($('#overlay')?.classList.contains('show')) return $('#overlay');
     if ($('#map')?.classList.contains('show')) return $('#map');
@@ -29,17 +30,17 @@
     return null;                                  // savaş
   }
   const dugmeler = (kap) => [...kap.querySelectorAll('button:not([disabled])')].filter((b) => gorunur(b) && !b.closest('.hidden'));
-  const VARSAYILAN = '[data-rh=ok],#playBtn,.node.next,.bigbtn,#aOk,button:not(#mapBack)';
+  const VARSAYILAN = '#sNo,[data-rh=ok],#playBtn,.node.next,.bigbtn,#aOk,button:not(#mapBack)';
   function varsayilan(kap) {
     const l = dugmeler(kap);
     for (const s of VARSAYILAN.split(',')) { const b = l.find((x) => x.matches(s)); if (b) return b; }
     return l[0] || null;
   }
   function geriDugmesi(kap) {
-    const l = dugmeler(kap);
+    const l = dugmeler(kap), pn = l.find((x) => x.matches('.tsPerde .tsSonra,.vtPerde .vtKapat,#bilOrtakH')); if (pn) return pn;
     if (kap.id === 'map') return l.find((x) => x.id === 'mapBack') || null;
     if (kap.id === 'rh') return l.find((x) => x.matches('[data-rh=ok]')) || null;
-    if (kap.id === 'overlay') return l.find((x) => /^(DEVAM|TAMAM|Vazgeç|Kapat|Geri)/i.test(x.textContent.trim())) || null;
+    if (kap.id === 'overlay') return l.find((x) => x.hasAttribute('data-geri')) || null;   // yazıya bakılmaz: İngilizcede düğmenin adı değişir
     return null;
   }
 
